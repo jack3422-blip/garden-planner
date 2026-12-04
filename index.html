@@ -131,6 +131,8 @@ details{background:var(--bg);border-radius:13px;padding:0 12px;margin-top:10px}
 .page-intro h2{font-size:.98rem;flex:1}
 .page-intro .intro-stat{margin:0}
 .page-intro .intro-stat span{padding:3px 8px}
+.page-intro .intro-x{position:relative;z-index:1;min-height:32px;width:32px;padding:0;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:none}
+header h1{cursor:pointer}
 </style>
 </head>
 <body>
@@ -557,6 +559,12 @@ function drawPlan(){
 
 /* ---------- מסך הדמיה ---------- */
 let show={night:false,labels:true,mode:"3d",az:32,el:36},dl=null;
+/* העדפות תצוגה שנשמרות במכשיר */
+let ui={};try{ui=JSON.parse(localStorage.getItem("gardenUI"))||{}}catch(e){}
+if(ui.mode==="2d")show.mode="2d";
+if(ui.night===true)show.night=true;
+if(ui.labels===false)show.labels=false;
+function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
 function renderBox(p,g){
  /* כולל גם פריטים שחורגים מגבול הגינה */
  const pts=g.pts.slice();p.items.forEach(i=>{if(i.sides||["f","x"].includes(TY[i.t].shape))return;const r=Math.max(i.w,i.h)/2;pts.push([i.x-r*.8,i.y-r*.8],[i.x+r*.8,i.y+r*.8])});
@@ -900,9 +908,11 @@ function pageIntro(){
  const p=P(),g=geometry(p),titles={area:["מתחילים מהמידות","מגדירים את גבולות הגינה ומקבלים שטח והיקף מדויקים."],plan:["מעצבים את הגינה","ממקמים צמחייה, ריצוף, הצללה ופינות אירוח על גבי התוכנית."],show:["רואים את התוצאה","מבט על מעוצב של כל מה שתכננתם בגינה."],cost:["מתכננים גם את התקציב","אומדן עלויות מסודר והשוואת מחירים לכל מרכיב."],proj:["כל החלופות במקום אחד","שומרים פרויקטים, משכפלים רעיונות ומשווים בין תכנונים."]};
  const [title,desc]=titles[tab];
  const stat=tab==="cost"?`<span>💰 ${money(totals(p,rows(p)).all)} אומדן</span>`:tab==="proj"?`<span>📁 ${Object.keys(store.list).length} פרויקטים</span>`:`<span>📐 ${dec(g.area)} מ״ר</span><span>🧩 ${p.items.length} פריטים</span>`;
- return `<section class="page-intro"><div class="eyebrow">GARDEN PLANNER · ${esc(p.name)}</div><h2>${title}</h2><p>${desc}</p><div class="intro-stat">${stat}</div></section>`;
+ if(ui.noIntro)return "";
+ return `<section class="page-intro"><div class="eyebrow">GARDEN PLANNER · ${esc(p.name)}</div><h2>${title}</h2><p>${desc}</p><div class="intro-stat">${stat}</div><button class="intro-x" data-a="hideIntro" aria-label="סגור כותרת">✕</button></section>`;
 }
 function render(){
+ saveUi();
  $("#main").innerHTML=pageIntro()+({area:areaView,plan:planView,show:showView,cost:costView,proj:projView})[tab]();
  $("#nav").innerHTML=[["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"],["proj","▦","פרויקטים"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
  if(tab==="area")drawShape();
@@ -950,6 +960,7 @@ const A={
  night:()=>{show.night=true},
  labels:()=>{show.labels=!show.labels},
  view3d:()=>{show.mode="3d"},
+  hideIntro:()=>{ui.noIntro=true;toast("הכותרת נסגרה. להחזרה לחץ על שם האפליקציה")},
   turnL:()=>{show.az+=45},
   turnR:()=>{show.az-=45},
   tilt:()=>{show.el=show.el<50?55:show.el<65?72:36},
@@ -963,7 +974,7 @@ const A={
  delP:v=>{delete store.list[v];if(db){chain=chain.then(()=>db.collection("data/users/"+uidStr).doc(v).delete()).catch(()=>{})}
   if(!store.list[store.cur]){let k=Object.keys(store.list)[0];if(!k){const p=newProject("הגינה שלי");store.list[p.id]=p;k=p.id}store.cur=k}hist=[];persist()}
 };
-const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt"]);
+const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","hideIntro"]);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;
  const a=b.dataset.a;
@@ -1040,6 +1051,7 @@ document.addEventListener("click",e=>{
  snap();P().draw.push([c(x),c(y)]);save();drawShape();
 });
 
+$("header h1").addEventListener("click",()=>{if(ui.noIntro){ui.noIntro=false;render()}});
 render();initCloud();
 (async()=>{try{if(window.claude)dl=await claude.use("downloads");
  else dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}}}catch(e){}})();
