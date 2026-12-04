@@ -156,6 +156,19 @@ details.line summary:after{content:"⌄";color:var(--mute)}
 details.line[open] summary:after{content:"⌃"}
 details.line>div,details.line>label,details.line>a{margin-bottom:8px}
 details.line>a{display:inline-block}
+.sheet.kitchen{height:92vh;height:92dvh}
+#kfront{width:100%;height:auto;max-height:32vh;flex:none;border-radius:14px;touch-action:pan-y;direction:ltr;margin-top:8px;user-select:none}
+.ksum{display:flex;justify-content:space-between;padding:8px 4px;flex:none}
+.kcur{border:1px solid var(--acc);border-radius:14px;padding:8px 10px}
+.kitchen h3{margin:14px 0 4px;font-size:15px}
+.kcur .chips{flex-wrap:wrap}
+.kitchen .list .chips{flex-wrap:wrap}
+#oview{width:100%;height:30vh;flex:none;border-radius:14px;background:#e9efe4;touch-action:pan-y;direction:ltr;margin-top:8px}
+.odim{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.odim span{flex:1}.odim button{width:52px;font-size:22px}.odim b{min-width:64px;text-align:center}
+.kitchen .row button{flex:1}
+.kitchen button:disabled{opacity:.35}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -203,6 +216,26 @@ const T=[
 ["bbq","מטבח ואש","גריל / מנגל","🍖","a",1.3,0.6,"יח׳",1000,6000,"?",E,"#4b4b50"],
 ["taboon","מטבח ואש","טאבון","🍕","c",1,1,"יח׳",1500,7000,"?",E,"#b5603a"],
 ["firepit","מטבח ואש","פינת מדורה","🔥","c",1.2,1.2,"יח׳",600,4000,"?",E,"#d9772f"],
+["kSink","מטבח ואש","כיור וברז למטבח חוץ","🚰","k",0,0,"יח׳",600,2000,"?",E,"#777"],
+["kGas","מטבח ואש","מנגל גז מובנה","🔥","k",0,0,"יח׳",2500,9000,"?",E,"#777"],
+["kCoal","מטבח ואש","מנגל פחמים מובנה","🍖","k",0,0,"יח׳",800,3500,"?",E,"#777"],
+["kTaboon","מטבח ואש","טאבון מובנה","🍕","k",0,0,"יח׳",1500,7000,"?",E,"#777"],
+["kBurner","מטבח ואש","כיריים צד","♨️","k",0,0,"יח׳",500,2000,"?",E,"#777"],
+["kFridge","מטבח ואש","מקרר חוץ","🧊","k",0,0,"יח׳",1500,5000,"?",E,"#777"],
+["kDraw","מטבח ואש","יחידת מגירות","🗄️","k",0,0,"יח׳",400,1200,"?",E,"#777"],
+["kTrash","מטבח ואש","מגירת אשפה","🗑️","k",0,0,"יח׳",300,900,"?",E,"#777"],
+["kBar","מטבח ואש","בר ישיבה","🍹","k",0,0,"יח׳",1000,4000,"?",E,"#777"],
+["kDense","הצללה","תוספת קורות צפופות","⛱️","k",0,0,"מ״ר",80,200,"?",E,"#777"],
+["kRoof","הצללה","גג אטום לפרגולה","🏠","k",0,0,"מ״ר",250,600,"?",E,"#777"],
+["kFabric","הצללה","בד הצללה לפרגולה","⛵","k",0,0,"מ״ר",80,200,"?",E,"#777"],
+["kScreen","הצללה","קיר מסתור לפרגולה","▤","k",0,0,"מטר",400,900,"?",E,"#777"],
+["kFan","הצללה","מאוורר תקרה","🌀","k",0,0,"יח׳",500,1800,"?",E,"#777"],
+["kCurtain","הצללה","וילונות לפרגולה","🪟","k",0,0,"מטר",150,400,"?",E,"#777"],
+["kSofaX","ישיבה ופנאי","ספה נוספת לפינה","🛋️","k",0,0,"יח׳",1200,3500,"?",E,"#777"],
+["kArm","ישיבה ופנאי","כורסה","🪑","k",0,0,"יח׳",500,1500,"?",E,"#777"],
+["kFireT","ישיבה ופנאי","שולחן אש","🔥","k",0,0,"יח׳",1500,5000,"?",E,"#777"],
+["kRug","ישיבה ופנאי","שטיח חוץ","🟫","k",0,0,"יח׳",200,900,"?",E,"#777"],
+["kOtt","ישיבה ופנאי","הדום","🟤","k",0,0,"יח׳",300,900,"?",E,"#777"],
 ["sofa","ישיבה ופנאי","פינת ישיבה","🛋️","a",2.8,2.2,"סט",2500,9000,"?",E,"#c9b08a"],
 ["dining","ישיבה ופנאי","פינת אוכל","🍽️","a",2.4,1.6,"סט",2000,7000,"?",E,"#bfa27c"],
 ["lounger","ישיבה ופנאי","מיטת שיזוף","😎","a",0.7,2,"יח׳",300,1500,"?",E,"#e0c9a0"],
@@ -348,6 +381,8 @@ function rows(p){
  const add=(t,q)=>map[t]=(map[t]||0)+q;
  p.items.forEach(it=>{
   const t=TY[it.t];if(!t)return;
+  if(it.opt&&oKind(it))oExtras(it).forEach(([k,q])=>add(k,q));
+  if(it.kit){add("kitchen",it.w);it.kit.m.forEach(m=>{const k=KM[m.k]&&KM[m.k][3];if(k)add(k,1)});return}
   if(t.shape==="f")add(it.t,freeArea(p,g));
   else if(it.sides)add(it.t,it.sides.reduce((s,i)=>s+(g.sides[i]||0),0));
   else if(t.unit==="מ״ר")add(it.t,it.w*it.h*(t.shape==="c"?Math.PI/4:1));
@@ -424,6 +459,7 @@ const chair=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})">${R(-.2
 function art(it){
  const t=TY[it.t],w=it.w,h=it.h,x=-w/2,y=-h/2,id=it.t,m=Math.min(w,h);
  const surf=SURF[id];
+ if(it.opt&&oKind(it))return oTopArt(it);
  if(surf){let s=R(x,y,w,h,tx(surf),id==="soil"?.12:0);
   if(id==="soil")s+=flowers(w,h,it.id,Math.min(220,Math.round(w*h*14)))+R(x,y,w,h,"none",.12,`stroke="#b9ab92" stroke-width=".08"`);
   else if(id.startsWith("deck"))s+=R(x,y,w,h,"none",0,`stroke="#5a3d24" stroke-width=".06"`);
@@ -443,7 +479,7 @@ function art(it){
   s+=R(x,y,w,h,"none",0,`stroke="${col}" stroke-width=".13"`);
   [[x,y],[w/2,y],[x,h/2],[w/2,h/2]].forEach(a=>s+=R(a[0]-.1,a[1]-.1,.2,.2,col,.02,`stroke="#2d2a26" stroke-width=".025"`));return s}
  case"sail":return `<path d="M${x} ${y}Q0 ${y+h*.14} ${w/2} ${y}Q${w*.36} ${h*.12} ${w*.1} ${h/2}Q${-w*.2} ${h*.08} ${x} ${y}Z" fill="#e8d6a2" opacity=".72" stroke="#a98f52" stroke-width=".05"/>`+C(x,y,.08,"#555")+C(w/2,y,.08,"#555")+C(w*.1,h/2,.08,"#555");
- case"kitchen":case"kitchenR":{let s=R(x,y,w,h,"#3f3a36",.04)+R(x+.03,y+.03,w-.06,h-.09,tx("t-granite"),.03);
+ case"kitchen":case"kitchenR":{if(it.kit)return kTopArt(it);let s=R(x,y,w,h,"#3f3a36",.04)+R(x+.03,y+.03,w-.06,h-.09,tx("t-granite"),.03);
   const sx=x+w*.2;s+=R(sx-.22,-h*.25,.44,h*.46,"#c9ced2",.07)+R(sx-.17,-h*.19,.34,h*.34,"#8f979d",.05)+C(sx,-h*.32,.035,"#e8ecee");
   if(w>1.4){const gx=x+w*.55,gw=Math.min(.75,w*.32);s+=R(gx,y+h*.12,gw,h*.7,"#c2c6c9",.04)+R(gx+.04,y+h*.17,gw-.08,h*.55,"#222",.02);for(let i=gx+.1;i<gx+gw-.05;i+=.075)s+=Ln(i,y+h*.19,i,y+h*.68,"#8b8b8b",.018);for(let i=0;i<4;i++)s+=C(gx+.12+i*(gw-.24)/3,y+h*.76,.025,"#333")}
   return s+R(x,h/2-.05,w,.05,"#b98a55")}
@@ -746,12 +782,16 @@ function scene3d(p,g,v){
  ground+="</g>";
  const houses=live.filter(i=>i.t==="house");
  const covered=(x,y)=>houses.some(o=>{const a=(o.r||0)*D2R,dx=x-o.x,dy=y-o.y;return Math.abs(dx*Math.cos(a)+dy*Math.sin(a))<o.w/2+.3&&Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<o.h/2+.3});
- live.filter(i=>!isFlat(i.t)).forEach(it=>segs(it).forEach(q=>solid(B,it.t,q.x,q.y,q.r,q.w,q.h,q.seed,covered)));
+ live.filter(i=>!isFlat(i.t)).forEach(it=>segs(it).forEach(q=>{
+  if(it.kit||(it.opt&&oKind(it)))return customSolid(B,it,q);
+  solid(B,it.t,q.x,q.y,q.r,q.w,q.h,q.seed,covered);
+ }));
  let s=defs()+R(pv.x,pv.y,pv.w,pv.h,show.night?"#0d1530":"#e6eee1")+ground+B.svg();
  if(show.night){
   s+=R(pv.x,pv.y,pv.w,pv.h,"#07102e",0,`opacity=".58"`);
   const glow=(x,y,z,r,core)=>{const q=cam.pt(x,y,z);s+=C(q[0],q[1],r,tx("glow"))+(core?C(q[0],q[1],core,"#fff6cc"):"")};
   live.forEach(it=>segs(it).forEach(q=>{
+   if(it.opt&&it.opt.lights&&oKind(it)==="per"){const a=q.r*D2R;[-1,1].forEach(j=>{for(let i=0;i<4;i++){const x=-q.w/2+(i+.5)*q.w/4,y=j*q.h/2;glow(q.x+x*Math.cos(a)-y*Math.sin(a),q.y+x*Math.sin(a)+y*Math.cos(a),2.26,.55,.06)}})}
    if(it.t.startsWith("pool"))s+=`<g transform="${cam.matrix}"><ellipse cx="${q.x}" cy="${q.y}" rx="${q.w*.55}" ry="${q.h*.62}" fill="url(#pglow)" transform="rotate(${q.r} ${q.x} ${q.y})"/></g>`;
    else if(it.t==="jacuzzi"){const a=cam.pt(q.x,q.y,.76);s+=C(a[0],a[1],q.w*.55,tx("pglow"))}
    else if(it.t==="firepit"||it.t==="taboon")glow(q.x,q.y,it.t==="taboon"?.9:.45,1.7,.1);
@@ -865,7 +905,7 @@ function drawShape(){
 const POPULAR=["lawn","paving","deckPine","perWood","tree","sofa","poolF","fHedge","lPath","soil"];
 function catalogList(){
  const q=searchQ.trim().toLowerCase();
- const list=T.filter(t=>q?(t.name+t.cat+t.id).toLowerCase().includes(q):cat==="*"?POPULAR.includes(t.id):t.cat===cat);
+ const list=T.filter(t=>t.shape!=="k").filter(t=>q?(t.name+t.cat+t.id).toLowerCase().includes(q):cat==="*"?POPULAR.includes(t.id):t.cat===cat);
  return list.length?`<div class="cat">${list.map(t=>`<button data-a="add" data-v="${t.id}"><b>${t.ico}</b>${t.name}</button>`).join("")}</div>`:`<p class="mute">לא נמצאו פריטים</p>`;
 }
 function addSheet(){
@@ -877,7 +917,7 @@ function addSheet(){
 }
 function planView(){
  const g=geometry(P());
- let h=`<div class="card plancard"><svg id="plan"></svg><div class="tools"><button class="p add" data-a="openAdd">➕ הוסף</button><button data-a="zin" aria-label="הגדל">🔍+</button><button data-a="zout" aria-label="הקטן">🔍−</button><button data-a="zfit" aria-label="הצג הכל">⤢</button><button class="${gridSnap?"on":""}" data-a="gridSnap" aria-label="הצמדה לרשת">🧲</button></div></div><div id="selbox"></div>${adding?addSheet():""}`;
+ let h=`<div class="card plancard"><svg id="plan"></svg><div class="tools"><button class="p add" data-a="openAdd">➕ הוסף</button><button data-a="zin" aria-label="הגדל">🔍+</button><button data-a="zout" aria-label="הקטן">🔍−</button><button data-a="zfit" aria-label="הצג הכל">⤢</button><button class="${gridSnap?"on":""}" data-a="gridSnap" aria-label="הצמדה לרשת">🧲</button></div></div><div id="selbox"></div>${adding?addSheet():""}${kedit?kitchenSheet():""}${oedit?optSheet():""}`;
  if(!g.ok)h=`<div class="card warn">קודם צריך להשלים את המדידה במסך "שטח": ${g.err}</div>`+h;
  return h;
 }
@@ -887,9 +927,13 @@ function selBox(){
   ${p.items.length?`<details><summary>הפריטים בגינה (${p.items.length})</summary><div class="chips" style="flex-wrap:wrap">${p.items.map(i=>`<button data-a="sel" data-v="${i.id}">${TY[i.t].ico} ${TY[i.t].name}</button>`).join("")}</div></details>`:""}`;return}
  const t=TY[it.t];let h=`<div class="panel"><div class="row" style="margin:0"><b class="g">${t.ico} ${t.name}</b><button class="x" data-a="sel" data-v="" aria-label="סגור">✕</button></div>`;
  h+=`<div class="row">${t.shape!=="f"&&!it.sides?`<button data-a="rot">⟳ סובב</button><button data-a="dup">⧉ שכפל</button>`:""}<button data-a="del">🗑 מחק</button></div>`;
+ const isK=it.t==="kitchen"||it.t==="kitchenR";
+ if(isK)h+=`<div class="row"><button class="p" style="flex:1" data-a="kOpen">🍳 עצב את המטבח: כיור, מנגל, טאבון…</button></div>`;
+ const ok=oKind(it);
+ if(ok)h+=`<div class="row"><button class="p" style="flex:1" data-a="oOpen">${ok==="per"?"⛱️ עצב את הפרגולה: גג, צבע, תאורה…":"🛋️ עצב את פינת הישיבה: סידור, צבעים…"}</button></div>`;
  if(t.shape==="f")h+=`<p>ממלא את כל השטח הפנוי: <b>${dec(freeArea(p,g))} מ״ר</b></p>`;
  if(["a","c","l"].includes(t.shape)&&!it.sides){
-  h+=`<div class="row"><label>${t.shape==="l"?"אורך":"רוחב"} (מ׳)<input type="number" inputmode="decimal" step="0.1" min="0.1" data-c="w" value="${it.w}"></label>`;
+  h+=`<div class="row">${it.kit?"":`<label>${t.shape==="l"?"אורך":"רוחב"} (מ׳)<input type="number" inputmode="decimal" step="0.1" min="0.1" data-c="w" value="${it.w}"></label>`}`;
   if(t.shape!=="l")h+=`<label>עומק (מ׳)<input type="number" inputmode="decimal" step="0.1" min="0.1" data-c="h" value="${it.h}"></label>`;
   h+=`</div>`;
  }
@@ -932,10 +976,14 @@ function projView(){
 }
 function render(){
  saveUi();
+ if(tab!=="plan"||(kedit&&!kItem()))kedit=null;
+ if(tab!=="plan"||(oedit&&!oItem()))oedit=null;
+ const kb=$("#kbody"),ky=kb?kb.scrollTop:0;
  $("#main").innerHTML=({area:areaView,plan:planView,show:showView,cost:costView,proj:projView})[tab]();
  $("#nav").innerHTML=[["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"],["proj","▦","פרויקטים"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
  if(tab==="area")drawShape();
  if(tab==="plan"){drawPlan();selBox()}
+ if(ky&&$("#kbody"))$("#kbody").scrollTop=ky;
 }
 
 /* ---------- פעולות ---------- */
@@ -967,8 +1015,21 @@ const A={
  cat:v=>{cat=v;searchQ=""},
  add:v=>{adding=false;searchQ="";addItem(v)},
  sel:v=>{sel=v||null},
+ oOpen:()=>{oedit=sel;oaz=32},
+ oClose:()=>{oedit=null},
+ oPick:v=>{const [k,val]=v.split(":");oChange(o=>o[k]=val)},
+ oToggle:v=>{oChange(o=>o[v]=!o[v])},
+ oSize:(v,d)=>{const it=oItem(),u=OUI[oKind(it)];it[v]=Math.round(Math.min(u.max,Math.max(Math.min(u.min,it[v]),it[v]+d*u.step))*10)/10},
+ kOpen:()=>{kedit=sel;kmod=0},
+ kClose:()=>{kedit=null},
+ kAdd:v=>{const at=Math.min(kmod+1,kOf(kItem()).m.length);kChange(k=>k.m.splice(at,0,{k:v,w:KM[v][2]}));kmod=at;const b=$("#kbody");if(b)b.scrollTop=0},
+ kDel:()=>{if(kOf(kItem()).m.length>1)kChange(k=>k.m.splice(kmod,1));kmod=Math.max(0,kmod-1)},
+ kMove:v=>{const to=kmod+ +v;if(to<0||to>=kOf(kItem()).m.length)return;kChange(k=>k.m.splice(to,0,k.m.splice(kmod,1)[0]));kmod=to},
+ kWidth:v=>{kChange(k=>k.m[kmod].w=+v)},
+ kTop:v=>{kChange(k=>k.top=v)},
+ kFront:v=>{kChange(k=>k.front=v)},
  del:()=>{P().items=P().items.filter(i=>i.id!==sel);sel=null},
- dup:()=>{const p=P(),i=p.items.find(i=>i.id===sel),c={...i,id:uid(),x:i.x+.6,y:i.y+.6};p.items.push(c);sel=c.id},
+ dup:()=>{const p=P(),i=p.items.find(i=>i.id===sel),c={...JSON.parse(JSON.stringify(i)),id:uid(),x:i.x+.6,y:i.y+.6};p.items.push(c);sel=c.id},
  rot:()=>{const i=P().items.find(i=>i.id===sel);i.r=((i.r||0)+45)%360},
  free:()=>{delete P().items.find(i=>i.id===sel).sides},
  side:(v,n)=>{const i=P().items.find(i=>i.id===sel),s=new Set(i.sides||[]);s.has(n)?s.delete(n):s.add(n);if(s.size)i.sides=[...s];else delete i.sides},
@@ -995,7 +1056,7 @@ const A={
  delP:v=>{delete store.list[v];if(db){chain=chain.then(()=>db.collection("data/users/"+uidStr).doc(v).delete()).catch(()=>{})}
   if(!store.list[store.cur]){let k=Object.keys(store.list)[0];if(!k){const p=newProject("הגינה שלי");store.list[p.id]=p;k=p.id}store.cur=k}hist=[];persist()}
 };
-const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more"]);
+const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more","kOpen","kClose","oOpen","oClose"]);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;
  const a=b.dataset.a;
@@ -1031,6 +1092,266 @@ document.addEventListener("change",e=>{
  else if(c==="cont"||c==="pm"||c==="pq"){const y=scrollY;render();scrollTo(0,y)}
 });
 $("#undo").onclick=()=>{const s=hist.pop();if(!s)return;const p=JSON.parse(s);store.list[p.id]=p;store.cur=p.id;sel=null;save();render()};
+
+/* ---------- מעצב מטבח חוץ ---------- */
+/* מודולים: [שם, אייקון, רוחב רגיל, פריט מחיר] */
+const KM={
+ cab:["ארון + משטח","🚪",.6,""],drawers:["מגירות","🗄️",.6,"kDraw"],open:["מדף פתוח","🪵",.6,""],
+ sink:["כיור + ברז","🚰",.8,"kSink"],grill:["מנגל גז","🔥",.9,"kGas"],charcoal:["מנגל פחמים","🍖",.9,"kCoal"],
+ taboon:["טאבון","🍕",.9,"kTaboon"],burner:["כיריים צד","♨️",.4,"kBurner"],fridge:["מקרר חוץ","🧊",.6,"kFridge"],
+ trash:["מגירת אשפה","🗑️",.4,"kTrash"],bar:["בר ישיבה","🍹",1.2,"kBar"]
+};
+const KTOPS={granite:["גרניט אפור","#6c6f75"],quartz:["קוורץ בהיר","#e4e1d8"],concrete:["בטון","#a9a6a0"],steel:["נירוסטה","#c3c9cd"],wood:["עץ","#b07d43"]};
+const KFRONTS={wood:["עץ","#a97c4e"],dark:["אנתרציט","#4a4e53"],white:["לבן","#e9e6de"],olive:["זית","#78805a"],stone:["אבן","#b3a690"]};
+const KW=[.4,.6,.8,.9,1.2];
+let kedit=null,kmod=0,kdrag=null;
+const kDef=()=>({top:"granite",front:"wood",m:[{k:"sink",w:.8},{k:"cab",w:.6},{k:"grill",w:.9}]});
+const kItem=()=>P().items.find(i=>i.id===kedit);
+const kOf=it=>it.kit||kDef();
+const kLen=kit=>Math.round(kit.m.reduce((s,m)=>s+m.w,0)*100)/100;
+/* כל שינוי נשמר בפריט עצמו; אורך הפריט = סכום המודולים */
+function kChange(fn){const it=kItem();if(!it)return;const kit=JSON.parse(JSON.stringify(kOf(it)));fn(kit);it.kit=kit;it.w=kLen(kit)}
+function kCost(it){
+ const p=P(),all=rows({...p,items:[{...it,kit:kOf(it),w:kLen(kOf(it))}],extra:{}});
+ return all.reduce((s,x)=>s+x.total,0);
+}
+
+/* חזית: y שלילי = גובה */
+function kFrontMod(k,x,w,top,front){
+ const T0=-.93,dark=shade(front,.7),cx=x+w/2;
+ const door=(dx,dw,y,dh)=>R(dx+.02,y+.02,dw-.04,dh-.04,front,.015,`stroke="${dark}" stroke-width=".012"`);
+ const handle=(hx,hy,vert)=>vert?R(hx-.01,hy,.02,.14,"#d9dcde",.008):R(hx-.08,hy-.01,.16,.02,"#d9dcde",.008);
+ const doors=()=>w>.55?door(x,w/2,-.86,.78)+door(cx,w/2,-.86,.78)+handle(cx-.07,-.7,1)+handle(cx+.07,-.7,1):door(x,w,-.86,.78)+handle(x+w-.09,-.7,1);
+ if(k==="bar")return R(x,T0,w,.07,top)+R(x+.04,-.86,.05,.86,"#55504a")+R(x+w-.09,-.86,.05,.86,"#55504a")
+  +[.28,.72].map(q=>{const sx=x+w*q;return R(sx-.16,-.64,.32,.07,"#8a6238",.02)+Ln(sx-.11,-.57,sx-.14,0,"#55504a",.03)+Ln(sx+.11,-.57,sx+.14,0,"#55504a",.03)+Ln(sx-.12,-.2,sx+.12,-.2,"#55504a",.02)}).join("");
+ let s=R(x,-.86,w,.86,dark)+R(x+.015,-.08,w-.03,.08,"#2e2b28");
+ if(k==="drawers")s+=[0,1,2].map(i=>door(x,w,-.86+i*.26,.26)+handle(cx,-.79+i*.26)).join("");
+ else if(k==="open")s+=R(x+.04,-.82,w-.08,.72,"#3a332c",.02)+R(x+.04,-.47,w-.08,.035,front)+[0,1,2].map(i=>C(x+w*(.3+i*.2),-.17,Math.min(.07,w*.1),"#b98a55",`stroke="#6d4c2c" stroke-width=".015"`)).join("")+R(cx-.12,-.62,.1,.15,"#d8d3c6",.02)+R(cx+.03,-.6,.09,.13,"#7fa0a8",.02);
+ else if(k==="fridge")s+=R(x+.03,-.85,w-.06,.76,"#c9cfd3",.03)+R(x+.07,-.8,w-.14,.62,"#2f4550",.02)+[0,1].map(j=>R(x+.09,-.58+j*.3,w-.18,.012,"#9fb4bd")+[0,1,2,3].map(i=>R(x+.11+i*(w-.24)/4,-.72+j*.3,(w-.24)/7,.14,["#c2603f","#4f8f3a","#d9b13b","#5b8ac8"][i],.015)).join("")).join("")+handle(x+w-.11,-.66,1);
+ else if(k==="grill"){s+=R(x+.02,-.86,w-.04,.16,"#c3c9cd",.01)+Array.from({length:w>.7?4:2},(_,i,a)=>0).map((_,i)=>{const n=w>.7?4:2;return C(x+w*(i+1)/(n+1),-.78,.032,"#2e3033")}).join("")+door(x,w/2,-.7,.62)+door(cx,w/2,-.7,.62)+handle(cx-.07,-.56,1)+handle(cx+.07,-.56,1)}
+ else if(k==="trash")s+=door(x,w,-.86,.78)+handle(cx,-.76)+`<text x="${cx}" y="-.4" font-size=".2" text-anchor="middle">♻️</text>`;
+ else s+=doors();
+ s+=R(x,T0,w,.07,top);
+ if(k==="sink")s+=R(x+w*.14,T0-.012,w*.72,.03,"#dfe4e7",.01)+`<path d="M${cx} ${T0}V${T0-.27}Q${cx} ${T0-.37} ${cx+.1} ${T0-.36}Q${cx+.18} ${T0-.35} ${cx+.17} ${T0-.24}" fill="none" stroke="#8b979e" stroke-width=".04" stroke-linecap="round"/>`+R(cx-.09,T0-.1,.06,.025,"#8b979e",.01)+C(cx+.17,T0-.19,.014,"#4ba3dd")+C(cx+.17,T0-.13,.011,"#4ba3dd");
+ if(k==="grill")s+=`<path d="M${x+.05} ${T0}V${T0-.18}Q${x+.07} ${T0-.34} ${x+.22} ${T0-.35}H${x+w-.22}Q${x+w-.07} ${T0-.34} ${x+w-.05} ${T0-.18}V${T0}Z" fill="#35373b" stroke="#1d1e20" stroke-width=".012"/>`+R(cx-w*.28,T0-.15,w*.56,.035,"#d5d9db",.015)+C(cx,T0-.27,.032,"#e8e4da");
+ if(k==="charcoal")s+=R(x+.05,T0-.16,w-.1,.16,"#2b2b2d",.03)+Ln(x+.07,T0-.17,x+w-.07,T0-.17,"#9a9da0",.022)+Array.from({length:7},(_,i)=>C(x+.12+i*(w-.24)/6,T0-.1,.028,i%2?"#f2761f":"#ffb52e")).join("")+[.25,.5,.75].map(q=>`<path d="M${x+w*q} ${T0-.21}q.05 -.06 0 -.12q-.05 -.06 0 -.11" fill="none" stroke="#b8bcc0" stroke-width=".015"/>`).join("");
+ if(k==="taboon"){const r=Math.min(w*.46,.42);s+=`<path d="M${cx-r} ${T0}A${r} ${r*1.15} 0 0 1 ${cx+r} ${T0}Z" fill="#bf6e45" stroke="#8d4a31" stroke-width=".025"/>`+`<path d="M${cx-r*.45} ${T0}V${T0-r*.3}A${r*.45} ${r*.4} 0 0 1 ${cx+r*.45} ${T0-r*.3}V${T0}Z" fill="#2a1a12"/>`+C(cx,T0-.07,.045,"#f2761f")+C(cx+.03,T0-.05,.025,"#ffd44a")+R(cx+r*.25,T0-r*1.15-.22,.09,.3,"#6d4030",.01)}
+ if(k==="burner")s+=R(x+.05,T0-.025,w-.1,.03,"#2b2b2d",.008)+`<path d="M${cx-.08} ${T0-.04}q.02 -.09 .08 -.12q-.01 .05 .05 .07q.04 .02 .03 .05Z" fill="#4ba3dd"/>`;
+ return s;
+}
+function kFrontSvg(kit,mark){
+ const W=kLen(kit),vw=Math.max(W,2.4)+.2,vx=W/2-vw/2,top=KTOPS[kit.top][1],front=KFRONTS[kit.front][1];
+ let x=0,s=R(vx,-1.75,vw,1.75,"#e9efe4")+R(vx,0,vw,.22,"#c8bba6"),hl="";
+ kit.m.forEach((m,i)=>{
+  s+=`<g data-m="${i}">${R(x,-1.55,m.w,1.55,"transparent")}${kFrontMod(m.k,x,m.w,top,front)}</g>`;
+  s+=`<text x="${x+m.w/2}" y=".15" font-size=".1" text-anchor="middle" direction="ltr" fill="#33402f" font-family="Arial">${Math.round(m.w*100)}</text>`;
+  if(i===mark)hl=R(x+.01,-1.55,m.w-.02,1.55,"none",.05,`stroke="#ff5a1f" stroke-width=".03" stroke-dasharray=".08 .05" pointer-events="none"`);
+  x+=m.w;
+ });
+ return {box:`${vx} -1.7 ${vw} 1.92`,svg:s+hl};
+}
+/* מבט על */
+function kTopArt(it){
+ const kit=it.kit,h=it.h,top=KTOPS[kit.top][1];let x=-it.w/2,s="";
+ kit.m.forEach(m=>{const w=m.w,cx=x+w/2,k=m.k;
+  s+=R(x,-h/2,w,h,top,.02,`stroke="#3f3a36" stroke-width=".025"`);
+  if(k==="sink")s+=R(cx-w*.32,-h*.2,w*.64,h*.52,"#c9ced2",.07)+R(cx-w*.26,-h*.14,w*.52,h*.4,"#8f979d",.05)+C(cx,-h*.32,.045,"#eef1f3")+Ln(cx,-h*.32,cx,-h*.1,"#eef1f3",.045);
+  if(k==="grill"||k==="charcoal"){s+=R(x+.05,-h*.38,w-.1,h*.74,k==="grill"?"#c2c6c9":"#4a4a4c",.04)+R(x+.09,-h*.31,w-.18,h*.55,"#222",.02);for(let i=x+.14;i<x+w-.1;i+=.075)s+=Ln(i,-h*.29,i,h*.22,k==="grill"?"#8b8b8b":"#d9772f",.018)}
+  if(k==="taboon"){const r=Math.min(w,h)*.46;s+=C(cx,0,r,"#8d4a31")+C(cx,0,r*.8,"#bf6e45")+C(cx-r*.2,-r*.2,r*.4,"#d4885c")+R(cx-r*.35,r*.65,r*.7,r*.3,"#241610",.03)}
+  if(k==="burner")s+=C(cx,0,Math.min(w,h)*.28,"#2b2b2d")+C(cx,0,Math.min(w,h)*.12,"#6d7074");
+  if(k==="fridge")s+=R(x+.06,-h*.35,w-.12,h*.6,"none",.03,`stroke="#2f4550" stroke-width=".025" stroke-dasharray=".07 .05"`);
+  if(k==="trash")s+=C(cx,0,Math.min(w,h)*.18,"#3f3a36");
+  if(k==="bar")s+=[.28,.72].map(q=>C(x+w*q,h/2+.2,.17,"#8a6238",`stroke="#55504a" stroke-width=".025"`)).join("");
+  if(k!=="bar")s+=R(x,h/2-.05,w,.05,KFRONTS[kit.front][1]);
+  x+=w;
+ });
+ return s;
+}
+/* תלת־ממד: כל מודול מקובץ בנפרד */
+function kSolid(it,q,box,cyl,ball,groupAt){
+ const kit=it.kit,h=q.h,top=KTOPS[kit.top][1],front=KFRONTS[kit.front][1];let x=-q.w/2;
+ kit.m.forEach(m=>{const w=m.w,cx=x+w/2,k=m.k;x+=w;
+  groupAt(cx,()=>{
+   if(k==="bar"){[-1,1].forEach(a=>box(cx+a*(w/2-.07),0,.06,h*.8,0,.86,"#55504a"));box(cx,0,w,h,.86,.93,top);[-.22,.22].forEach(a=>{cyl(cx+a*w,h/2+.22,.04,0,.6,"#55504a");cyl(cx+a*w,h/2+.22,.17,.6,.68,"#8a6238")});return}
+   box(cx,0,w,h,0,.86,shade2(front));box(cx,h/2+.012,w-.05,.02,.08,.82,k==="fridge"?"#2f4550":k==="open"?"#3a332c":front);box(cx,0,w,h+.05,.86,.93,top);
+   if(k==="sink"){box(cx,0,w*.62,h*.55,.93,.945,"#aeb6bc");cyl(cx,-h*.3,.025,.93,1.28,"#8b979e");box(cx,-h*.17,.04,h*.26,1.24,1.28,"#8b979e")}
+   if(k==="grill"){box(cx,0,w*.86,h*.78,.93,1.1,"#35373b");box(cx,0,w*.78,h*.62,1.1,1.2,"#45474c");box(cx,h*.4,w*.5,.04,1.08,1.11,"#d5d9db")}
+   if(k==="charcoal"){box(cx,0,w*.84,h*.72,.93,1.08,"#2b2b2d");box(cx,0,w*.72,h*.55,1.08,1.1,"#d9772f")}
+   if(k==="taboon"){const r=Math.min(w,h)*.46;[[1,1.1],[.82,1.24],[.52,1.34]].forEach((a,i)=>cyl(cx,0,r*a[0],i?[1.1,1.24][i-1]:.93,a[1],"#bf6e45"));box(cx,r*.98,r*.8,.03,.95,1.1,"#241610");cyl(cx,-r*.35,.06,1.34,1.6,"#5b3324")}
+   if(k==="burner"){cyl(cx,0,Math.min(w,h)*.28,.93,.96,"#2b2b2d");ball(cx,0,1.0,.05,"#4ba3dd",.1)}
+  });
+ });
+}
+function kitchenSheet(){
+ const it=kItem();if(!it)return "";
+ const kit=kOf(it);kmod=Math.max(0,Math.min(kmod,kit.m.length-1));
+ const m=kit.m[kmod],f=kFrontSvg(kit,kmod);
+ const sw=(obj,cur,act)=>`<div class="chips">${Object.entries(obj).map(([k,v])=>`<button class="${k===cur?"on":""}" data-a="${act}" data-v="${k}"><i class="dot" style="background:${v[1]}"></i>${v[0]}</button>`).join("")}</div>`;
+ return `<div class="shade" data-a="kClose"></div><div class="sheet kitchen" role="dialog" aria-label="עיצוב המטבח">
+ <div class="head"><h2>🍳 המטבח שלי</h2><button class="p" data-a="kClose">✓ סיום</button></div>
+ <svg id="kfront" viewBox="${f.box}">${f.svg}</svg>
+ <div class="ksum"><span>אורך <b>${dec(kLen(kit))} מ׳</b></span><span>הערכה <b>${money(kCost(it))}</b></span></div>
+ <div class="list" id="kbody">
+ <div class="kcur"><b>${KM[m.k][1]} ${KM[m.k][0]}</b>
+  <div class="row"><button data-a="kMove" data-v="1" ${kmod===kit.m.length-1?"disabled":""}>→ ימינה</button><button data-a="kMove" data-v="-1" ${kmod===0?"disabled":""}>שמאלה ←</button><button data-a="kDel" ${kit.m.length<2?"disabled":""}>🗑 הסר</button></div>
+  <div class="chips">${KW.map(w=>`<button class="${Math.abs(m.w-w)<.01?"on":""}" data-a="kWidth" data-v="${w}">${w*100} ס״מ</button>`).join("")}</div></div>
+ <h3>הוסף למטבח</h3><div class="cat">${Object.entries(KM).map(([k,v])=>`<button data-a="kAdd" data-v="${k}"><b>${v[1]}</b>${v[0]}</button>`).join("")}</div>
+ <h3>משטח עבודה</h3>${sw(KTOPS,kit.top,"kTop")}
+ <h3>צבע חזיתות</h3>${sw(KFRONTS,kit.front,"kFront")}
+ <p class="mute">גרור חלק בציור לצדדים כדי לשנות מקום. המחירים הם הערכה כללית; אפשר לשנות אותם במסך "עלויות".</p>
+ </div></div>`;
+}
+function kPreview(){const el=$("#kfront"),it=kItem();if(!el||!it)return;const f=kFrontSvg(kOf(it),kmod);el.setAttribute("viewBox",f.box);el.innerHTML=f.svg}
+/* גרירה לצדדים בציור החזית; לחיצה בוחרת */
+document.addEventListener("pointerdown",e=>{
+ const svg=e.target.closest&&e.target.closest("#kfront");if(!svg)return;
+ const g=e.target.closest("[data-m]");if(!g)return;
+ kdrag={svg,i:+g.getAttribute("data-m"),sx:e.clientX,on:false};svg.setPointerCapture(e.pointerId);
+});
+document.addEventListener("pointermove",e=>{
+ const d=kdrag;if(!d)return;
+ if(!d.on){if(Math.abs(e.clientX-d.sx)<12)return;d.on=true;snap();kmod=d.i}
+ const x=toM(d.svg,e)[0],kit=kOf(kItem());let a=0,to=kit.m.length-1;
+ for(let i=0;i<kit.m.length;i++){if(x<a+kit.m[i].w){to=i;break}a+=kit.m[i].w}
+ if(to!==kmod){kChange(k=>k.m.splice(to,0,k.m.splice(kmod,1)[0]));kmod=to;kPreview()}
+});
+document.addEventListener("pointerup",()=>{const d=kdrag;if(!d)return;kdrag=null;if(!d.on)kmod=d.i;else save();render()});
+document.addEventListener("pointercancel",()=>{if(!kdrag)return;const on=kdrag.on;kdrag=null;if(on){save();render()}});
+
+/* ---------- מעצב פרגולה ופינת ישיבה ---------- */
+const PCOL={mat:["לפי החומר",""],white:["לבן","#e8e6e0"],dark:["אנתרציט","#4d555c"],wood:["עץ בהיר","#b98748"],brown:["אגוז","#7a4e2c"]};
+const CUSH={cream:["קרם","#e8e0d0"],grey:["אפור","#9aa0a4"],terra:["טרקוטה","#c2704f"],blue:["כחול","#5f83a8"],green:["ירוק","#7f9a72"]};
+const FRAME={wood:["עץ","#8a6f55"],rattan:["ראטן כהה","#51443a"],white:["לבן","#dedbd3"],dark:["אנתרציט","#44494e"]};
+const ODEF={
+ per:{roof:"slats",col:"mat",back:false,right:false,left:false,lights:false,fan:false,curt:false},
+ sofa:{layout:"L",cush:"cream",frame:"wood",table:"coffee",rug:false,ott:false}
+};
+const OUI={
+ per:{title:"⛱️ הפרגולה שלי",step:.5,min:1.5,max:12,groups:[
+  ["roof","גג",{slats:["קורות פתוחות"],dense:["קורות צפופות"],solid:["גג אטום"],fabric:["בד הצללה"]}],
+  ["col","צבע",PCOL]],
+  toggles:[["back","קיר מסתור אחורי"],["right","מסתור ימני"],["left","מסתור שמאלי"],["lights","שרשרת תאורה"],["fan","מאוורר תקרה"],["curt","וילונות בצדדים"]]},
+ sofa:{title:"🛋️ פינת הישיבה שלי",step:.2,min:1.6,max:6,groups:[
+  ["layout","סידור",{L:["צורת ר׳"],U:["צורת ח׳"],chairs:["ספה + 2 כורסאות"],face:["שתי ספות מול"]}],
+  ["cush","צבע כריות",CUSH],["frame","מסגרת",FRAME],
+  ["table","שולחן",{coffee:["שולחן קפה"],fire:["שולחן אש"],none:["בלי"]}]],
+  toggles:[["rug","שטיח חוץ"],["ott","הדום"]]}
+};
+const oKind=it=>it&&["perAlu","perLook","perWood"].includes(it.t)?"per":it&&it.t==="sofa"?"sofa":"";
+const oOf=it=>({...ODEF[oKind(it)],...it.opt});
+/* תוספות מחיר: [פריט מחיר, כמות] */
+function oExtras(it){
+ const o=oOf(it),w=it.w,h=it.h,e=[];
+ if(oKind(it)==="per"){
+  const r={dense:"kDense",solid:"kRoof",fabric:"kFabric"}[o.roof];if(r)e.push([r,w*h]);
+  const len=(o.back?w:0)+(o.right?h:0)+(o.left?h:0);if(len)e.push(["kScreen",len]);
+  if(o.lights)e.push(["lString",2*(w+h)]);if(o.fan)e.push(["kFan",1]);if(o.curt)e.push(["kCurtain",2*h]);
+ }else{
+  if(o.layout==="U"||o.layout==="face")e.push(["kSofaX",1]);if(o.layout==="chairs")e.push(["kArm",2]);
+  if(o.table==="fire")e.push(["kFireT",1]);if(o.rug)e.push(["kRug",1]);if(o.ott)e.push(["kOtt",1]);
+ }
+ return e;
+}
+/* חלקי פינת הישיבה במערכת הצירים של הפריט */
+function sofaParts(it){
+ const o=oOf(it),w=it.w,h=it.h,d=Math.min(.75,Math.min(w,h)*.34),seats=[];
+ /* [x,y,רוחב,עומק,צד המשענת] */
+ seats.push([0,-h/2+d/2,w,d,"back"]);
+ if(o.layout==="L"||o.layout==="U")seats.push([-w/2+d/2,d/2,d,h-d,"left"]);
+ if(o.layout==="U")seats.push([w/2-d/2,d/2,d,h-d,"right"]);
+ if(o.layout==="chairs"){const cd=Math.min(.7,(h-d)*.6);seats.push([-w/2+d/2,d/2,d,cd,"left"],[w/2-d/2,d/2,d,cd,"right"])}
+ if(o.layout==="face")seats.push([0,h/2-d/2,w,d,"front"]);
+ const side=o.layout==="L"?1:0;
+ const tw=Math.max(.35,Math.min(1,(w-2*d)*.7)),th=Math.max(.3,Math.min(.7,(h-(o.layout==="face"?2*d:d))*.5));
+ const ty=o.layout==="face"?0:d/2;
+ const ott=o.ott?[side?w/2-.35:w*.22,o.layout==="face"?0:h/2-.3,.5,.45]:null;
+ return {o,d,seats,table:o.table==="none"?null:[side*d/2,ty,tw,th],ott};
+}
+const backStrip=([x,y,w,h,s],t)=>s==="back"?[x,y-h/2+t/2,w,t]:s==="front"?[x,y+h/2-t/2,w,t]:s==="left"?[x-w/2+t/2,y,t,h]:[x+w/2-t/2,y,t,h];
+function oTopArt(it){
+ const w=it.w,h=it.h,x=-w/2,y=-h/2;
+ if(oKind(it)==="sofa"){
+  const p=sofaParts(it),o=p.o,fr=FRAME[o.frame][1],cu=CUSH[o.cush][1],rc=(a,f,rx,ex)=>R(a[0]-a[2]/2,a[1]-a[3]/2,a[2],a[3],f,rx,ex);
+  let s=o.rug?R(x+.05,y+.05,w-.1,h-.1,"#b9a48a",.12,`stroke="#8d7760" stroke-width=".06"`):"";
+  p.seats.forEach(q=>{s+=rc(q,fr,.08)+rc([q[0],q[1],q[2]-.12,q[3]-.12],cu,.07)+rc(backStrip(q,.2),fr,.05)});
+  if(p.table){const t=p.table;s+=o.table==="fire"?rc(t,"#55565a",.06)+rc([t[0],t[1],t[2]*.7,t[3]*.4],"#f2761f",.08)+rc([t[0],t[1],t[2]*.4,t[3]*.2],"#ffd44a",.06):rc(t,"#7d442b",.08)}
+  if(p.ott)s+=rc(p.ott,fr,.1)+rc([p.ott[0],p.ott[1],p.ott[2]-.1,p.ott[3]-.1],cu,.09);
+  return s;
+ }
+ const o=oOf(it),base=it.t==="perAlu"?"#68727a":it.t==="perLook"?"#9c6b38":"#b98748",col=PCOL[o.col][1]||base;
+ let s="";
+ if(o.roof==="solid")s+=R(x,y,w,h,col,.03,`opacity=".45"`);
+ else if(o.roof==="fabric")s+=R(x,y,w,h,"#e8d6a2",.03,`opacity=".5"`);
+ else{s+=R(x,y,w,h,col,0,`opacity=".07"`);const st=o.roof==="dense"?.17:.32;for(let i=x+st;i<w/2-.08;i+=st)s+=R(i-.04,y,.08,h,col,.01,`opacity=".55"`)}
+ s+=R(x,y,w,h,"none",0,`stroke="${col}" stroke-width=".13"`);
+ if(o.back)s+=R(x,y-.06,w,.14,col);if(o.right)s+=R(w/2-.07,y,.14,h,col);if(o.left)s+=R(x-.07,y,.14,h,col);
+ if(o.curt)[[x,y],[w/2-.14,y],[x,h/2-.4],[w/2-.14,h/2-.4]].forEach(a=>s+=R(a[0],a[1],.14,.4,"#f4efe4",.06));
+ if(o.fan)s+=[0,60,120].map(a=>`<ellipse rx="${Math.min(w,h)*.2}" ry=".07" fill="#3f3f42" transform="rotate(${a})"/>`).join("")+C(0,0,.09,"#ddd");
+ if(o.lights){const dots=(ax,ay,bx,by)=>{const n=Math.max(2,Math.round(Math.hypot(bx-ax,by-ay)/.5));let r="";for(let i=0;i<=n;i++)r+=C(ax+(bx-ax)*i/n,ay+(by-ay)*i/n,.06,"#ffd447",`stroke="#8a6d10" stroke-width=".015"`);return r};s+=dots(x,y,w/2,y)+dots(x,h/2,w/2,h/2)+dots(x,y,x,h/2)+dots(w/2,y,w/2,h/2)}
+ [[x,y],[w/2,y],[x,h/2],[w/2,h/2]].forEach(a=>s+=R(a[0]-.1,a[1]-.1,.2,.2,col,.02,`stroke="#2d2a26" stroke-width=".025"`));
+ return s;
+}
+/* ציור תלת־ממדי של פריט מעוצב (מטבח, פרגולה, ישיבה) */
+function customSolid(B,it,q){
+ const a=q.r*D2R,c=Math.cos(a),sn=Math.sin(a),W=(x,y)=>[q.x+x*c-y*sn,q.y+x*sn+y*c];
+ const rect=(x,y,w,h)=>[W(x-w/2,y-h/2),W(x+w/2,y-h/2),W(x+w/2,y+h/2),W(x-w/2,y+h/2)];
+ const box=(x,y,w,h,z0,z1,col,o)=>B.prism(rect(x,y,w,h),z0,z1,col,o);
+ const cyl=(x,y,r,z0,z1,col)=>B.prism(Array.from({length:12},(_,i)=>W(x+Math.cos(i/12*6.2832)*r,y+Math.sin(i/12*6.2832)*r)),z0,z1,col);
+ const ball=(x,y,z,r,col,bias)=>B.ball(...W(x,y),z,r,col,bias);
+ const group=fn=>B.grouped(q.x,q.y,fn);
+ const w=q.w,h=q.h;
+ if(it.kit)return kSolid(it,q,box,cyl,ball,(x,fn)=>B.grouped(...W(x,0),fn));
+ if(oKind(it)==="sofa")return group(()=>{
+  const p=sofaParts({...it,w,h}),o=p.o,fr=FRAME[o.frame][1],cu=CUSH[o.cush][1];
+  if(o.rug)B.poly(rect(0,0,w-.1,h-.1).map(v=>[...v,.015]),"#b9a48a",1,-50);
+  p.seats.forEach(s=>{box(s[0],s[1],s[2],s[3],0,.4,fr,{top:cu});const b=backStrip(s,.2);box(b[0],b[1],b[2],b[3],.4,.85,fr,{top:cu})});
+  if(p.table){const t=p.table;box(t[0],t[1],t[2],t[3],0,.38,o.table==="fire"?"#55565a":"#7d442b");if(o.table==="fire"){ball(t[0],t[1],.48,Math.min(t[2],t[3])*.2,"#f2761f",.3);ball(t[0],t[1],.6,Math.min(t[2],t[3])*.11,"#ffd44a",.4)}}
+  if(p.ott)box(p.ott[0],p.ott[1],p.ott[2],p.ott[3],0,.36,fr,{top:cu});
+ });
+ const o=oOf(it),base=it.t==="perAlu"?"#69747c":it.t==="perLook"?"#9c6b38":"#b98748",col=PCOL[o.col][1]||base,H=2.5;
+ const spans=(len,step,fn)=>{const n=Math.max(1,Math.ceil(len/step));for(let i=0;i<n;i++)fn(-len/2+(i+.5)*len/n,len/n)};
+ [-1,1].forEach(i=>[-1,1].forEach(j=>box(i*(w/2-.08),j*(h/2-.08),.13,.13,0,H,col)));
+ [-1,1].forEach(j=>spans(w,.6,(x,l)=>box(x,j*(h/2-.08),l,.11,H-.18,H,col)));
+ if(o.roof==="solid"||o.roof==="fabric"){const f=o.roof==="fabric";spans(w,.9,(x,l)=>spans(h,.9,(y,m)=>B.poly(rect(x,y,l,m).map(v=>[...v,H+.06]),f?"#e8d6a2":shade(col,1.05),f?.72:.88,.05)))}
+ else{const n=Math.max(2,Math.round(w/(o.roof==="dense"?.24:.45)));for(let i=0;i<=n;i++)spans(h,.6,(y,m)=>box(-w/2+i*w/n,y,.07,m,H,H+.09,col,{op:.92}))}
+ for(let z=.2;z<2.1;z+=.24){
+  if(o.back)spans(w-.2,.6,(x,l)=>box(x,-h/2+.08,l,.04,z,z+.15,col,{op:.85}));
+  if(o.right)spans(h-.2,.6,(y,l)=>box(w/2-.08,y,.04,l,z,z+.15,col,{op:.85}));
+  if(o.left)spans(h-.2,.6,(y,l)=>box(-w/2+.08,y,.04,l,z,z+.15,col,{op:.85}));
+ }
+ if(o.curt)[-1,1].forEach(i=>[-1,1].forEach(j=>box(i*(w/2-.08),j*(h/2-.34),.07,.32,.05,H-.18,"#f4efe4",{op:.92})));
+ if(o.fan){box(0,0,.05,.05,2.2,H,"#888");[0,1,2].forEach(i=>{const t=i*2.094,r=Math.min(w,h)*.22;B.line([...W(0,0),2.2],[...W(Math.cos(t)*r,Math.sin(t)*r),2.2],"#3f3f42",.11,.2)});ball(0,0,2.18,.09,"#ddd",.3)}
+ if(o.lights){const run=(ax,ay,bx,by)=>{const n=Math.max(2,Math.round(Math.hypot(bx-ax,by-ay)/.45));for(let i=0;i<=n;i++)ball(ax+(bx-ax)*i/n,ay+(by-ay)*i/n,H-.24,.055,"#ffe08a",.35)};run(-w/2,-h/2,w/2,-h/2);run(-w/2,h/2,w/2,h/2);run(-w/2,-h/2,-w/2,h/2);run(w/2,-h/2,w/2,h/2)}
+}
+let oedit=null,oaz=32,oturn=null;
+const oItem=()=>P().items.find(i=>i.id===oedit);
+function oChange(fn){const it=oItem();if(!it)return;const o=oOf(it);fn(o,it);it.opt=o}
+function oCost(it){return rows({...P(),items:[{...it,opt:oOf(it)}],extra:{}}).reduce((s,x)=>s+x.total,0)}
+function oPreviewSvg(it){
+ const keep={az:show.az,el:show.el};show.az=oaz;
+ const cam=camera(oaz,32),B=builder(cam);Object.assign(show,keep);
+ customSolid(B,{...it,opt:oOf(it)},{x:0,y:0,r:0,w:it.w,h:it.h});
+ const rad=Math.hypot(it.w,it.h)/2+.25,tall=oKind(it)==="per"?2.8:1,mid=cam.pt(0,0,0);
+ const top=rad*cam.se+tall*cam.ce+.1,low=rad*cam.se+.15,v={x:mid[0]-rad,y:mid[1]-top,w:rad*2,h:top+low};
+ const floor=[[-it.w/2-.2,-it.h/2-.2],[it.w/2+.2,-it.h/2-.2],[it.w/2+.2,it.h/2+.2],[-it.w/2-.2,it.h/2+.2]].map(p=>cam.pt(p[0],p[1],0).join(",")).join(" ");
+ return {box:`${v.x} ${v.y} ${v.w} ${v.h}`,svg:`<polygon points="${floor}" fill="#d8cdb8"/>`+B.svg()};
+}
+function optSheet(){
+ const it=oItem();if(!it)return "";
+ const k=oKind(it),u=OUI[k],o=oOf(it),f=oPreviewSvg(it);
+ const dim=(key,name)=>`<div class="odim"><span>${name}</span><button data-a="oSize" data-v="${key}" data-i="-1" aria-label="להקטין ${name}">−</button><b>${dec(it[key])} מ׳</b><button data-a="oSize" data-v="${key}" data-i="1" aria-label="להגדיל ${name}">+</button></div>`;
+ return `<div class="shade" data-a="oClose"></div><div class="sheet kitchen" role="dialog" aria-label="${u.title}">
+ <div class="head"><h2>${u.title}</h2><button class="p" data-a="oClose">✓ סיום</button></div>
+ <svg id="oview" viewBox="${f.box}">${f.svg}</svg>
+ <div class="ksum"><span class="mute">גרור לצדדים לסיבוב</span><span>הערכה <b>${money(oCost(it))}</b></span></div>
+ <div class="list" id="kbody">${dim("w","רוחב")}${dim("h","עומק")}
+ ${u.groups.map(([key,name,ch])=>`<h3>${name}</h3><div class="chips">${Object.entries(ch).map(([v,c])=>`<button class="${o[key]===v?"on":""}" data-a="oPick" data-v="${key}:${v}">${c[1]?`<i class="dot" style="background:${c[1]}"></i>`:""}${c[0]}</button>`).join("")}</div>`).join("")}
+ <h3>תוספות</h3><div class="chips">${u.toggles.map(([key,name])=>`<button class="${o[key]?"on":""}" data-a="oToggle" data-v="${key}">${o[key]?"✓ ":"+ "}${name}</button>`).join("")}</div>
+ <p class="mute">מחירי התוספות הם הערכה כללית; אפשר לשנות אותם במסך "עלויות".</p></div></div>`;
+}
+document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.closest("#oview");if(!s)return;oturn={x:e.clientX,az:oaz};s.setPointerCapture(e.pointerId)});
+document.addEventListener("pointermove",e=>{if(!oturn)return;oaz=oturn.az-(e.clientX-oturn.x)*.7;const el=$("#oview"),it=oItem();if(el&&it){const f=oPreviewSvg(it);el.setAttribute("viewBox",f.box);el.innerHTML=f.svg}});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{oturn=null}));
 
 /* גרירה וציור */
 let drag=null;
