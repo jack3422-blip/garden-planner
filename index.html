@@ -35,7 +35,7 @@ nav button{border:0;font-size:12px;padding:6px 2px;min-height:54px;border-radius
 nav button span{display:block;font-size:20px;line-height:1.15}
 nav button.on{background:var(--soft);color:var(--acc)}
 svg{display:block;width:100%;direction:ltr;user-select:none;-webkit-user-select:none;border-radius:12px;background:var(--bg)}
-#plan{height:56vh;min-height:320px;touch-action:none;cursor:grab}
+#plan{height:56vh;min-height:320px;touch-action:pan-y;cursor:grab}
 #plan:active{cursor:grabbing}
 #shape{height:260px}
 #show{max-height:72vh}
@@ -542,6 +542,7 @@ function handles(it,g,fs){
  let s=`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" ${dash} pointer-events="none"/>`;
  const knob=(x,y,k,ch)=>`<g data-h="${k}">${C(x,y,fs*2.1,"transparent")}${C(x,y,fs*1.0,"#ff5a1f",`stroke="#fff" stroke-width="${fs*.22}"`)}<text x="${x}" y="${y}" font-size="${fs*1.15}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="700">${ch}</text></g>`;
  if(t.shape!=="p"){s+=knob(w/2+fs*.4,t.shape==="l"?0:h/2+fs*.4,"size","⤡")+Ln(0,-h/2,0,-h/2-fs*2.2,"#ff5a1f",fs*.15)+knob(0,-h/2-fs*2.2,"rot","↻")}
+ s+=knob(0,0,"move","✥");
  return `<g transform="translate(${it.x} ${it.y}) rotate(${it.r||0})">${s}</g>`;
 }
 /* כל הסצנה. o: {grid, labels, night, edit} */
@@ -763,8 +764,8 @@ function scene3d(p,g,v){
 }
 function redraw3d(){const el=$("#show");if(!el)return;const {v,svg}=showSvg();el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);el.innerHTML=svg}
 let turn=null;
-addEventListener("pointerdown",e=>{if(show.mode==="3d"&&e.target.closest&&e.target.closest("#show"))turn={x:e.clientX,az:show.az,raf:0}});
-addEventListener("pointermove",e=>{if(!turn)return;show.az=turn.az-(e.clientX-turn.x)*.6;if(!turn.raf)turn.raf=requestAnimationFrame(()=>{if(turn)turn.raf=0;redraw3d()})});
+addEventListener("pointerdown",e=>{if(show.mode==="3d"&&e.target.closest&&e.target.closest("#show"))turn={x:e.clientX,y:e.clientY,az:show.az,raf:0,on:false}});
+addEventListener("pointermove",e=>{if(!turn)return;if(!turn.on){const dx=Math.abs(e.clientX-turn.x),dy=Math.abs(e.clientY-turn.y);if(dy>12&&dy>=dx){turn=null;return}if(dx<14||dx<dy*1.5)return;turn.on=true;turn.x=e.clientX}show.az=turn.az-(e.clientX-turn.x)*.6;if(!turn.raf)turn.raf=requestAnimationFrame(()=>{if(turn)turn.raf=0;redraw3d()})});
 ["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>{if(turn){turn=null;redraw3d()}}));
 
 function showSvg(){
@@ -882,7 +883,7 @@ function planView(){
 }
 function selBox(){
  const el=$("#selbox");if(!el)return;const p=P(),it=p.items.find(i=>i.id===sel),g=geometry(p);
- if(!it){el.innerHTML=`<p class="planinfo">שטח ${dec(g.area)} מ״ר · פנוי ${dec(freeArea(p,g))} מ״ר · ${p.items.length?"לחץ על פריט לעריכה, גרור להזזה":"לחץ ➕ הוסף כדי להתחיל"}</p>
+ if(!it){el.innerHTML=`<p class="planinfo">שטח ${dec(g.area)} מ״ר · פנוי ${dec(freeArea(p,g))} מ״ר · ${p.items.length?"לחץ על פריט כדי לבחור, וגרור את ✥ כדי להזיז":"לחץ ➕ הוסף כדי להתחיל"}</p>
   ${p.items.length?`<details><summary>הפריטים בגינה (${p.items.length})</summary><div class="chips" style="flex-wrap:wrap">${p.items.map(i=>`<button data-a="sel" data-v="${i.id}">${TY[i.t].ico} ${TY[i.t].name}</button>`).join("")}</div></details>`:""}`;return}
  const t=TY[it.t];let h=`<div class="panel"><div class="row" style="margin:0"><b class="g">${t.ico} ${t.name}</b><button class="x" data-a="sel" data-v="" aria-label="סגור">✕</button></div>`;
  h+=`<div class="row">${t.shape!=="f"&&!it.sides?`<button data-a="rot">⟳ סובב</button><button data-a="dup">⧉ שכפל</button>`:""}<button data-a="del">🗑 מחק</button></div>`;
@@ -1045,14 +1046,20 @@ document.addEventListener("pointerdown",e=>{
   const hits=ids.map(id=>P().items.find(i=>i.id===id)).filter(Boolean);
   const under=i=>["house","paving","grassA","lawn","deckPine","deckSyn","deckIpe"].includes(i.t)||TY[i.t].cat==="הצללה";
   const it=hits.find(i=>i.id===sel)||hits.find(i=>!under(i))||hits.find(i=>TY[i.t].cat==="הצללה")||hits[0];
-  if(it){sel=it.id;drag={...base,it,kind:"move",px:it.x,py:it.y}}
-  else{if(sel){sel=null;selBox()}const v=svg.getScreenCTM();drag={...base,kind:"pan",p0:pan.slice(),k:v.a}}
+  /* נגיעה בלבד: בוחרים רק בהרמת האצבע, כדי שגלילה לא תזיז ולא תבחר */
+  drag={...base,kind:"tap",hit:it?it.id:null,p0:pan.slice(),k:svg.getScreenCTM().a};
  }
- svg.setPointerCapture(e.pointerId);drawPlan();
+ svg.setPointerCapture(e.pointerId);
 });
+/* גוררים את התוכנית רק מידית כתומה, או כשהתצוגה מוגדלת; אחרת הדף נגלל */
+document.addEventListener("touchstart",e=>{
+ const t=e.target;if(t.closest&&t.closest("#plan")&&(t.closest("[data-h]")||zoom>1))e.preventDefault();
+},{passive:false});
 document.addEventListener("pointermove",e=>{
  if(!drag)return;const d=drag,it=d.it;
- if(d.kind==="pan"){if(zoom>1){pan=[d.p0[0]-(e.clientX-d.sx)/d.k,d.p0[1]-(e.clientY-d.sy)/d.k];drawPlan()}return}
+ if(d.kind==="tap"){
+  if(!d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<10)return;
+  d.moved=true;if(zoom>1){pan=[d.p0[0]-(e.clientX-d.sx)/d.k,d.p0[1]-(e.clientY-d.sy)/d.k];drawPlan()}return}
  if(it.sides)return;
  if(!d.moved){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<6)return;snap();d.moved=true}
  const [x,y]=toM(d.svg,e),r1=n=>Math.round(n*10)/10;
@@ -1064,7 +1071,11 @@ document.addEventListener("pointermove",e=>{
   if(sh==="c")it.h=it.w;else if(sh!=="l")it.h=Math.min(200,Math.max(.3,sn(d.h+2*v)))}
  drawPlan();
 });
-function endDrag(){if(!drag)return;if(drag.moved)save();drag=null;selBox()}
+function endDrag(e){
+ if(!drag)return;const d=drag;drag=null;
+ if(d.kind==="tap"){if(e.type==="pointerup"&&!d.moved){sel=d.hit;drawPlan();selBox()}return}
+ if(d.moved)save();selBox();
+}
 document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
 document.addEventListener("click",e=>{
  const svg=e.target.closest&&e.target.closest("#shape");if(!svg||P().mode!=="draw")return;
