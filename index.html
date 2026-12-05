@@ -203,7 +203,59 @@ button.p{background:linear-gradient(135deg,#2d5a3d,#3d7a52)}
 .pricenote{flex:none;font-size:11px;text-align:center;padding-top:4px}
 .empty{text-align:center}.empty i{font-style:normal;font-size:42px}
 svg.ic{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;background:none;border-radius:0;flex:none;pointer-events:none}
-</style>
+
+/* 2026 Garden Planner — cohesive visual system */
+:root{
+ --bg:#f3f5ef;--card:#fff;--ink:#203126;--mute:#738174;--line:#e3e9df;
+ --acc:#315f43;--acc2:#5b9466;--accInk:#fff;--soft:#edf4e9;
+ --warn:#a85d2b;--soil:#e8ddca;--shadow:0 10px 30px rgba(31,57,37,.075);--radius:22px
+}
+@media(prefers-color-scheme:dark){:root{--bg:#101812;--card:#1b271f;--ink:#edf4eb;--mute:#a0b0a1;--line:#304034;--acc:#85bd91;--acc2:#a5d2a9;--accInk:#132018;--soft:#26392b;--shadow:0 12px 32px rgba(0,0,0,.24)}}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,rgba(220,235,214,.45),transparent 280px),var(--bg);letter-spacing:-.12px}
+header{max-width:1120px;padding:16px 22px 12px}
+header h1{font-size:1.32rem;font-weight:850;letter-spacing:-.65px}
+main{max-width:1120px;padding:4px 20px 32px}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:20px;margin:12px 0;box-shadow:0 7px 24px rgba(31,57,37,.045)}
+h2{font-size:1.12rem;font-weight:800;letter-spacing:-.35px}
+button{border:1px solid var(--line);border-radius:14px;min-height:46px;font-weight:650;background:var(--card)}
+button.p{background:linear-gradient(135deg,#315f43,#579267);box-shadow:0 5px 14px rgba(49,95,67,.18)}
+button.on{background:var(--soft);border-color:#9bbba0;color:var(--acc)}
+input,select,textarea{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 90%,var(--bg))}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
+.page-intro{border-radius:26px;overflow:hidden}
+.stats{gap:10px}
+.stats div{background:var(--soft);border:1px solid color-mix(in srgb,var(--acc) 12%,var(--line));padding:12px 8px;border-radius:17px}
+.stats b{font-size:1.35rem}
+.garden>button.g{width:100%;padding:12px 14px;border-radius:17px;text-align:right}
+.garden i{width:48px;height:48px;border-radius:15px;background:var(--soft)}
+.cat{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.cat button{background:var(--card);border:1px solid var(--line);border-radius:17px;min-height:108px;box-shadow:0 3px 10px rgba(31,57,37,.035)}
+.cat button:hover{border-color:#9bbba0;background:var(--soft)}
+#plan,#shape,#show{border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.plancard{padding:10px}
+.tools button{border-radius:15px}
+nav{max-width:760px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);bottom:8px;border:1px solid var(--line);border-radius:22px;padding:7px 9px calc(7px + var(--safe-b));box-shadow:0 8px 30px rgba(24,48,29,.14);background:color-mix(in srgb,var(--card) 94%,transparent)}
+nav button{min-height:56px;border-radius:15px}
+nav button.on{background:var(--soft)}
+.panel{border-radius:22px;box-shadow:0 16px 48px rgba(0,0,0,.2);border-color:var(--line)}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -12px 44px rgba(0,0,0,.16)}
+.sheet .head{padding:4px 2px 10px}
+.sheet .head h2{font-size:1.18rem}
+.tip{border:1px solid color-mix(in srgb,var(--acc) 13%,var(--line));border-radius:16px}
+.item{padding:15px 2px}
+details{border:1px solid var(--line);border-radius:15px;padding:0 13px}
+details.line{border:0;border-top:1px solid var(--line);border-radius:0;padding:0}
+.toast{border-radius:14px}
+@media(min-width:760px){main{display:block}.card{padding:22px}nav{bottom:14px}}
+@media(max-width:520px){
+ header{padding:12px 14px 8px}header h1{font-size:1.12rem}
+ main{padding:0 12px 24px}.card{padding:16px;border-radius:19px}
+ .page-intro{padding:18px}.stats{gap:6px}.stats div{padding:9px 4px}
+ .stats b{font-size:1.1rem}.stats span{font-size:11px}
+ nav{bottom:5px;width:calc(100% - 14px);padding:5px 5px calc(5px + var(--safe-b))}
+ nav button{min-height:53px;font-size:10px}
+}
+\n</style>
 </head>
 <body>
 <header><h1>🌿 מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
