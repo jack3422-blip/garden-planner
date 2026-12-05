@@ -1170,6 +1170,7 @@ function projView(){
  <div class="card"><div class="row" style="margin-bottom:6px"><h2 class="g" style="margin:0">הגינות שלי</h2><button class="p" data-a="newP">+ חדשה</button></div>
  ${Object.values(store.list).sort((a,b)=>b.updated-a.updated).map(q=>{const qg=geometry(q),ico=q.items.some(i=>i.t.startsWith("pool"))?"🏊":q.items.some(i=>i.t.startsWith("deck"))?"🪵":"🌿";
   return `<div class="item row garden"><button class="g ${q.id===p.id?"on":""}" data-a="openP" data-v="${q.id}"><i>${ico}</i><span><b>${esc(q.name)}</b><small>${qg.ok&&qg.area?dec(qg.area)+" מ״ר":"ללא מידות"} · ${q.items.length} פריטים · ${money(totals(q,rows(q)).all)}</small></span></button><button data-a="delP" data-v="${q.id}" data-arm="p${q.id}" aria-label="מחק">${armed==="p"+q.id?"בטוח?":"🗑"}</button></div>`}).join("")}
+ <button class="p wide" data-a="share">📤 שתף את הגינה הפעילה</button><div id="shareMsg" class="mute" aria-live="polite"></div>
  <div class="seg"><button data-a="dupP">שכפל כחלופה</button><button data-a="sample">✨ גינה לדוגמה</button></div></div>
  <p class="mute">טיפ: שכפל גינה כדי להשוות, למשל "עם בריכה" מול "בלי בריכה".</p>`;
 }
@@ -1266,12 +1267,13 @@ const A={
  vat:()=>{P().vatOn=!P().vatOn},
  extra:v=>{const e=P().extra;e[v]?delete e[v]:e[v]=1},
  newP:()=>{const p=newProject("גינה "+(Object.keys(store.list).length+1));store.list[p.id]=p;store.cur=p.id;hist=[];tab="area"},
+ share:()=>{shareGarden()},
  dupP:()=>{const p=JSON.parse(JSON.stringify(P()));p.id=uid();p.name+=" (חלופה)";store.list[p.id]=p;store.cur=p.id;hist=[]},
  openP:v=>{store.cur=v;hist=[];sel=null;persist()},
  delP:v=>{delete store.list[v];if(db){chain=chain.then(()=>db.collection("data/users/"+uidStr).doc(v).delete()).catch(()=>{})}
   if(!store.list[store.cur]){let k=Object.keys(store.list)[0];if(!k){const p=newProject("הגינה שלי");store.list[p.id]=p;k=p.id}store.cur=k}hist=[];persist()}
 };
-const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more","kOpen","kClose","oOpen","oClose","drawDone","drawMore","sidePick"]);
+const NOSAVE=new Set(["share","tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more","kOpen","kClose","oOpen","oClose","drawDone","drawMore","sidePick"]);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;
  const a=b.dataset.a;
@@ -1787,7 +1789,52 @@ function importLink(){
 }
 addEventListener("hashchange",()=>{if(importLink())render()});
 importLink();
-render();initCloud();
+/* שיתוף: כל הגינה נארזת בתוך הקישור (אחרי #), כך ששום דבר לא נשלח לשרת. מי שפותח מקבל עותק */
+const SHARED=["mode","sides","auto","tri","draw","board","items","extra","prices","level","vatOn","cont"];
+async function pipe(bytes,stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer())}
+async function shareLink(p){
+ const data={name:p.name};SHARED.forEach(k=>{if(p[k]!==undefined)data[k]=p[k]});
+ const z=await pipe(new TextEncoder().encode(JSON.stringify(data)),new CompressionStream("deflate-raw"));
+ return location.origin+location.pathname+"#s="+btoa(String.fromCharCode(...z)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function shareGarden(){
+ const say=h=>{const el=$("#shareMsg");if(el)el.innerHTML=h};
+ let url;try{url=await shareLink(P())}catch(e){say("הדפדפן הזה לא תומך בשיתוף. נסה ב-Chrome מעודכן.");return}
+ try{if(navigator.share){await navigator.share({title:P().name,url});say("נשלח עותק של הגינה. שינויים שתעשה מעכשיו לא יופיעו אצל מי שקיבל.");return}}catch(e){if(e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);say("הקישור הועתק. הדבק אותו בוואטסאפ.")}
+ catch(e){say(`העתק את הקישור:<input readonly value="${esc(url)}" aria-label="קישור לשיתוף">`)}
+}
+/* קישור מגיע מבחוץ: מקבלים רק מספרים ומזהים קצרים, בלי טקסט חופשי חוץ משם הגינה */
+function cleanShared(v,d=0){
+ if(d>8)throw 0;
+ if(v===null||typeof v==="boolean")return v;
+ if(typeof v==="number"){if(!(Math.abs(v)<1e7))throw 0;return v}
+ if(typeof v==="string"){if(!/^[\w:.-]{0,40}$/.test(v))throw 0;return v}
+ if(Array.isArray(v)){if(v.length>500)throw 0;return v.map(x=>cleanShared(x,d+1))}
+ const o={};for(const [k,x] of Object.entries(v)){if(!/^[\w:.-]{1,40}$/.test(k)||k in Object.prototype)throw 0;o[k]=cleanShared(x,d+1)}return o;
+}
+async function importShare(){
+ if(!location.hash.startsWith("#s="))return false;
+ const code=location.hash.slice(3);history.replaceState(null,"",location.pathname+location.search);
+ try{
+  if(code.length>30000)throw 0;
+  const bin=atob(code.replace(/-/g,"+").replace(/_/g,"/"));
+  const raw=await pipe(Uint8Array.from(bin,c=>c.charCodeAt(0)),new DecompressionStream("deflate-raw"));
+  if(raw.length>300000)throw 0;
+  const data=JSON.parse(new TextDecoder().decode(raw)),p=newProject(String(data.name||"גינה משותפת").replace(/[<>"'&]/g,"").slice(0,60));
+  SHARED.forEach(k=>{if(data[k]!==undefined)p[k]=cleanShared(data[k])});
+  if(!["dir","tri","draw"].includes(p.mode)||!p.items.every(i=>TY[i.t]))throw 0;
+  p.shareKey=code.slice(-60)+code.length;
+  const old=Object.values(store.list).find(q=>q.shareKey===p.shareKey);
+  if(old)store.cur=old.id;
+  else{const g=geometry(p);totals(p,rows(p));if(g.ok&&g.area>0)scene(p,g,renderBox(p,g),{labels:false,night:false});
+   if(Object.values(store.list).length===1&&P().demo&&!P().items.length)delete store.list[store.cur];
+   store.list[p.id]=p;store.cur=p.id}
+  tab="proj";sel=null;hist=[];persist();return true;
+ }catch(e){alert("הקישור לגינה לא תקין או חתוך. בקש שישלחו אותו שוב.");return false}
+}
+addEventListener("hashchange",()=>{importShare().then(ok=>ok&&render())});
+render();initCloud();importShare().then(ok=>ok&&render());
 (async()=>{try{if(window.claude)dl=await claude.use("downloads");
  else dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}}}catch(e){}})();
 </script>
