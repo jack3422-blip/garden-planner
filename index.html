@@ -162,6 +162,12 @@ details.line>a{display:inline-block}
 .kcur{border:1px solid var(--acc);border-radius:14px;padding:8px 10px}
 .kitchen h3{margin:14px 0 4px;font-size:15px}
 .kcur .chips{flex-wrap:wrap}
+.sbox{border:1px solid #ff5a1f;border-radius:16px;padding:10px;margin:8px 0}
+.sbox .odim input{width:96px;text-align:center}
+.sbox>button{width:100%;margin-top:8px}
+.arrows{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.arrows button{font-size:20px}
+button:disabled{opacity:.4}
 .kitchen .list .chips{flex-wrap:wrap}
 #oview{width:100%;height:30vh;flex:none;border-radius:14px;background:#e9efe4;touch-action:pan-y;direction:ltr;margin-top:8px}
 .odim{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -169,6 +175,32 @@ details.line>a{display:inline-block}
 .kitchen .row button{flex:1}
 .kitchen button:disabled{opacity:.35}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.25)}
+
+/* בית, כרטיסים ומראה */
+:root{--bg:#f4f7f2;--card:#fff;--ink:#1a2b1f;--mute:#5f7264;--line:#d8e2d6;--acc:#2d5a3d;--acc2:#3d7a52;--soft:#e4f0e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1410;--card:#1a221c;--ink:#e8f0e6;--mute:#8fa08f;--line:#2a352c;--acc:#6fc28a;--acc2:#8bd3a2;--soft:#1e3024}}
+button.p{background:linear-gradient(135deg,#2d5a3d,#3d7a52)}
+.seg{background:var(--soft);padding:4px;border-radius:14px;gap:4px}
+.seg button{background:transparent;border-color:transparent}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(26,43,31,.12)}
+.wide{width:100%;margin-top:10px;min-height:50px;font-size:16px}
+.hero{padding:12px}
+.heropic{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--soft)}
+.heropic svg{width:100%;height:190px;pointer-events:none;border-radius:0;background:transparent}
+.herotop{margin-top:10px}
+.herotop input{font-size:1.25rem;font-weight:800;border-color:transparent;background:transparent;padding:2px 4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.stats b{display:block;font-size:1.25rem;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats span{font-size:12px;color:var(--mute)}
+.garden>button.g{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
+.garden i{font-style:normal;font-size:24px;background:var(--soft);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.garden span{min-width:0}.garden b{display:block}
+.garden small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.cat button small{font-size:11px;font-weight:500;color:var(--mute)}
+.pricenote{flex:none;font-size:11px;text-align:center;padding-top:4px}
+.empty{text-align:center}.empty i{font-style:normal;font-size:42px}
+svg.ic{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;background:none;border-radius:0;flex:none;pointer-events:none}
 </style>
 </head>
 <body>
@@ -276,6 +308,68 @@ const T=[
 ["design","עבודות","תכנון ועיצוב מקצועי","📐","x",0,0,"פרויקט",2000,8000,"?","b144","#888"],
 ["clear","עבודות","פינוי והכנת שטח","🚜","x",0,0,"פרויקט",1500,6000,"?",E,"#888"]
 ].map(a=>({id:a[0],cat:a[1],name:a[2],ico:a[3],shape:a[4],w:a[5],h:a[6],unit:a[7],lo:a[8],hi:a[9],vat:a[10],src:a[11],col:a[12]}));
+/* אייקונים מצוירים, במקום אימוג׳י שלא תאמו לשם */
+const IC=(()=>{
+ const S=b=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+ const r=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+ const p=(d,f="none",s="",w=1.6)=>`<path d="${d}" fill="${f}" ${s?`stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:""}/>`;
+ const c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`;
+ const ed='stroke="#777" stroke-width=".6"';
+ const slats=col=>S(r(2,4,2,18,"#555")+r(20,4,2,18,"#555")+[6,10,14,18].map(y=>r(3,y,18,2.6,col)).join(""));
+ const pickets=(col,e)=>S([2,7,12,17].map(x=>p(`M${x} 22V6l2.5-3L${x+5} 6V22Z`,col,"#666",.7)).join("")+r(1,9,22,2,col,e)+r(1,17,22,2,col,e));
+ const perg=(col,extra="")=>S(r(3,8,2,14,col)+r(19,8,2,14,col)+r(1,6,22,2.6,col)+[3,7,11,15,19].map(x=>r(x,2.5,1.8,4,col)).join("")+extra);
+ const stones=cols=>S(r(1,17,22,4,"#6da34d")+cols.map((k,i)=>r(1.5+i*5.4,11,5,7,k,'rx="1.5" '+ed)).join(""));
+ const deck=(a,b)=>S([3,8,13,18].map((y,i)=>r(2,y,20,4.4,i%2?b:a,'rx=".6"')+c(4,y+2.2,.6,"#3338")+c(20,y+2.2,.6,"#3338")).join(""));
+ const grass=back=>S((back?r(2,2,20,20,"#cfe8c0",'rx="3"'):r(1,17,22,5,"#8a6a48",'rx="1"'))+p("M4 18l1-9 2 9M8 18l2-12 2 12M13 18l3-10 0 10M17 18l4-8-2 8","#4f9a37","#3d7f2b",1));
+ return {
+  fBamS:S([3,7.5,12,16.5].map(x=>r(x,3,4,19,"#c9a24d",'rx="1.6" stroke="#8a6d2a" stroke-width=".6"')+r(x,9,4,1,"#8a6d2a")+r(x,16,4,1,"#8a6d2a")).join("")),
+  fAlu:slats("#7d848a"), fLook:slats("#9a6a3f"),
+  fPoly:S([2,7,12,17].map(x=>r(x,4,5,18,"#f1efe9",ed)).join("")+r(1,3,22,2.4,"#cfccc4",ed)),
+  fPvc:pickets("#fff",ed), fWood:pickets("#b57b45"),
+  fHedge:S(r(2,18,20,4,"#8a6a48")+r(2,8,20,11,"#3f7f33",'rx="3"')+[4.5,9.5,14.5,19.5].map(x=>c(x,8,3.2,"#4f9a3d")).join("")+c(7,14,1.6,"#5fae4a")+c(13,12,1.6,"#5fae4a")+c(17,15,1.6,"#5fae4a")),
+  gate:S(r(1,4,3,18,"#6b6f73")+r(20,4,3,18,"#6b6f73")+p("M5 21V10Q12 4 19 10V21M5 13H19M5 19H19M8.5 8.5V21M12 7V21M15.5 8.5V21","none","#7a4a2c",1.5)),
+  curbC:stones(["#b9b9b5","#b9b9b5","#b9b9b5","#b9b9b5"]), curbN:stones(["#cdb48c","#b99d72","#d6c29c","#a98f68"]),
+  curbB:stones(["#4d5156","#5d6167","#43474c","#565a60"]),
+  curbA:S(r(1,18,22,3,"#6da34d")+p("M2 18v-4q0-3 4-3h12q4 0 4 3v4Z","#a9a9a4","#666",.7)),
+  curbM:S(r(1,15,11,6,"#6da34d")+r(12,15,11,6,"#c9b08a")+r(10.8,8,2.4,14,"#aeb6bd",'stroke="#666" stroke-width=".6"')),
+  perAlu:perg("#6f767d"), perLook:perg("#a8744a",r(5,10,14,1.2,"#6f767d")), perWood:perg("#9a6a3a"),
+  kDense:S([2,5.6,9.2,12.8,16.4,20].map(x=>r(x,3,2,18,"#9a6a3a")).join("")+r(1,5,22,2,"#7a5030")+r(1,17,22,2,"#7a5030")),
+  kRoof:perg("#8a6a4a",p("M1 6L12 1L23 6Z","#5d6a73")),
+  kFabric:perg("#8a6a4a",p("M3 8Q8 14 12 8Q16 14 21 8Z","#e6d3a8","#a8905c",.7)),
+  kScreen:S(r(2,3,2,19,"#555")+r(20,3,2,19,"#555")+[5,8,11,14,17,20].map(y=>r(4,y-1,16,1.8,"#9a6a3a")).join("")),
+  sail:S(r(2,4,1.6,18,"#666")+r(20.4,8,1.6,14,"#666")+p("M3 4Q12 9 21 8Q13 11 11 18Q9 10 3 4Z","#e2b65a","#9a7426",.8)),
+  grass:grass(true), grassA:grass(false),
+  step:S(r(1,1,22,22,"#8cbf6a",'rx="3"')+[[4,15,8,6],[10,8.5,8,6],[13,2,8,6]].map(([x,y,w,h])=>r(x,y,w,h,"#c8c6bf",'rx="2" '+ed)).join("")),
+  deckPine:deck("#d9ab6a","#cb9a58"), deckSyn:deck("#8d8880","#7d7870"), deckIpe:deck("#7a4326","#6a361d"),
+  bbq:S(p("M3 9h18q-1 8-9 8t-9-8Z","#333","#222",.8)+p("M4 9Q12 1 20 9Z","#555")+p("M8 16L6 22M16 16L18 22M12 4V2","none","#444",1.6)),
+  taboon:S(r(2,18,20,3,"#7a6a5a")+p("M3 18Q3 5 12 5T21 18Z","#c9774a","#8a4a28",.8)+p("M8 18v-3q4-5 8 0v3Z","#2b1a12")+p("M12 17q-2-2 0-4q2 2 0 4Z","#ffb02e")+r(15,2,3,5,"#8a4a28")),
+  lounger:S(p("M2 15h13l6-9","none","#9a6a3a",3)+p("M3 13h11l6-8","none","#4a90c2",2.4)+p("M5 16v5M14 16v5","none","#555",1.6)),
+  swing:S(p("M2 22L6 3H18L22 22","none","#7a4a2c",1.8)+p("M9 3V15M15 3V15","none","#555",1.2)+r(7,15,10,2.8,"#d9534f",'rx="1"')),
+  shed:S(r(4,10,16,12,"#c79a62",ed)+p("M2 11L12 3L22 11Z","#8a4a32")+r(9,14,6,8,"#6f4a2c")+c(13.8,18,.7,"#ddd")),
+  wall:S(r(2,7,20,14,"#b8b5ad",ed)+r(1,5,22,3,"#8f8c85")),
+  door:S(r(2,2,20,20,"#5d646b")+r(4,4,7.4,16,"#a9d8ee")+r(12.6,4,7.4,16,"#a9d8ee")+p("M5.5 10l3-4M14 12l4-5","none","#fff",1.2)),
+  cab:S(r(3,4,18,17,"#b98a5a",ed)+r(2,3,20,2.6,"#555")+p("M12 6V21","none","#6f4a2c",1)+r(9.4,11,1.4,4,"#eee")+r(13.2,11,1.4,4,"#eee")),
+  kitchen:S(r(2,12,20,10,"#b98a5a",ed)+r(1,10,22,2.6,"#4d5156")+p("M12 13V22M2 13H22","none","#6f4a2c",.8)+p("M5 10V5q3-2 4 1","none","#7d848a",1.6)+r(13,7,8,3,"#333",'rx="1"')+p("M15 5q1-1 0-3M19 5q1-1 0-3","none","#e2762a",1.2)),
+  kSink:S(r(3,15,18,6,"#aeb6bd",'rx="2" '+ed)+r(2,13,20,2.4,"#6f767d")+p("M8 13V6q0-3 4-3t4 3v2","none","#6f767d",2)+p("M16 10v2","none","#3aa0e0",1.8)),
+  kGas:S(r(3,11,18,6,"#555",'rx="1"')+p("M3 11Q4 4 12 4t9 7Z","#8d949a","#555",.8)+r(5,17,2,5,"#444")+r(17,17,2,5,"#444")+[8,12,16].map(x=>c(x,14,1.1,"#eee")).join("")),
+  kBurner:S(r(2,15,20,6,"#555",'rx="1.5"')+[7,17].map(x=>p(`M${x} 12.5C${x-6} 10 ${x-1} 6 ${x} 2C${x+1} 6 ${x+6} 10 ${x} 12.5Z`,"#f08a24")+p(`M${x} 12.5q-2.6-2 0-5q2.6 3 0 5Z`,"#ffd23e")+r(x-4,13,8,2,"#222")).join("")+c(12,18,1.2,"#eee")),
+  drawers:S(r(4,3,16,19,"#b98a5a",ed)+[8.6,15]. map(y=>r(4,y,16,.9,"#6f4a2c")).join("")+[5,11.4,17.8].map(y=>r(9,y,6,1.4,"#eee",'rx=".6"')).join("")),
+  open:S(r(3,3,18,19,"#b98a5a",ed)+r(5,5,14,15,"#6f4a2c")+r(5,12,14,1.6,"#d9ab6a")+r(7,7.5,3,4.5,"#c9774a")+c(15,17.5,2.4,"#ddd")),
+  kCurtain:S(r(1,3,22,2.4,"#7a5030",'rx="1"')+p("M3 5H11Q10 13 4 15Q6 18 5 22H3Z","#e6d3a8","#a8905c",.7)+p("M21 5H13Q14 13 20 15Q18 18 19 22H21Z","#e6d3a8","#a8905c",.7)),
+  kRug:S(r(3,5,18,14,"#b5533c",'rx="1"')+r(5.5,7.5,13,9,"none",'stroke="#f0d9a8" stroke-width="1.2"')+p("M12 9l3 3-3 3-3-3Z","#f0d9a8")+p("M5 5V3M9 5V3M13 5V3M17 5V3M5 19v2M9 19v2M13 19v2M17 19v2","none","#b5533c",1)),
+  kOtt:S(r(4,10,16,8,"#c9b08a",'rx="3.5" '+ed)+p("M5 13.5H19","none","#a8905c",.8)+r(6,18,2,3,"#6f4a2c")+r(16,18,2,3,"#6f4a2c")),
+  kFireT:S(r(3,13,18,3,"#555",'rx="1"')+r(6,16,2.4,6,"#444")+r(15.6,16,2.4,6,"#444")+p("M12 13q-6-4-1-10q0 4 3 4q0-2 1-3q5 6-3 9Z","#f08a24")),
+  tuff:S([[6,17,4.5,"#8a4a32"],[14,18,4,"#a4583a"],[19,16,3.2,"#7a3f2a"],[10,11,4,"#a4583a"],[16,10.5,3.4,"#8a4a32"]].map(a=>c(...a)).join("")),
+  pebble:S([[7,16,5,3.8,"#d8d6d0"],[16,17,5.5,4,"#b9b7b0"],[11,9,5,3.6,"#c9c7c0"],[19,9,3.2,2.6,"#e4e2dc"]].map(([x,y,a,b,k])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${k}" ${ed}/>`).join("")),
+  playh:S(p("M5 14L3 22M19 14L21 22","none","#7a4a2c",2)+r(5,8,14,8,"#d9ab6a",ed)+p("M3 9L12 2L21 9Z","#d9534f")+r(8,10.5,3,3,"#a9d8ee")+r(13,10,4,6,"#7a4a2c")),
+  tramp:S(`<ellipse cx="12" cy="12" rx="10" ry="4.4" fill="#333" stroke="#2f7fd0" stroke-width="2.4"/>`+p("M4 15v6M20 15v6M9 16.5v5M15 16.5v5","none","#777",1.6)),
+  lSpot:S(r(1,19,22,3,"#8a6a48")+p("M11 20V13","none","#555",2)+p("M8 13L13 8L17 12L12 16Z","#444")+p("M16 8l3-4M18 11l4-2M13 6l1-4","none","#ffbe2e",1.5)),
+  lWall:S(r(3,2,5,20,"#b8b5ad",ed)+r(8,9,4,2,"#444")+p("M11 8h8l-2 8h-4Z","#ffd76a","#444",1)+p("M10 8h10","none","#444",1.8)+p("M12 18l-1 3M18 18l1 3M15 18v4","none","#ffbe2e",1.3)),
+  tap:S(r(2,3,3,19,"#b8b5ad",ed)+p("M5 9H14q3 0 3 3v2","none","#b0893a",3)+p("M11 9V5M8 5h6","none","#b0893a",1.8)+p("M17 16q-2.4 3 0 4.4q2.4-1.4 0-4.4Z","#3aa0e0"))
+ };
+})();
+IC.kCoal=IC.bbq;IC.kTaboon=IC.taboon;IC.kitchenR=IC.kitchen;IC.kDraw=IC.drawers;
+for(const t of T)if(IC[t.id])t.ico=IC[t.id];
 const TY=Object.fromEntries(T.map(t=>[t.id,t]));
 const CATS=[...new Set(T.map(t=>t.cat))];
 const GROUND=new Set(["grassA","lawn","soil","tuff","pebble","paving","step","deckPine","deckSyn","deckIpe","poolC","poolF","jacuzzi","fountain","kitchen","kitchenR","shed","house","stairs","playh"]);
@@ -290,7 +384,7 @@ let store={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem("garden1"));if(s&&s.list&&s.list[s.cur])store=s}catch(e){}
 if(!store.cur){const p=newProject("הגינה שלי",true);store={cur:p.id,list:{[p.id]:p}}}
 const P=()=>store.list[store.cur];
-let tab="area",sel=null,cat="*",hist=[],db=null,uidStr=null,timer=null,armed=null;
+let tab="proj",sel=null,cat="*",hist=[],db=null,uidStr=null,timer=null,armed=null;
 
 function snap(){hist.push(JSON.stringify(P()));if(hist.length>50)hist.shift()}
 function persist(){try{localStorage.setItem("garden1",JSON.stringify(store))}catch(e){}}
@@ -835,6 +929,7 @@ function showSvg(){
 }
 function showView(){
  const p=P(),g=geometry(p),{v,svg}=showSvg(),is3=show.mode==="3d";
+ if(!p.items.length)return `<div class="card empty"><i>🌄</i><h2>אין עדיין מה להציג</h2><p class="mute">הוסף פריטים במסך התכנון כדי לראות הדמיה</p><button class="p wide" data-a="tab" data-v="plan">עבור לתכנון</button><button class="wide" data-a="sample">✨ טען גינה לדוגמה</button></div>`;
  return `<div class="card" style="padding:6px"><svg id="show" viewBox="${v.x} ${v.y} ${v.w} ${v.h}">${svg}</svg></div>
  <div class="seg"><button class="${is3?"on":""}" data-a="view3d">◇ תלת־ממד</button><button class="${is3?"":"on"}" data-a="view2d">▦ מבט על</button></div>
  <div class="bar ${is3?"":"flat"}">${is3?`<button data-a="turnL" aria-label="סובב שמאלה">⟲ סובב</button><button data-a="turnR" aria-label="סובב ימינה">⟳ סובב</button>`:""}<button class="p" data-a="png">💾 שמור תמונה</button><button class="${more?"on":""}" data-a="more">⋯ עוד</button></div>
@@ -842,8 +937,7 @@ function showView(){
  <div class="seg"><button class="${show.labels?"on":""}" data-a="labels">📏 מידות</button>${is3?`<button data-a="tilt">⇅ גובה מבט</button>`:""}</div>
  <div class="seg"><button data-a="sample">✨ טען גינה לדוגמה</button></div></div>`:""}
  <div id="pngbox"></div>
- <p class="planinfo">${esc(p.name)} · ${dec(g.area)} מ״ר${is3?" · גרור את ההדמיה לצדדים כדי לסובב":""}</p>
- ${p.items.length?"":`<button class="p" style="width:100%" data-a="sample">✨ טען גינה לדוגמה</button>`}`;
+ <p class="planinfo">${esc(p.name)} · ${dec(g.area)} מ״ר${is3?" · גרור את ההדמיה לצדדים כדי לסובב":""}</p>`;
 }
 function exportPng(btn){
  const {v,svg}=showSvg(),W=Math.round(v.w>=v.h?2200:2200*v.w/v.h),H=Math.round(W*v.h/v.w);
@@ -884,7 +978,7 @@ function areaView(){
  <button class="g ${p.mode==="dir"?"on":""}" data-a="mode" data-v="dir">צלעות וכיוונים</button>
  <button class="g ${p.mode==="tri"?"on":""}" data-a="mode" data-v="tri">שטח עקום</button>
  <button class="g ${p.mode==="draw"?"on":""}" data-a="mode" data-v="draw">ציור באצבע</button></div>
- <svg id="shape"></svg><div id="stats"></div></div><div class="card">`;
+ <svg id="shape"></svg>${p.mode==="draw"?`<div id="sidebox"></div>`:""}<div id="stats"></div></div><div class="card">`;
  if(p.mode==="dir"){
   h+=`<p class="mute">לך מסביב לגינה לפי הסדר. לכל צלע כתוב אורך במטרים ולאן היא הולכת.${p.demo?" <b>כרגע מוצגת דוגמה.</b>":""}</p>`;
   p.sides.forEach(([l,a],i)=>{
@@ -904,9 +998,7 @@ function areaView(){
   if(n>3){h+=`<p class="mute">אם יש פינה שנכנסת פנימה והציור לא נראה כמו הגינה, הפוך את המשולש:</p><div class="row">`;
    for(let i=1;i<n-2;i++)h+=`<button class="${p.tri.flip[i]?"on":""}" data-a="flip" data-i="${i}">הפוך A-${letter(i+1)}-${letter(i+2)}</button>`;h+=`</div>`}
  }else{
-  h+=`<p class="mute">הקש על הלוח כדי להוסיף פינות לפי הסדר. כל משבצת היא מטר, והנקודה נצמדת לחצי מטר.</p>
-  <div class="row"><button class="g" data-a="drawUndo">מחק פינה אחרונה</button><button data-a="drawClear" data-arm="dc">${armed==="dc"?"בטוח? לחץ שוב":"נקה הכל"}</button></div>
-  <label>גודל הלוח (מטרים)<select data-c="board">${[10,20,30,50,100].map(s=>`<option ${s===(p.board||20)?"selected":""}>${s}</option>`).join("")}</select></label>`;
+  h+=drawEditor();
  }
  h+=`</div><button class="p" style="width:100%" data-a="tab" data-v="plan">המשך לתכנון ←</button>`;
  return h;
@@ -914,26 +1006,27 @@ function areaView(){
 function drawShape(){
  const el=$("#shape");if(!el)return;const p=P(),g=geometry(p);
  let v=viewFor(p,g);
- if(p.mode==="draw"){const s=p.board||20;v={x:0,y:0,w:s,h:s};el.style.height="min(92vw,420px)";el.style.touchAction="manipulation"}
+ if(p.mode==="draw"){const s=p.board||20,xs=[0,s,...p.draw.map(q=>q[0]+.8),...p.draw.map(q=>q[0]-.8).filter(n=>n<-.8)],ys=[0,s,...p.draw.map(q=>q[1]+.8),...p.draw.map(q=>q[1]-.8).filter(n=>n<-.8)],x0=Math.min(...xs),y0=Math.min(...ys),side=Math.max(Math.max(...xs)-x0,Math.max(...ys)-y0);v={x:x0,y:y0,w:side,h:side};el.style.height="min(92vw,420px)";el.style.touchAction="manipulation"}
  const fs=Math.max(v.w,v.h)/26;
  el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);
- el.innerHTML=grid(v)+(g.pts.length>1?`<polygon points="${polyStr(g.pts)}" fill="var(--soft)" stroke="var(--acc)" stroke-width="${fs*.2}"/>`:"")
-  +g.pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${fs*.35}" fill="var(--acc)"/>${p.mode==="tri"?`<text x="${q[0]}" y="${q[1]-fs*.7}" font-size="${fs}" text-anchor="middle" fill="var(--ink)">${letter(i)}</text>`:""}`).join("")+(g.pts.length>2?sideLabels(g,fs*.85):"");
- $("#stats").innerHTML=(g.pts.length>2&&g.area?`<div class="row"><div class="g"><div class="mute">שטח</div><div class="big">${dec(g.area)} מ״ר</div></div><div class="g"><div class="mute">היקף</div><div class="big">${dec(g.per)} מ׳</div></div></div>`:"")
+ if(p.mode==="draw")drawBoard(el,v);
+ else el.innerHTML=grid(v)+(g.pts.length>1?`<polygon points="${polyStr(g.pts)}" fill="var(--soft)" stroke="var(--acc)" stroke-width="${fs*.2}"/>`:"")
+  +g.pts.map((q,i)=>`${p.mode==="draw"?`<circle data-vx="${i}" cx="${q[0]}" cy="${q[1]}" r="${fs*1.3}" fill="transparent"/>`:""}<circle ${p.mode==="draw"?`data-vx="${i}" `:""}cx="${q[0]}" cy="${q[1]}" r="${p.mode==="draw"?(i===vsel?fs*.65:fs*.5):fs*.35}" fill="${p.mode==="draw"&&i===vsel?"#ff5a1f":"var(--acc)"}" ${p.mode==="draw"?`stroke="#fff" stroke-width="${fs*.12}"`:""}/>${p.mode==="tri"?`<text x="${q[0]}" y="${q[1]-fs*.7}" font-size="${fs}" text-anchor="middle" fill="var(--ink)">${letter(i)}</text>`:""}`).join("")+(g.pts.length>2?sideLabels(g,fs*.85):"")+(p.mode==="draw"?g.pts.map((q,i)=>`<circle data-vx="${i}" cx="${q[0]}" cy="${q[1]}" r="${fs*.8}" fill="transparent"/>`).join(""):"");
+ $("#stats").innerHTML=(p.mode==="draw"&&drawing()?"":g.pts.length>2&&g.area?`<div class="stats"><div><b>${dec(g.area)}</b><span>מ״ר שטח</span></div><div><b>${dec(g.per)}</b><span>מ׳ היקף</span></div><div><b>${g.sides.length}</b><span>צלעות</span></div></div>`:"")
   +(g.err?`<div class="warn">${g.err}</div>`:"")+(g.note?`<div class="mute">${g.note}</div>`:"");
 }
 const POPULAR=["lawn","paving","deckPine","perWood","tree","sofa","poolF","fHedge","lPath","soil"];
 function catalogList(){
  const q=searchQ.trim().toLowerCase();
  const list=T.filter(t=>t.shape!=="k").filter(t=>q?(t.name+t.cat+t.id).toLowerCase().includes(q):cat==="*"?POPULAR.includes(t.id):t.cat===cat);
- return list.length?`<div class="cat">${list.map(t=>`<button data-a="add" data-v="${t.id}"><b>${t.ico}</b>${t.name}</button>`).join("")}</div>`:`<p class="mute">לא נמצאו פריטים</p>`;
+ return list.length?`<div class="cat">${list.map(t=>`<button data-a="add" data-v="${t.id}"><b>${t.ico}</b>${t.name}${t.lo?`<small>מ־${fmt(t.lo)} ₪ ל${t.unit}</small>`:""}</button>`).join("")}</div>`:`<p class="mute">לא נמצאו פריטים</p>`;
 }
 function addSheet(){
  return `<div class="shade" data-a="closeAdd"></div><div class="sheet" role="dialog" aria-label="הוסף לגינה">
  <div class="head"><h2>הוסף לגינה</h2><button data-a="closeAdd" aria-label="סגור">✕</button></div>
  <input class="search" type="search" id="search" placeholder="🔍 חפש: דשא, בריכה, עץ…" value="${esc(searchQ)}">
  <div class="chips"><button class="${cat==="*"?"on":""}" data-a="cat" data-v="*">⭐ נפוצים</button>${CATS.map(c=>`<button class="${c===cat?"on":""}" data-a="cat" data-v="${c}">${c}</button>`).join("")}</div>
- <div class="list" id="catlist">${catalogList()}</div></div>`;
+ <div class="list" id="catlist">${catalogList()}</div><div class="mute pricenote">מחיר התחלתי משוער. מע״מ ופירוט במסך "עלויות".</div></div>`;
 }
 function planView(){
  const g=geometry(P());
@@ -948,7 +1041,7 @@ function selBox(){
  const t=TY[it.t];let h=`<div class="panel"><div class="row" style="margin:0"><b class="g">${t.ico} ${t.name}</b><button class="x" data-a="sel" data-v="" aria-label="סגור">✕</button></div>`;
  h+=`<div class="row">${t.shape!=="f"&&!it.sides?`<button data-a="rot">⟳ סובב</button><button data-a="dup">⧉ שכפל</button>`:""}<button data-a="del">🗑 מחק</button></div>`;
  const isK=it.t==="kitchen"||it.t==="kitchenR";
- if(isK)h+=`<div class="row"><button class="p" style="flex:1" data-a="kOpen">🍳 עצב את המטבח: כיור, מנגל, טאבון…</button></div>`;
+ if(isK)h+=`<div class="row"><button class="p" style="flex:1" data-a="kOpen">${IC.kitchen} עצב את המטבח: כיור, מנגל, טאבון…</button></div>`;
  const ok=oKind(it);
  if(ok)h+=`<div class="row"><button class="p" style="flex:1" data-a="oOpen">${ok==="per"?"⛱️ עצב את הפרגולה: גג, צבע, תאורה…":"🛋️ עצב את פינת הישיבה: סידור, צבעים…"}</button></div>`;
  if(t.shape==="f")h+=`<p>ממלא את כל השטח הפנוי: <b>${dec(freeArea(p,g))} מ״ר</b></p>`;
@@ -992,12 +1085,20 @@ function summary(){
  const p=P(),g=geometry(p),r=rows(p),s=totals(p,r);
  return `${p.name}\nשטח: ${dec(g.area)} מ״ר, היקף: ${dec(g.per)} מ׳\n\n`+r.map(x=>`• ${x.t.name}: ${dec(x.qty)} ${x.t.unit} × ${money(x.price)} = ${money(x.total)}`).join("\n")+`\n\nרזרבה ${p.cont}%: ${money(s.c)}\nסה״כ משוער: ${money(s.all)}`;
 }
+const shortMoney=n=>n>=100000?fmt(n/1000)+" אלף":fmt(n);
 function projView(){
- const p=P();
- return `<div class="card"><h2>הפרויקט הנוכחי</h2><label>שם<input data-c="name" value="${esc(p.name)}" maxlength="60"></label>
- <div class="row" style="margin-top:8px"><button class="p g" data-a="newP">+ גינה חדשה</button><button class="g" data-a="dupP">שכפל כחלופה</button></div></div>
- <div class="card"><h2>הגינות שלי</h2>${Object.values(store.list).sort((a,b)=>b.updated-a.updated).map(q=>`<div class="item row"><button class="g ${q.id===p.id?"on":""}" data-a="openP" data-v="${q.id}">${esc(q.name)} · ${money(totals(q,rows(q)).all)}</button><button data-a="delP" data-v="${q.id}" data-arm="p${q.id}">${armed==="p"+q.id?"בטוח?":"🗑"}</button></div>`).join("")}</div>
- <button style="width:100%" data-a="sample">✨ טען גינה מעוצבת לדוגמה</button><p class="mute">טיפ: שכפל גינה כדי להשוות, למשל "עם בריכה" מול "בלי בריכה".</p>`;
+ const p=P(),g=geometry(p),tot=totals(p,rows(p)).all,ready=g.ok&&g.area>0;
+ let pic="";
+ if(ready){const v=renderBox(p,g);pic=`<button class="heropic" data-a="tab" data-v="plan" aria-label="פתח את התכנון"><svg viewBox="${v.x} ${v.y} ${v.w} ${v.h}" aria-hidden="true">${scene(p,g,v,{labels:false,night:false})}</svg></button>`}
+ return `<div class="card hero">${pic}<div class="herotop"><div class="mute">הגינה הפעילה</div><input data-c="name" value="${esc(p.name)}" maxlength="60" aria-label="שם הגינה"></div>
+ <div class="stats"><div><b>${ready?dec(g.area):"—"}</b><span>מ״ר</span></div><div><b>${p.items.length}</b><span>פריטים</span></div><div><b>${tot?shortMoney(tot):"—"}</b><span>₪ משוער</span></div></div>
+ <button class="p wide" data-a="tab" data-v="${ready?"plan":"area"}">${ready?"המשך תכנון ←":"התחל: מדוד את השטח ←"}</button>
+ <div class="seg">${[["area","📐 שטח"],["show","🌄 הדמיה"],["cost","₪ עלויות"]].map(([k,n])=>`<button data-a="tab" data-v="${k}">${n}</button>`).join("")}</div></div>
+ <div class="card"><div class="row" style="margin-bottom:6px"><h2 class="g" style="margin:0">הגינות שלי</h2><button class="p" data-a="newP">+ חדשה</button></div>
+ ${Object.values(store.list).sort((a,b)=>b.updated-a.updated).map(q=>{const qg=geometry(q),ico=q.items.some(i=>i.t.startsWith("pool"))?"🏊":q.items.some(i=>i.t.startsWith("deck"))?"🪵":"🌿";
+  return `<div class="item row garden"><button class="g ${q.id===p.id?"on":""}" data-a="openP" data-v="${q.id}"><i>${ico}</i><span><b>${esc(q.name)}</b><small>${qg.ok&&qg.area?dec(qg.area)+" מ״ר":"ללא מידות"} · ${q.items.length} פריטים · ${money(totals(q,rows(q)).all)}</small></span></button><button data-a="delP" data-v="${q.id}" data-arm="p${q.id}" aria-label="מחק">${armed==="p"+q.id?"בטוח?":"🗑"}</button></div>`}).join("")}
+ <div class="seg"><button data-a="dupP">שכפל כחלופה</button><button data-a="sample">✨ גינה לדוגמה</button></div></div>
+ <p class="mute">טיפ: שכפל גינה כדי להשוות, למשל "עם בריכה" מול "בלי בריכה".</p>`;
 }
 function render(){
  saveUi();
@@ -1005,7 +1106,7 @@ function render(){
  if(tab!=="plan"||(oedit&&!oItem()))oedit=null;
  const kb=$("#kbody"),ky=kb?kb.scrollTop:0;
  $("#main").innerHTML=({area:areaView,plan:planView,show:showView,cost:costView,proj:projView})[tab]();
- $("#nav").innerHTML=[["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"],["proj","▦","פרויקטים"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
+ $("#nav").innerHTML=[["proj","⌂","בית"],["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
  if(tab==="area")drawShape();
  if(tab==="plan"){drawPlan();selBox()}
  if(ky&&$("#kbody"))$("#kbody").scrollTop=ky;
@@ -1035,8 +1136,16 @@ const A={
  addCorner:()=>{const q=P().tri;q.s.push(0);q.d.push(0)},
  delCorner:()=>{const q=P().tri;q.s.pop();q.d.pop()},
  flip:(v,i)=>{P().tri.flip[i]=!P().tri.flip[i]},
- drawUndo:()=>{P().draw.pop()},
- drawClear:()=>{P().draw=[]},
+ drawUndo:()=>{P().draw.pop();vsel=null;drawFlag=P().id},
+ drawDone:()=>{closeShape()},
+ sidePick:v=>{ssel=v===""?null:+v},
+ sideLen:v=>{const d=P().draw,a=d[ssel],b=d[(ssel+1)%d.length],l=Math.hypot(b[0]-a[0],b[1]-a[1])+ +v;if(l>=.1)setSide(ssel,r2(l))},
+ sideMove:v=>{const [x,y]=v.split(",").map(Number);moveSide(ssel,x*.25,y*.25)},
+ drawMore:()=>{drawFlag=P().id;vsel=ssel=null},
+ square:()=>{squareUp()},
+ addMid:(v,i)=>{addMid(i)},
+ delVertex:()=>{delVertex(vsel)},
+ drawClear:()=>{P().draw=[];vsel=ssel=null;drawFlag="";remapSides(()=>[])},
  cat:v=>{cat=v;searchQ=""},
  add:v=>{adding=false;searchQ="";addItem(v)},
  sel:v=>{sel=v||null},
@@ -1084,7 +1193,7 @@ const A={
  delP:v=>{delete store.list[v];if(db){chain=chain.then(()=>db.collection("data/users/"+uidStr).doc(v).delete()).catch(()=>{})}
   if(!store.list[store.cur]){let k=Object.keys(store.list)[0];if(!k){const p=newProject("הגינה שלי");store.list[p.id]=p;k=p.id}store.cur=k}hist=[];persist()}
 };
-const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more","kOpen","kClose","oOpen","oClose"]);
+const NOSAVE=new Set(["tab","cat","sel","openP","delP","zin","zout","zfit","day","night","labels","view3d","view2d","turnL","turnR","tilt","openAdd","closeAdd","more","kOpen","kClose","oOpen","oClose","drawDone","drawMore","sidePick"]);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-a]");if(!b)return;
  const a=b.dataset.a;
@@ -1109,6 +1218,7 @@ document.addEventListener("change",e=>{
  if(c==="ts")p.tri.s[i]=Math.max(0,num(v));
  if(c==="td")p.tri.d[i]=Math.max(0,num(v));
  if(c==="board")p.board=+v;
+ if(c==="dlen")setSide(i,Math.min(200,num(v)));
  if(c==="w"||c==="h"){const it=p.items.find(x=>x.id===sel);if(it&&num(v)>0)it[c]=Math.min(num(v),200)}
  if(c==="cont")p.cont=Math.min(50,Math.max(0,num(v)));
  if(c==="pm"||c==="pq"){p.prices[k]=p.prices[k]||{};if(c==="pm")p.prices[k].m=num(v);else p.prices[k].q=v;p.open=k}
@@ -1117,6 +1227,7 @@ document.addEventListener("change",e=>{
  if(c==="len"||c==="ts"||c==="td")drawShape();
  else if(c==="w"||c==="h"){drawPlan()}
  else if(c==="dir"||c==="ang"||c==="board")render();
+ else if(c==="dlen"){const y=scrollY;render();scrollTo(0,y)}
  else if(c==="cont"||c==="pm"||c==="pq"){const y=scrollY;render();scrollTo(0,y)}
 });
 $("#undo").onclick=()=>{const s=hist.pop();if(!s)return;const p=JSON.parse(s);store.list[p.id]=p;store.cur=p.id;sel=null;save();render()};
@@ -1129,6 +1240,7 @@ const KM={
  taboon:["טאבון","🍕",.9,"kTaboon"],burner:["כיריים צד","♨️",.4,"kBurner"],fridge:["מקרר חוץ","🧊",.6,"kFridge"],
  trash:["מגירת אשפה","🗑️",.4,"kTrash"],bar:["בר ישיבה","🍹",1.2,"kBar"]
 };
+for(const [k,i] of Object.entries({cab:"cab",drawers:"drawers",open:"open",sink:"kSink",grill:"kGas",charcoal:"bbq",taboon:"taboon",burner:"kBurner"}))KM[k][1]=IC[i];
 const KTOPS={granite:["גרניט אפור","#6c6f75"],quartz:["קוורץ בהיר","#e4e1d8"],concrete:["בטון","#a9a6a0"],steel:["נירוסטה","#c3c9cd"],wood:["עץ","#b07d43"]};
 const KFRONTS={wood:["עץ","#a97c4e"],dark:["אנתרציט","#4a4e53"],white:["לבן","#e9e6de"],olive:["זית","#78805a"],stone:["אבן","#b3a690"]};
 const KW=[.4,.6,.8,.9,1.2];
@@ -1216,7 +1328,7 @@ function kitchenSheet(){
  const m=kit.m[kmod],f=kFrontSvg(kit,kmod);
  const sw=(obj,cur,act)=>`<div class="chips">${Object.entries(obj).map(([k,v])=>`<button class="${k===cur?"on":""}" data-a="${act}" data-v="${k}"><i class="dot" style="background:${v[1]}"></i>${v[0]}</button>`).join("")}</div>`;
  return `<div class="shade" data-a="kClose"></div><div class="sheet kitchen" role="dialog" aria-label="עיצוב המטבח">
- <div class="head"><h2>🍳 המטבח שלי</h2><button class="p" data-a="kClose">✓ סיום</button></div>
+ <div class="head"><h2>${IC.kitchen} המטבח שלי</h2><button class="p" data-a="kClose">✓ סיום</button></div>
  <svg id="kfront" viewBox="${f.box}">${f.svg}</svg>
  <div class="ksum"><span>אורך <b>${dec(kLen(kit))} מ׳</b></span><span>הערכה <b>${money(kCost(it))}</b></span></div>
  <div class="list" id="kbody">
@@ -1381,6 +1493,135 @@ document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.c
 document.addEventListener("pointermove",e=>{if(!oturn)return;oaz=oturn.az-(e.clientX-oturn.x)*.7;const el=$("#oview"),it=oItem();if(el&&it){const f=oPreviewSvg(it);el.setAttribute("viewBox",f.box);el.innerHTML=f.svg}});
 ["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{oturn=null}));
 
+/* ---------- עריכת הציור: גרירת פינות, אורך צלע, הוספה ומחיקה ---------- */
+let drawFlag="",vsel=null,ssel=null,vdrag=null,vskip=0,rubber=null;
+/* נקודה חדשה נצמדת לחצי מטר, וצלע כמעט ישרה (עד 8 מעלות) נעשית ישרה */
+function newPoint(x,y){
+ const s=P().board||20,c=v=>Math.min(s,Math.max(0,Math.round(v*4)/4)),a=P().draw[P().draw.length-1];
+ let nx=c(x),ny=c(y);
+ if(a){const t=Math.tan(8*Math.PI/180),dx=Math.abs(nx-a[0]),dy=Math.abs(ny-a[1]);if(dy<=dx*t)ny=a[1];else if(dx<=dy*t)nx=a[0]}
+ return [nx,ny];
+}
+function pushPoint(q){const a=P().draw[P().draw.length-1];if(a&&Math.hypot(q[0]-a[0],q[1]-a[1])<.25)return false;snap();drawFlag=P().id;vsel=ssel=null;P().draw.push(q);save();return true}
+const keepScroll=()=>{const y=scrollY;render();scrollTo(0,y)};
+function closeShape(){drawFlag="done:"+P().id;vsel=ssel=null}
+/* הזזת צלע: שתי הפינות שלה זזות יחד, בלי לצאת מהלוח */
+function moveSide(i,dx,dy,from){
+ const d=P().draw,n=d.length,j=(i+1)%n,s=P().board||20,a=from?from[0]:d[i].slice(),b=from?from[1]:d[j].slice();
+ const lim=(v,l,h)=>Math.max(Math.min(0,l),Math.min(Math.max(0,h),v));
+ dx=lim(dx,-Math.min(a[0],b[0]),s-Math.max(a[0],b[0]));dy=lim(dy,-Math.min(a[1],b[1]),s-Math.max(a[1],b[1]));
+ d[i]=[r2(a[0]+dx),r2(a[1]+dy)];d[j]=[r2(b[0]+dx),r2(b[1]+dy)];
+}
+function drawBoard(el,v){
+ const p=P(),d=p.draw,n=d.length,add=drawing(),fs=Math.max(v.w,v.h)/26;
+ if(ssel!==null&&(add||ssel>=n))ssel=null;
+ const pts=rubber?[...d,rubber]:d,closed=!add&&n>2;
+ let h=grid(v);
+ if(closed)h+=`<polygon points="${polyStr(pts)}" fill="var(--soft)" stroke="var(--acc)" stroke-width="${fs*.2}"/>`;
+ else if(pts.length>1)h+=`<polyline points="${polyStr(pts)}" fill="none" stroke="var(--acc)" stroke-width="${fs*.2}" stroke-linecap="round"/>`;
+ const segs=pts.slice(0,closed?pts.length:pts.length-1).map((a,i)=>[a,pts[(i+1)%pts.length]]);
+ if(closed)segs.forEach(([a,b],i)=>{
+  if(i===ssel)h+=Ln(a[0],a[1],b[0],b[1],"#ff5a1f",fs*.5,'stroke-linecap="round"');
+  h+=Ln(a[0],a[1],b[0],b[1],"transparent",fs*1.6,`data-sx="${i}" ${i===ssel?'data-grab="1"':""}`);
+ });
+ segs.forEach(([a,b],i)=>h+=`<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}" font-size="${fs*.85}" font-family="Arial,sans-serif" direction="ltr" text-anchor="middle" dominant-baseline="middle" fill="var(--ink)" stroke="var(--card)" stroke-width="${fs*.26}" paint-order="stroke" pointer-events="none">${i+1}: ${dec(Math.hypot(b[0]-a[0],b[1]-a[1]))}</text>`);
+ d.forEach((q,i)=>{
+  const last=add&&i===n-1,first=add&&i===0&&n>2,hot=i===vsel||last;
+  if(first)h+=C(q[0],q[1],fs*1.1,"none",`stroke="#ff5a1f" stroke-width="${fs*.14}" stroke-dasharray="${fs*.35} ${fs*.25}"`);
+  h+=C(q[0],q[1],hot?fs*.65:fs*.5,hot?"#ff5a1f":"var(--acc)",`stroke="#fff" stroke-width="${fs*.12}"`)+C(q[0],q[1],fs,"transparent",`data-vx="${i}"`);
+ });
+ el.innerHTML=h;
+ sideBox();
+}
+function sideBox(){
+ const el=$("#sidebox");if(!el)return;
+ const d=P().draw,n=d.length;
+ if(drawing()){el.innerHTML=`<p class="mute">${!n?"הקש על הלוח לסימון נקודת ההתחלה.":n<3?"הקש לנקודה הבאה, או גרור מהנקודה הכתומה כדי לראות את האורך.":"המשך לנקודה הבאה. לסגירה לחץ על נקודת ההתחלה."}</p>${n>2?`<button class="p" style="width:100%" data-a="drawDone">✓ סגור את הצורה</button>`:""}`;return}
+ if(ssel===null){el.innerHTML=`<p class="mute">לחץ על צלע כדי לשנות את האורך או המיקום שלה.</p>`;return}
+ const a=d[ssel],b=d[(ssel+1)%n],len=r2(Math.hypot(b[0]-a[0],b[1]-a[1]));
+ el.innerHTML=`<div class="sbox"><div class="row" style="margin:0"><b class="g">צלע ${ssel+1}</b><button data-a="sidePick" data-v="" aria-label="סגור">✕</button></div>
+  <div class="odim"><span>אורך (מ׳)</span><button data-a="sideLen" data-v="-0.1" aria-label="קצר ב-10 ס״מ">−</button><input type="number" inputmode="decimal" step="0.01" min="0.1" data-c="dlen" data-i="${ssel}" value="${len}" aria-label="אורך הצלע"><button data-a="sideLen" data-v="0.1" aria-label="הארך ב-10 ס״מ">+</button></div>
+  <p class="mute">הזזה: גרור את הצלע הכתומה, או בחצים (25 ס״מ)</p>
+  <div class="arrows">${[["-1,0","←"],["0,-1","↑"],["0,1","↓"],["1,0","→"]].map(([v,t])=>`<button data-a="sideMove" data-v="${v}">${t}</button>`).join("")}</div>
+  <button data-a="addMid" data-i="${ssel}">➕ פינה באמצע הצלע</button></div>`;
+}
+const drawing=()=>drawFlag===P().id||(drawFlag!=="done:"+P().id&&P().draw.length<3);
+const r2=n=>Math.round(n*100)/100;
+/* גדרות שצמודות לצלעות נשארות על אותן צלעות אחרי הוספה או מחיקה של פינה */
+function remapSides(fn){P().items.forEach(it=>{if(!it.sides)return;const s=[...new Set(it.sides.flatMap(fn))];if(s.length)it.sides=s;else delete it.sides})}
+function addMid(i){
+ const d=P().draw,a=d[i],b=d[(i+1)%d.length];if(!a||!b)return;
+ remapSides(j=>j===i?[i,i+1]:j>i?[j+1]:[j]);
+ ssel=null;d.splice(i+1,0,[r2((a[0]+b[0])/2),r2((a[1]+b[1])/2)]);vsel=i+1;drawFlag="done:"+P().id;
+}
+function delVertex(k){
+ const d=P().draw,n=d.length;if(!d[k])return;
+ remapSides(j=>[k===0?(j===0?n-2:j-1):j<k?j:j-1].filter(x=>x>=0&&x<n-1));
+ d.splice(k,1);vsel=null;
+}
+/* שינוי אורך צלע: כל הפינות שמעבר לקצה הצלע זזות יחד, כך שמלבן נשאר מלבן */
+function setSide(i,len){
+ const d=P().draw,n=d.length,a=d[i].slice(),b=d[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ if(!(len>0)||!L)return;
+ const ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,k=len-L,lim=L-Math.min(.3,L/2);
+ d.forEach((q,j)=>{if(j!==i&&(q[0]-a[0])*ux+(q[1]-a[1])*uy>=lim){q[0]=r2(q[0]+ux*k);q[1]=r2(q[1]+uy*k)}});
+}
+/* צלעות כמעט אופקיות או אנכיות (עד 10 מעלות) נעשות ישרות לגמרי */
+function squareUp(){
+ const d=P().draw,n=d.length;
+ [0,1].forEach(axis=>{
+  const root=d.map((_,i)=>i),find=i=>root[i]===i?i:(root[i]=find(root[i]));
+  d.forEach((a,i)=>{const j=(i+1)%n,b=d[j],across=Math.abs(b[axis]-a[axis]),along=Math.abs(b[1-axis]-a[1-axis]);
+   if(across<=along*Math.tan(10*Math.PI/180))root[find(i)]=find(j)});
+  const g={};d.forEach((q,i)=>(g[find(i)]=g[find(i)]||[]).push(q));
+  Object.values(g).forEach(list=>{if(list.length<2)return;const m=r2(Math.round(list.reduce((s,q)=>s+q[axis],0)/list.length*10)/10);list.forEach(q=>q[axis]=m)});
+ });
+}
+function drawEditor(){
+ const p=P(),n=p.draw.length,add=drawing();
+ let h=add?`<p class="mute"><b>מצב ציור:</b> בונים צלע אחרי צלע, כל אחת מתחילה בנקודה האחרונה. כל משבצת היא מטר.</p>`
+  :`<p class="mute"><b>מצב עריכה:</b> לחץ על צלע כדי להזיז או למתוח אותה, או גרור פינה.</p>`;
+ h+=`<div class="row">${add?`<button class="g" data-a="drawUndo" ${n?"":"disabled"}>↶ מחק צלע אחרונה</button>`
+  :`<button class="g" data-a="drawMore">✏️ המשך לצייר</button><button class="g" data-a="square">📐 ישר זוויות</button>`}</div>`;
+ if(!add&&vsel!==null&&p.draw[vsel])h+=`<div class="row"><button class="g on" data-a="delVertex" ${n<=3?"disabled":""}>🗑 מחק את הפינה המסומנת</button></div>`;
+ return h+`<div class="row" style="margin-top:8px"><button data-a="drawClear" data-arm="dc">${armed==="dc"?"בטוח? לחץ שוב":"נקה הכל וצייר מחדש"}</button></div>
+  <label>גודל הלוח (מטרים)<select data-c="board">${[10,20,30,50,100].map(s=>`<option ${s===(p.board||20)?"selected":""}>${s}</option>`).join("")}</select></label>`;
+}
+document.addEventListener("pointerdown",e=>{
+ const t=e.target;if(!t.closest||!t.closest("#shape")||P().mode!=="draw")return;
+ const c=t.closest("[data-vx]"),g=t.closest("[data-grab]");if(!c&&!g)return;
+ const svg=$("#shape"),i=+(c?c.getAttribute("data-vx"):g.getAttribute("data-sx")),d=P().draw;
+ const kind=g&&!c?"side":drawing()&&i===d.length-1?"new":"vertex";
+ vdrag={svg,i,kind,sx:e.clientX,sy:e.clientY,moved:false,ctm:svg.getScreenCTM().inverse(),from:[d[i].slice(),d[(i+1)%d.length].slice()]};
+ vdrag.start=new DOMPoint(e.clientX,e.clientY).matrixTransform(vdrag.ctm);svg.setPointerCapture(e.pointerId);
+});
+document.addEventListener("pointermove",e=>{
+ const d=vdrag;if(!d)return;
+ if(!d.moved){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<8)return;d.moved=true;if(d.kind!=="new")snap();if(d.kind==="vertex"){vsel=d.i;ssel=null}}
+ const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(d.ctm),s=P().board||20,r4=v=>Math.round(v*4)/4,c=v=>Math.min(s,Math.max(0,r4(v)));
+ if(d.kind==="new")rubber=newPoint(q.x,q.y);
+ else if(d.kind==="side")moveSide(d.i,r4(q.x-d.start.x),r4(q.y-d.start.y),d.from);
+ else P().draw[d.i]=[c(q.x),c(q.y)];
+ drawShape();
+});
+function vEnd(e){
+ const d=vdrag;if(!d)return;vdrag=null;vskip=Date.now();const q=rubber;rubber=null;
+ if(d.moved){if(d.kind==="new"){if(q&&e.type==="pointerup")pushPoint(q)}else save()}
+ else if(e.type==="pointerup"&&d.kind!=="side"){
+  if(drawing()){if(d.i===0&&P().draw.length>2)closeShape()}
+  else{vsel=vsel===d.i?null:d.i;ssel=null}
+ }
+ keepScroll();
+}
+document.addEventListener("pointerup",vEnd);document.addEventListener("pointercancel",vEnd);
+/* רק פינה או הצלע המסומנת נגררות; בכל מקום אחר הדף נגלל */
+document.addEventListener("touchstart",e=>{if(e.target.closest&&e.target.closest("#shape [data-vx], #shape [data-grab]"))e.preventDefault()},{passive:false});
+/* לחיצה על צלע בוחרת אותה */
+document.addEventListener("click",e=>{
+ const l=e.target.closest&&e.target.closest("#shape [data-sx]");if(!l||P().mode!=="draw"||drawing()||Date.now()-vskip<400)return;
+ ssel=+l.getAttribute("data-sx");vsel=null;vskip=Date.now();keepScroll();
+});
+
 /* גרירה וציור */
 let drag=null;
 function toM(svg,e){const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]}
@@ -1427,9 +1668,8 @@ function endDrag(e){
 }
 document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);
 document.addEventListener("click",e=>{
- const svg=e.target.closest&&e.target.closest("#shape");if(!svg||P().mode!=="draw")return;
- const [x,y]=toM(svg,e),s=P().board||20,c=v=>Math.min(s,Math.max(0,Math.round(v*2)/2));
- snap();P().draw.push([c(x),c(y)]);save();drawShape();
+ const svg=e.target.closest&&e.target.closest("#shape");if(!svg||P().mode!=="draw"||!drawing()||Date.now()-vskip<400||e.target.closest("[data-vx]"))return;
+ const [x,y]=toM(svg,e);if(pushPoint(newPoint(x,y)))keepScroll();
 });
 
 render();initCloud();
