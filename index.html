@@ -1748,6 +1748,24 @@ document.addEventListener("click",e=>{
  const [x,y]=toM(svg,e);if(pushPoint(newPoint(x,y)))keepScroll();
 });
 
+/* קישור שפותח גינה עם מידות מוכנות: #g=שם|אורך,זווית;אורך,זווית… המידות נשארות בקישור ולא נשמרות בשרת */
+function importLink(){
+ if(!location.hash.startsWith("#g="))return false;
+ let name,sides;
+ try{const [n,list]=decodeURIComponent(location.hash.slice(3)).split("|");name=n.slice(0,60)||"גינה מקישור";
+  sides=list.split(";").map(x=>x.split(",").map(Number))}catch(e){return false}
+ history.replaceState(null,"",location.pathname+location.search);
+ if(sides.length<2||sides.length>30||!sides.every(x=>x.length===2&&x[0]>0&&x[0]<=200&&x[1]>=0&&x[1]<360))return false;
+ const key=JSON.stringify(sides),old=Object.values(store.list).find(p=>p.mode==="dir"&&JSON.stringify(p.sides)===key);
+ if(old)store.cur=old.id;
+ else{const p=newProject(name);p.sides=sides;
+  /* גינת הדוגמה שלא נגעו בה מוחלפת; כל גינה אחרת נשארת */
+  if(Object.values(store.list).length===1&&P().demo&&!P().items.length)delete store.list[store.cur];
+  store.list[p.id]=p;store.cur=p.id}
+ tab="area";sel=null;hist=[];persist();return true;
+}
+addEventListener("hashchange",()=>{if(importLink())render()});
+importLink();
 render();initCloud();
 (async()=>{try{if(window.claude)dl=await claude.use("downloads");
  else dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}}}catch(e){}})();
