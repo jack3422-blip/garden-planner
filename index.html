@@ -162,6 +162,8 @@ details.line>a{display:inline-block}
 .kcur{border:1px solid var(--acc);border-radius:14px;padding:8px 10px}
 .kitchen h3{margin:14px 0 4px;font-size:15px}
 .kcur .chips{flex-wrap:wrap}
+.straight{border:1px solid var(--acc);border-radius:16px;padding:10px;margin:8px 0}
+.straight p{margin:4px 0}
 .sbox{border:1px solid #ff5a1f;border-radius:16px;padding:10px;margin:8px 0}
 .sbox .odim input{width:96px;text-align:center}
 .sbox>button{width:100%;margin-top:8px}
@@ -1143,6 +1145,7 @@ const A={
  sideMove:v=>{const [x,y]=v.split(",").map(Number);moveSide(ssel,x*.25,y*.25)},
  drawMore:()=>{drawFlag=P().id;vsel=ssel=null},
  square:()=>{squareUp()},
+ straight:(v,i)=>{straightSide(i)},
  addMid:(v,i)=>{addMid(i)},
  delVertex:()=>{delVertex(vsel)},
  drawClear:()=>{P().draw=[];vsel=ssel=null;drawFlag="";remapSides(()=>[])},
@@ -1525,6 +1528,7 @@ function drawBoard(el,v){
   h+=Ln(a[0],a[1],b[0],b[1],"transparent",fs*1.6,`data-sx="${i}" ${i===ssel?'data-grab="1"':""}`);
  });
  segs.forEach(([a,b],i)=>h+=`<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}" font-size="${fs*.85}" font-family="Arial,sans-serif" direction="ltr" text-anchor="middle" dominant-baseline="middle" fill="var(--ink)" stroke="var(--card)" stroke-width="${fs*.26}" paint-order="stroke" pointer-events="none">${i+1}: ${dec(Math.hypot(b[0]-a[0],b[1]-a[1]))}</text>`);
+ if(vdrag&&vdrag.moved&&vdrag.kind==="vertex")segs.forEach(([a,b],i)=>{if((i===vdrag.i||i===(vdrag.i+n-1)%n)&&(Math.abs(a[0]-b[0])<.01||Math.abs(a[1]-b[1])<.01))h+=Ln(a[0],a[1],b[0],b[1],"#ff5a1f",fs*.22,`stroke-dasharray="${fs*.5} ${fs*.35}" pointer-events="none"`)});
  d.forEach((q,i)=>{
   const last=add&&i===n-1,first=add&&i===0&&n>2,hot=i===vsel||last;
   if(first)h+=C(q[0],q[1],fs*1.1,"none",`stroke="#ff5a1f" stroke-width="${fs*.14}" stroke-dasharray="${fs*.35} ${fs*.25}"`);
@@ -1537,13 +1541,30 @@ function sideBox(){
  const el=$("#sidebox");if(!el)return;
  const d=P().draw,n=d.length;
  if(drawing()){el.innerHTML=`<p class="mute">${!n?"הקש על הלוח לסימון נקודת ההתחלה.":n<3?"הקש לנקודה הבאה, או גרור מהנקודה הכתומה כדי לראות את האורך.":"המשך לנקודה הבאה. לסגירה לחץ על נקודת ההתחלה."}</p>${n>2?`<button class="p" style="width:100%" data-a="drawDone">✓ סגור את הצורה</button>`:""}`;return}
- if(ssel===null){el.innerHTML=`<p class="mute">לחץ על צלע כדי לשנות את האורך או המיקום שלה.</p>`;return}
+ if(ssel===null){el.innerHTML=straightBox();return}
  const a=d[ssel],b=d[(ssel+1)%n],len=r2(Math.hypot(b[0]-a[0],b[1]-a[1]));
  el.innerHTML=`<div class="sbox"><div class="row" style="margin:0"><b class="g">צלע ${ssel+1}</b><button data-a="sidePick" data-v="" aria-label="סגור">✕</button></div>
+  ${crooked(ssel)?`<button class="p" data-a="straight" data-i="${ssel}">📏 הפוך לקו ישר (נטויה ${dec(Math.round(tiltOf(ssel)*10)/10)}°)</button>`:`<p class="mute">✓ הצלע ישרה</p>`}
   <div class="odim"><span>אורך (מ׳)</span><button data-a="sideLen" data-v="-0.1" aria-label="קצר ב-10 ס״מ">−</button><input type="number" inputmode="decimal" step="0.01" min="0.1" data-c="dlen" data-i="${ssel}" value="${len}" aria-label="אורך הצלע"><button data-a="sideLen" data-v="0.1" aria-label="הארך ב-10 ס״מ">+</button></div>
   <p class="mute">הזזה: גרור את הצלע הכתומה, או בחצים (25 ס״מ)</p>
   <div class="arrows">${[["-1,0","←"],["0,-1","↑"],["0,1","↓"],["1,0","→"]].map(([v,t])=>`<button data-a="sideMove" data-v="${v}">${t}</button>`).join("")}</div>
   <button data-a="addMid" data-i="${ssel}">➕ פינה באמצע הצלע</button></div>`;
+}
+/* כמה מעלות הצלע סוטה ממאוזן או מאונך */
+function tiltOf(i){const d=P().draw,a=d[i],b=d[(i+1)%d.length],x=Math.abs(b[0]-a[0]),y=Math.abs(b[1]-a[1]);return Math.atan2(Math.min(x,y),Math.max(x,y))*180/Math.PI}
+const crooked=i=>tiltOf(i)>=.3;
+/* יישור צלע אחת: שתי הפינות מקבלות אותו ערך בציר שבו הן כמעט שוות, כך שצלעות ניצבות לא נפגעות */
+function straightSide(i){
+ const d=P().draw,a=d[i],b=d[(i+1)%d.length],k=Math.abs(b[0]-a[0])>=Math.abs(b[1]-a[1])?1:0;
+ a[k]=b[k]=Math.round((a[k]+b[k])*2)/4;
+}
+function straightBox(){
+ const list=P().draw.map((_,i)=>i).filter(crooked);
+ if(!list.length)return `<p class="mute">✓ כל הצלעות ישרות. לחץ על צלע כדי לשנות אורך או מיקום.</p>`;
+ return `<div class="straight"><b>📏 יישור קווים</b><p class="mute">לחץ על צלע עקומה כדי ליישר רק אותה. צלע שבאמת אלכסונית, השאר כמו שהיא.</p>
+  <div class="chips" style="flex-wrap:wrap">${list.map(i=>`<button data-a="straight" data-i="${i}">יישר צלע ${i+1} <small>(${dec(Math.round(tiltOf(i)*10)/10)}°)</small></button>`).join("")}</div>
+  ${list.some(i=>tiltOf(i)<=4)?`<button class="p" style="width:100%" data-a="square">יישר את כל הקווים הכמעט־ישרים</button>`:""}</div>
+  <p class="mute">לחץ על צלע כדי לשנות אורך או מיקום. אם משהו השתבש, "בטל" למעלה.</p>`;
 }
 const drawing=()=>drawFlag===P().id||(drawFlag!=="done:"+P().id&&P().draw.length<3);
 const r2=n=>Math.round(n*100)/100;
@@ -1566,13 +1587,13 @@ function setSide(i,len){
  const ux=(b[0]-a[0])/L,uy=(b[1]-a[1])/L,k=len-L,lim=L-Math.min(.3,L/2);
  d.forEach((q,j)=>{if(j!==i&&(q[0]-a[0])*ux+(q[1]-a[1])*uy>=lim){q[0]=r2(q[0]+ux*k);q[1]=r2(q[1]+uy*k)}});
 }
-/* צלעות כמעט אופקיות או אנכיות (עד 10 מעלות) נעשות ישרות לגמרי */
+/* צלעות כמעט אופקיות או אנכיות (עד 4 מעלות) נעשות ישרות לגמרי */
 function squareUp(){
  const d=P().draw,n=d.length;
  [0,1].forEach(axis=>{
   const root=d.map((_,i)=>i),find=i=>root[i]===i?i:(root[i]=find(root[i]));
   d.forEach((a,i)=>{const j=(i+1)%n,b=d[j],across=Math.abs(b[axis]-a[axis]),along=Math.abs(b[1-axis]-a[1-axis]);
-   if(across<=along*Math.tan(10*Math.PI/180))root[find(i)]=find(j)});
+   if(across<=along*Math.tan(4*Math.PI/180))root[find(i)]=find(j)});
   const g={};d.forEach((q,i)=>(g[find(i)]=g[find(i)]||[]).push(q));
   Object.values(g).forEach(list=>{if(list.length<2)return;const m=r2(Math.round(list.reduce((s,q)=>s+q[axis],0)/list.length*10)/10);list.forEach(q=>q[axis]=m)});
  });
@@ -1582,7 +1603,7 @@ function drawEditor(){
  let h=add?`<p class="mute"><b>מצב ציור:</b> בונים צלע אחרי צלע, כל אחת מתחילה בנקודה האחרונה. כל משבצת היא מטר.</p>`
   :`<p class="mute"><b>מצב עריכה:</b> לחץ על צלע כדי להזיז או למתוח אותה, או גרור פינה.</p>`;
  h+=`<div class="row">${add?`<button class="g" data-a="drawUndo" ${n?"":"disabled"}>↶ מחק צלע אחרונה</button>`
-  :`<button class="g" data-a="drawMore">✏️ המשך לצייר</button><button class="g" data-a="square">📐 ישר זוויות</button>`}</div>`;
+  :`<button class="g" data-a="drawMore">✏️ המשך לצייר</button>`}</div>`;
  if(!add&&vsel!==null&&p.draw[vsel])h+=`<div class="row"><button class="g on" data-a="delVertex" ${n<=3?"disabled":""}>🗑 מחק את הפינה המסומנת</button></div>`;
  return h+`<div class="row" style="margin-top:8px"><button data-a="drawClear" data-arm="dc">${armed==="dc"?"בטוח? לחץ שוב":"נקה הכל וצייר מחדש"}</button></div>
   <label>גודל הלוח (מטרים)<select data-c="board">${[10,20,30,50,100].map(s=>`<option ${s===(p.board||20)?"selected":""}>${s}</option>`).join("")}</select></label>`;
@@ -1601,7 +1622,8 @@ document.addEventListener("pointermove",e=>{
  const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(d.ctm),s=P().board||20,r4=v=>Math.round(v*4)/4,c=v=>Math.min(s,Math.max(0,r4(v)));
  if(d.kind==="new")rubber=newPoint(q.x,q.y);
  else if(d.kind==="side")moveSide(d.i,r4(q.x-d.start.x),r4(q.y-d.start.y),d.from);
- else P().draw[d.i]=[c(q.x),c(q.y)];
+ else{const l=P().draw,m=l.length,near=drawing()?[l[d.i-1],l[d.i+1]]:[l[(d.i+m-1)%m],l[(d.i+1)%m]];
+  l[d.i]=[q.x,q.y].map((v,k)=>{const hit=near.filter(Boolean).map(o=>o[k]).sort((x,y)=>Math.abs(x-v)-Math.abs(y-v))[0];return hit!==undefined&&Math.abs(hit-v)<=.4?hit:c(v)})}
  drawShape();
 });
 function vEnd(e){
