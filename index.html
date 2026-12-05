@@ -230,7 +230,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-sh
 .garden i{width:48px;height:48px;border-radius:15px;background:var(--soft)}
 .cat{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
 .cat button{background:var(--card);border:1px solid var(--line);border-radius:17px;min-height:108px;box-shadow:0 3px 10px rgba(31,57,37,.035)}
-.cat button:hover{border-color:#9bbba0;background:var(--soft)}
+@media(hover:hover){.cat button:hover{border-color:#9bbba0;background:var(--soft)}}
 #plan,#shape,#show{border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 .plancard{padding:10px}
 .tools button{border-radius:15px}
@@ -255,7 +255,9 @@ details.line{border:0;border-top:1px solid var(--line);border-radius:0;padding:0
  nav{bottom:5px;width:calc(100% - 14px);padding:5px 5px calc(5px + var(--safe-b))}
  nav button{min-height:53px;font-size:10px}
 }
-\n</style>
+/* ריווח אותיות שלילי שובר מספרים בציורים, כי שם היחידות הן מטרים */
+svg,svg text{letter-spacing:normal}
+</style>
 </head>
 <body>
 <header><h1>🌿 מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
