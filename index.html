@@ -1034,7 +1034,7 @@ function areaView(){
  <button class="g ${p.mode==="dir"?"on":""}" data-a="mode" data-v="dir">צלעות וכיוונים</button>
  <button class="g ${p.mode==="tri"?"on":""}" data-a="mode" data-v="tri">שטח עקום</button>
  <button class="g ${p.mode==="draw"?"on":""}" data-a="mode" data-v="draw">ציור באצבע</button></div>
- <svg id="shape"></svg>${p.mode==="draw"?`<div id="sidebox"></div>`:""}<div id="stats"></div></div><div class="card">`;
+ <svg id="shape"></svg>${p.mode==="draw"?`<div id="sidebox"></div>`:""}<div id="stats"></div>${p.mode!=="draw"&&geometry(p).pts.length>2?`<button class="p" style="width:100%;margin-top:8px" data-a="toDraw">✋ ערוך באצבע: גרור פינות וצלעות</button>`:""}</div><div class="card">`;
  if(p.mode==="dir"){
   h+=`<p class="mute">לך מסביב לגינה לפי הסדר. לכל צלע כתוב אורך במטרים ולאן היא הולכת.${p.demo?" <b>כרגע מוצגת דוגמה.</b>":""}</p>`;
   p.sides.forEach(([l,a],i)=>{
@@ -1185,6 +1185,10 @@ const A={
  closeAdd:()=>{adding=false},
  more:()=>{more=!more},
  mode:v=>{P().mode=v},
+ /* מעביר צורה שהוזנה במידות לציור באצבע; הפריטים זזים יחד עם הצורה */
+ toDraw:()=>{const p=P(),pts=geometry(p).pts;if(pts.length<3)return;const b=bbox(pts),board=[10,20,30,50,100].find(n=>n>=Math.max(b.w,b.h)+2)||100,dx=Math.max(0,(board-b.w)/2)-b.x,dy=Math.max(0,(board-b.h)/2)-b.y;
+  p.draw=pts.map(q=>[r2(q[0]+dx),r2(q[1]+dy)]);p.items.forEach(it=>{if(!it.sides&&Number.isFinite(it.x)){it.x=r2(it.x+dx);it.y=r2(it.y+dy)}});
+  p.board=board;p.mode="draw";p.demo=false;drawFlag="done:"+p.id;ssel=vsel=null},
  addSide:()=>{const s=P().sides,l=s[s.length-1];s.push([0,l?(l[1]+90)%360:0])},
  delSide:(v,i)=>{P().sides.splice(i,1)},
  auto:()=>{P().auto=!P().auto},
