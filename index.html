@@ -351,8 +351,11 @@ const T=[
 ["lString","תאורה וחשמל","שרשרת נורות","✨","l",3,0.08,"מטר",25,70,"?",E,"#ffcf5c"],
 ["socket","תאורה וחשמל","שקע חוץ","🔌","p",0.3,0.3,"נקודה",250,600,"?",E,"#8fb4ff"],
 ["tree","צמחייה והשקיה","עץ","🌳","c",2,2,"יח׳",250,1500,"?",E,"#3c8f46"],
+["lemon","צמחייה והשקיה","עץ לימון","🍋","c",1.8,1.8,"יח׳",150,550,"?",E,"#4a8f38"],
+["mandarin","צמחייה והשקיה","עץ מנדרינה","🍊","c",1.8,1.8,"יח׳",150,550,"?",E,"#3f8a3c"],
 ["palm","צמחייה והשקיה","דקל","🌴","c",1.8,1.8,"יח׳",800,3500,"?",E,"#4d9a55"],
 ["bush","צמחייה והשקיה","שיח","🌿","c",0.8,0.8,"יח׳",30,120,"?",E,"#5aa04a"],
+["planterS","צמחייה והשקיה","אדנית עם שתילים","🌱","a",1.2,0.4,"יח׳",150,500,"?",E,"#a86e4e"],
 ["planter","צמחייה והשקיה","אדנית / עציץ גדול","🪴","a",1,0.4,"יח׳",150,800,"?",E,"#a86e4e"],
 ["tap","צמחייה והשקיה","ברז גינה","🚰","p",0.3,0.3,"נקודה",300,900,"?",E,"#59a8ff"],
 ["irrig","צמחייה והשקיה","מערכת השקיה","💧","p",0.4,0.4,"מערכת",1000,4000,"?",E,"#3f8fe0"],
@@ -377,7 +380,10 @@ const IC=(()=>{
  const stones=cols=>S(r(1,17,22,4,"#6da34d")+cols.map((k,i)=>r(1.5+i*5.4,11,5,7,k,'rx="1.5" '+ed)).join(""));
  const deck=(a,b)=>S([3,8,13,18].map((y,i)=>r(2,y,20,4.4,i%2?b:a,'rx=".6"')+c(4,y+2.2,.6,"#3338")+c(20,y+2.2,.6,"#3338")).join(""));
  const grass=back=>S((back?r(2,2,20,20,"#cfe8c0",'rx="3"'):r(1,17,22,5,"#8a6a48",'rx="1"'))+p("M4 18l1-9 2 9M8 18l2-12 2 12M13 18l3-10 0 10M17 18l4-8-2 8","#4f9a37","#3d7f2b",1));
+ const citrus=f=>S(r(11,15,2.4,7,"#7a5230")+c(12,9.5,8.5,"#3f7f33")+[[8,8],[15,6.5],[16,12],[10,13],[12.5,9.5]].map(([x,y])=>c(x,y,2,f)).join(""));
  return {
+  lemon:citrus("#ffd91f"), mandarin:citrus("#ff8a1f"),
+  planterS:S(p("M2 14h20l-2 8H4Z","#a8664a","#7a4430",.8)+[6,12,18].map(x=>p(`M${x} 14V8M${x} 11q-4 0-4-4q4 0 4 4q0-5 4-5q0 5-4 5`,"#5da64a","#3d7f2b",1)).join("")),
   fBamS:S([3,7.5,12,16.5].map(x=>r(x,3,4,19,"#c9a24d",'rx="1.6" stroke="#8a6d2a" stroke-width=".6"')+r(x,9,4,1,"#8a6d2a")+r(x,16,4,1,"#8a6d2a")).join("")),
   fAlu:slats("#7d848a"), fLook:slats("#9a6a3f"),
   fPoly:S([2,7,12,17].map(x=>r(x,4,5,18,"#f1efe9",ed)).join("")+r(1,3,22,2.4,"#cfccc4",ed)),
@@ -607,6 +613,7 @@ function canopy(rad,seed,cols){
  for(let i=0;i<40;i++){const a=r()*6.283,q=Math.sqrt(r())*rad*.85;s+=C(Math.cos(a)*q,Math.sin(a)*q,rad*.045,i%2?cols[3]:cols[0])}
  return s;
 }
+const CITRUS={lemon:"#ffd91f",mandarin:"#ff8a1f"};
 const chair=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})">${R(-.24,-.24,.48,.48,f,.08)}${R(-.24,-.28,.48,.11,"#5d4330",.05)}${R(-.17,-.14,.34,.32,"rgba(255,255,255,.35)",.06)}</g>`;
 /* גוף הפריט סביב (0,0) במטרים */
 function art(it){
@@ -656,6 +663,12 @@ function art(it){
  case"playh":return R(x,y,w/2,h,"#c4644a")+R(0,y,w/2,h,"#a84f39")+Array.from({length:Math.floor(h/.25)},(_,i)=>Ln(x,y+i*.25,w/2,y+i*.25,"rgba(0,0,0,.16)",.02)).join("")+Ln(0,y,0,h/2,"#6e2f20",.08);
  case"shed":return R(x,y,w,h/2,"#8d9686")+R(x,0,w,h/2,"#737c6d")+Array.from({length:Math.floor(w/.22)},(_,i)=>Ln(x+i*.22,y,x+i*.22,h/2,"rgba(0,0,0,.18)",.02)).join("")+Ln(x,0,w/2,0,"#4c5348",.08);
  case"tree":return canopy(m/2,it.id,["#2f6b2c","#438a37","#5ea547","#8cc462"])+C(0,0,m*.04,"#5b3d22");
+ case"lemon":case"mandarin":{const q=rng(it.id+"f");let s=canopy(m/2,it.id,["#2f6b2c","#3d7f33","#4f9a3d","#6db24c"]);
+  for(let i=0;i<16;i++){const a=i*2.4+q(),d=m*.42*Math.sqrt((i+.5)/16);s+=C(Math.cos(a)*d,Math.sin(a)*d,m*(it.t==="lemon"?.042:.05),CITRUS[it.t],`stroke="#8a5a10" stroke-width="${m*.008}"`)}return s}
+ case"planterS":{let s=R(x,y,w,h,"#9c5f44",.07)+R(x+.05,y+.05,w-.1,h-.1,tx("t-soil"),.04);const n=Math.max(1,Math.round((w-.1)/.28)),k=Math.max(1,Math.round((h-.1)/.3));
+  for(let i=0;i<n;i++)for(let j=0;j<k;j++){const cx=x+.05+(i+.5)*(w-.1)/n,cy=y+.05+(j+.5)*(h-.1)/k,l=Math.min((w-.1)/n,(h-.1)/k)*.45;
+   for(let a=0;a<5;a++)s+=`<ellipse cx="${cx+l*.5}" cy="${cy}" rx="${l*.55}" ry="${l*.28}" fill="${a%2?"#7cc254":"#4f9a37"}" transform="rotate(${a*72+i*37+j*19} ${cx} ${cy})"/>`}
+  return s}
  case"bush":return canopy(m/2,it.id,["#3d7430","#589640","#74b052","#a5cd6c"]);
  case"palm":{const r=rng(it.id);let s="";for(let i=0;i<11;i++){const a=i*32.7+r()*12,l=m/2*(.85+r()*.2);s+=`<g transform="rotate(${a})"><path d="M0 0Q${l*.45} ${-l*.28} ${l} ${l*.04}Q${l*.5} ${l*.12} 0 0Z" fill="${i%2?"#3f8a3c":"#5da64a"}"/><path d="M0 0Q${l*.5} ${-l*.08} ${l} ${l*.04}" fill="none" stroke="#2d6129" stroke-width=".02"/></g>`}return s+C(0,0,m*.09,"#8a6636")}
  case"planter":return R(x,y,w,h,"#9c5f44",.07)+R(x+.05,y+.05,w-.1,h-.1,tx("t-soil"),.04)+flowers(w,h,it.id,Math.round(w*h*30)+4);
@@ -701,12 +714,12 @@ function lineArt(id,L,seed,it){
  return R(x,-.08,L,.16,TY[id].col);
 }
 function sideSegs(it,g){return it.sides.map(i=>{const a=g.pts[i],b=g.pts[(i+1)%g.pts.length];return a&&b?{a,L:g.sides[i],ang:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,i}:null}).filter(Boolean)}
-const TALL={poolC:0,poolF:0,perAlu:.5,perLook:.5,perWood:.5,sail:.5,kitchen:.16,kitchenR:.16,bbq:.15,taboon:.22,sofa:.1,dining:.12,lounger:.07,umbrella:.45,swing:.28,tramp:.14,playh:.45,shed:.42,tree:.6,palm:.75,bush:.16,planter:.1};
+const TALL={poolC:0,poolF:0,perAlu:.5,perLook:.5,perWood:.5,sail:.5,kitchen:.16,kitchenR:.16,bbq:.15,taboon:.22,sofa:.1,dining:.12,lounger:.07,umbrella:.45,swing:.28,tramp:.14,playh:.45,shed:.42,tree:.6,palm:.75,bush:.16,planter:.1,planterS:.1,lemon:.45,mandarin:.45};
 function shadow(it){
  const t=TY[it.t];if(t.shape==="f"||t.shape==="x"||t.shape==="p")return "";
  const ox=.16,oy=.24,w=it.w,h=it.h,f="#000";
  let s;
- if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="palm"||it.t==="bush")s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
+ if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="palm"||it.t==="bush"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
  else if(t.cat==="הצללה"){s="";if(it.t!=="sail")for(let i=-w/2;i<w/2;i+=.3)s+=R(i,-h/2,.09,h,f)}
  else s=R(-w/2,-h/2,w,h,f,.08);
  return `<g transform="translate(${it.x+ox} ${it.y+oy}) rotate(${it.r||0})" opacity=".25" filter="url(#softBlur)" pointer-events="none">${s}</g>`;
@@ -720,7 +733,7 @@ function layer(it){
  if(it.t.startsWith("curb"))return 3;
  if(t.cat==="גדרות"||it.t==="wall"||it.t==="door")return 7;
  if(t.cat==="הצללה")return 5;
- if(["tree","palm","umbrella"].includes(it.t))return 6;
+ if(["tree","palm","umbrella"].includes(it.t)||CITRUS[it.t])return 6;
  if(t.shape==="p"||it.t==="lString")return 8;
  return 4;
 }
@@ -886,6 +899,10 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
  case"sail":{const a=[-w/2,-h/2,2.7],b=[w/2,-h/2,2.2],d=[w*.1,h/2,2.5];[a,b,d].forEach(q=>box(q[0],q[1],.09,.09,0,q[2],"#555b60"));B.poly([P3(...a),P3(...b),P3(...d)],"#e5d29a",.78,.2);return}
  case"tree":group(()=>{const R0=m/2;cyl(0,0,Math.max(.09,m*.06),0,1.5,"#70502f");
   for(let i=0;i<34;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.68,z=1.35+r()*R0*1.25;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.15),greens[Math.min(3,Math.floor((z-1.35)/(R0*1.25)*4))])}});return;
+ case"lemon":case"mandarin":group(()=>{const R0=m/2;cyl(0,0,Math.max(.05,m*.045),0,.9,"#7a5532");
+  for(let i=0;i<30;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.62,z=.85+r()*R0*1.15;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.14),greens[Math.min(3,Math.floor((z-.85)/(R0*1.15)*4))])}
+  for(let i=0;i<22;i++){const a=i*2.4+r()*.6,q=R0*(.62+r()*.2),z=.85+r()*R0*1.1;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(it.t==="lemon"?.07:.085),CITRUS[it.t],.25)}});return;
+ case"planterS":group(()=>{box(0,0,w,h,0,.4,"#a8664a",{top:"#6a4a30"});spans(.28,x=>{for(let j=0;j<6;j++)ball(x+(r()-.5)*.13,(r()-.5)*.13,.45+r()*.14,.055+r()*.025,j%2?"#7cc254":"#4f9a37",.3)})});return;
  case"bush":group(()=>{for(let i=0;i<12;i++){const a=r()*6.283,q=r()*m*.28,z=m*(.15+r()*.4);ball(Math.cos(a)*q,Math.sin(a)*q,z,m*(.18+r()*.1),greens[1+i%3])}});return;
  case"palm":group(()=>{const H=2.7;for(let i=0;i<9;i++)cyl(0,0,.15-i*.007,i*H/9,(i+1)*H/9,i%2?"#8d6a3c":"#7a5a33");
   for(let i=0;i<10;i++){const a=i*.628+r()*.2,l=m*.62,ux=Math.cos(a),uy=Math.sin(a);
