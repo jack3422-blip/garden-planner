@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מתכנן הגינה שלי</title>
-<meta name="theme-color" content="#1e7a3a">
+<meta name="theme-color" content="#183c2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -30,7 +30,7 @@ main{max-width:800px;margin:auto;padding:0 12px 20px}
 .warn{color:var(--warn);font-weight:600;font-size:14px}
 .big{font-size:1.65rem;font-weight:800;font-variant-numeric:tabular-nums}
 h2{font-size:1.05rem;margin:0 0 10px;font-weight:700}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + var(--safe-b));background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1px solid var(--line);z-index:20;backdrop-filter:blur(14px)}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px 6px calc(6px + var(--safe-b));background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1px solid var(--line);z-index:20;backdrop-filter:blur(14px)}
 nav button{border:0;font-size:12px;padding:6px 2px;min-height:54px;border-radius:12px;background:transparent}
 nav button span{display:block;font-size:20px;line-height:1.15}
 nav button.on{background:var(--soft);color:var(--acc)}
@@ -259,10 +259,38 @@ details.line{border:0;border-top:1px solid var(--line);border-radius:0;padding:0
 }
 /* ריווח אותיות שלילי שובר מספרים בציורים, כי שם היחידות הן מטרים */
 svg,svg text{letter-spacing:normal}
+.shopbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 10px}.shopbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .2s}
+.shoprow span{flex:1}.shoprow button{flex:0 0 48px;width:48px}.shopdone{text-decoration:line-through;opacity:.55}
+.row input{min-width:0;flex:1}
+
+/* ===== עיצוב פרימיום: שמנת, ירוק כהה וזהב ===== */
+:root{--bg:#f4f0e6;--card:#fffdf8;--ink:#1f2a22;--mute:#6f7467;--line:#e4dccb;--acc:#183c2b;--acc2:#2c5a42;--accInk:#fff;--soft:#ece5d3;--gold:#c9a15a;--shadow:0 6px 22px rgba(24,60,43,.08);--radius:18px}
+body{background:var(--bg);color:var(--ink)}
+header{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+header h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.3rem;letter-spacing:.5px;color:var(--acc)}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.25rem;color:var(--acc)}
+button.p{background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(24,60,43,.22);border:none;letter-spacing:.2px}
+button.on{background:#f3ead4;border-color:var(--gold);color:var(--acc)}
+a{color:var(--acc2)}
+.card{border-color:var(--line);box-shadow:var(--shadow);border-radius:18px}
+.card.hero{background:linear-gradient(160deg,#183c2b,#245338);color:#f4f0e6;border:none}
+.card.hero .mute,.card.hero small,.card.hero span{color:#d8d2bf}
+.card.hero input{background:transparent;border:none;border-bottom:1px solid rgba(201,161,90,.5);border-radius:0;color:#fff;font-family:Georgia,serif;font-size:1.5rem;padding-inline:0}
+.card.hero .stats b{color:var(--gold);font-family:Georgia,serif;font-weight:400}
+.card.hero button.p{background:var(--gold);color:#1b2a1f;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card.hero .stats>div{background:rgba(255,255,255,.08);border:1px solid rgba(201,161,90,.3)}.card.hero .stats span{color:#d8d2bf}
+.card.hero .seg{background:rgba(255,255,255,.08)}
+.card.hero .seg button{background:transparent;color:#f4f0e6;border-color:rgba(201,161,90,.35)}
+nav{background:rgba(255,253,248,.95);border:1px solid var(--line);border-bottom:0}
+nav button{color:var(--mute)}
+nav button.on{background:transparent;color:var(--acc);box-shadow:inset 0 -3px 0 var(--gold);border-radius:0}
+.big{font-family:Georgia,serif;font-weight:400;color:var(--acc)}
+input,select{background:#fffdf8;border-color:var(--line);border-radius:14px}
+.shopbar i{background:var(--gold)}
 </style>
 </head>
 <body>
-<header><h1>🌿 מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
+<header><h1>✳ מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
@@ -357,6 +385,10 @@ const T=[
 ["mandarin","צמחייה והשקיה","עץ מנדרינה","🍊","c",1.8,1.8,"יח׳",150,550,"?",E,"#3f8a3c"],
 ["palm","צמחייה והשקיה","דקל","🌴","c",1.8,1.8,"יח׳",800,3500,"?",E,"#4d9a55"],
 ["bush","צמחייה והשקיה","שיח","🌿","c",0.8,0.8,"יח׳",30,120,"?",E,"#5aa04a"],
+["olive","צמחייה והשקיה","עץ זית","🫒","c",2.2,2.2,"יח׳",600,1100,"?",E,"#6f8f4a"],
+["lavender","צמחייה והשקיה","לבנדר","💜","c",0.5,0.5,"יח׳",25,50,"?",E,"#8a7ab8"],
+["rosemary","צמחייה והשקיה","רוזמרין","🌿","c",0.6,0.6,"יח׳",20,40,"?",E,"#5f8f5a"],
+["agave","צמחייה והשקיה","אגבה","🌵","c",0.9,0.9,"יח׳",80,150,"?",E,"#6aa58a"],
 ["planterS","צמחייה והשקיה","אדנית עם שתילים","🌱","a",1.2,0.4,"יח׳",150,500,"?",E,"#a86e4e"],
 ["planter","צמחייה והשקיה","אדנית / עציץ גדול","🪴","a",1,0.4,"יח׳",150,800,"?",E,"#a86e4e"],
 ["tap","צמחייה והשקיה","ברז גינה","🚰","p",0.3,0.3,"נקודה",300,900,"?",E,"#59a8ff"],
@@ -442,7 +474,7 @@ const GROUND=new Set(["grassA","lawn","soil","tuff","pebble","paving","step","de
 function newProject(name,demo){
  return {id:uid(),name,updated:Date.now(),mode:"dir",
   sides:demo?[[10,0],[6,90],[4,180],[3,90],[6,180]]:[[0,0],[0,90],[0,180]],auto:true,
-  tri:{s:[8,6,7,5],d:[10],flip:[]},draw:[],items:[],extra:{},prices:{},level:"mid",vatOn:true,cont:10,demo:!!demo};
+  tri:{s:[8,6,7,5],d:[10],flip:[]},draw:[],items:[],extra:{},prices:{},level:"mid",vatOn:true,cont:10,demo:!!demo,shop:[],manual:[]};
 }
 /* גינה מוכנה נוספת: מופיעה למי שנכנס בפעם הראשונה, ואפשר להוסיף עותק ממנה ממסך הבית */
 const OURS={"mode":"draw","sides":[[3.6,0],[6.3,270],[1.8,180],[1,270],[3.7,180],[6.8,285],[1.9,180],[6.8,123]],"auto":true,"tri":{"s":[8,6,7,5],"d":[10],"flip":[]},"draw":[[10.8,18.68],[14.14,17.34],[13.93,10.94],[12.13,10.84],[12.11,9.94],[8.43,9.95],[8.45,3.16],[6.53,3.17],[6.52,9.33],[7.26,9.33]],"board":10,"items":[{"id":"mxaqc7k9xvrw","t":"deckPine","x":10.5,"y":8,"w":4,"h":4,"r":0},{"id":"mxaqdcn6tjd0","t":"shed","x":13,"y":8.5,"w":5,"h":2,"r":90},{"id":"mxaqears09jy","t":"sofa","x":10,"y":8,"w":2.8,"h":2.2,"r":0},{"id":"mxaqewcaimn8","t":"house","x":11.5,"y":4,"w":6,"h":4,"r":0},{"id":"mxaqf3s893ce","t":"house","x":10.5,"y":1.5,"w":8,"h":3.5,"r":0},{"id":"mxaqfw0jtrix","t":"perWood","x":11.5,"y":8,"w":5.5,"h":4,"r":0},{"id":"mxaqhdmrilqq","t":"grass","x":9.33,"y":9.92,"w":0,"h":0,"r":0},{"id":"mxaqht24446r","t":"fPvc","x":9.73,"y":10.32,"w":3,"h":0.1,"r":0,"sides":[8,9,7,0,1]}],"extra":{},"prices":{"deckPine":{"m":0}},"level":"mid","vatOn":true,"cont":10};
@@ -565,7 +597,7 @@ function rows(p){
   return {t,qty,price,how:how+(vat?" + מע״מ":""),total:qty*price,o};
  });
 }
-function totals(p,r){const sub=r.reduce((s,x)=>s+x.total,0),c=sub*p.cont/100;return {sub,c,all:sub+c}}
+function totals(p,r){const man=(p.manual||[]).reduce((s,x)=>s+x.amt,0),sub=r.reduce((s,x)=>s+x.total,0)+man,c=sub*p.cont/100;return {sub,c,all:sub+c,man}}
 
 /* ---------- הדמיה: טקסטורות וציור ---------- */
 function polyStr(pts){return pts.map(p=>p[0].toFixed(3)+","+p[1].toFixed(3)).join(" ")}
@@ -668,14 +700,14 @@ function art(it){
  case"tramp":return C(0,0,m/2,"#39578f")+C(0,0,m*.42,"#1c1f26")+C(0,0,m*.5,"none",`stroke="#cfd6dd" stroke-width=".035" stroke-dasharray=".1 .1"`)+C(0,0,m*.18,"none",`stroke="#c94b4b" stroke-width=".04"`);
  case"playh":return R(x,y,w/2,h,"#c4644a")+R(0,y,w/2,h,"#a84f39")+Array.from({length:Math.floor(h/.25)},(_,i)=>Ln(x,y+i*.25,w/2,y+i*.25,"rgba(0,0,0,.16)",.02)).join("")+Ln(0,y,0,h/2,"#6e2f20",.08);
  case"shed":return R(x,y,w,h/2,"#8d9686")+R(x,0,w,h/2,"#737c6d")+Array.from({length:Math.floor(w/.22)},(_,i)=>Ln(x+i*.22,y,x+i*.22,h/2,"rgba(0,0,0,.18)",.02)).join("")+Ln(x,0,w/2,0,"#4c5348",.08);
- case"tree":return canopy(m/2,it.id,["#2f6b2c","#438a37","#5ea547","#8cc462"])+C(0,0,m*.04,"#5b3d22");
+ case"tree":case"olive":return canopy(m/2,it.id,["#2f6b2c","#438a37","#5ea547","#8cc462"])+C(0,0,m*.04,"#5b3d22");
  case"lemon":case"mandarin":{const q=rng(it.id+"f");let s=canopy(m/2,it.id,["#2f6b2c","#3d7f33","#4f9a3d","#6db24c"]);
   for(let i=0;i<16;i++){const a=i*2.4+q(),d=m*.42*Math.sqrt((i+.5)/16);s+=C(Math.cos(a)*d,Math.sin(a)*d,m*(it.t==="lemon"?.042:.05),CITRUS[it.t],`stroke="#8a5a10" stroke-width="${m*.008}"`)}return s}
  case"planterS":{let s=R(x,y,w,h,"#9c5f44",.07)+R(x+.05,y+.05,w-.1,h-.1,tx("t-soil"),.04);const n=Math.max(1,Math.round((w-.1)/.28)),k=Math.max(1,Math.round((h-.1)/.3));
   for(let i=0;i<n;i++)for(let j=0;j<k;j++){const cx=x+.05+(i+.5)*(w-.1)/n,cy=y+.05+(j+.5)*(h-.1)/k,l=Math.min((w-.1)/n,(h-.1)/k)*.45;
    for(let a=0;a<5;a++)s+=`<ellipse cx="${cx+l*.5}" cy="${cy}" rx="${l*.55}" ry="${l*.28}" fill="${a%2?"#7cc254":"#4f9a37"}" transform="rotate(${a*72+i*37+j*19} ${cx} ${cy})"/>`}
   return s}
- case"bush":return canopy(m/2,it.id,["#3d7430","#589640","#74b052","#a5cd6c"]);
+ case"bush":case"lavender":case"rosemary":case"agave":return canopy(m/2,it.id,["#3d7430","#589640","#74b052","#a5cd6c"]);
  case"palm":{const r=rng(it.id);let s="";for(let i=0;i<11;i++){const a=i*32.7+r()*12,l=m/2*(.85+r()*.2);s+=`<g transform="rotate(${a})"><path d="M0 0Q${l*.45} ${-l*.28} ${l} ${l*.04}Q${l*.5} ${l*.12} 0 0Z" fill="${i%2?"#3f8a3c":"#5da64a"}"/><path d="M0 0Q${l*.5} ${-l*.08} ${l} ${l*.04}" fill="none" stroke="#2d6129" stroke-width=".02"/></g>`}return s+C(0,0,m*.09,"#8a6636")}
  case"planter":return R(x,y,w,h,"#9c5f44",.07)+R(x+.05,y+.05,w-.1,h-.1,tx("t-soil"),.04)+flowers(w,h,it.id,Math.round(w*h*30)+4);
  case"gate":return R(x,-.07,w,.14,"#2f363d",.02)+Array.from({length:Math.floor(w/.12)},(_,i)=>R(x+.04+i*.12,-.11,.035,.22,"#4d575f")).join("")+R(x-.08,-.13,.16,.26,"#1d2226")+R(w/2-.08,-.13,.16,.26,"#1d2226");
@@ -720,12 +752,12 @@ function lineArt(id,L,seed,it){
  return R(x,-.08,L,.16,TY[id].col);
 }
 function sideSegs(it,g){return it.sides.map(i=>{const a=g.pts[i],b=g.pts[(i+1)%g.pts.length];return a&&b?{a,L:g.sides[i],ang:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,i}:null}).filter(Boolean)}
-const TALL={poolC:0,poolF:0,perAlu:.5,perLook:.5,perWood:.5,sail:.5,kitchen:.16,kitchenR:.16,bbq:.15,taboon:.22,sofa:.1,dining:.12,lounger:.07,umbrella:.45,swing:.28,tramp:.14,playh:.45,shed:.42,tree:.6,palm:.75,bush:.16,planter:.1,planterS:.1,lemon:.45,mandarin:.45};
+const TALL={poolC:0,poolF:0,perAlu:.5,perLook:.5,perWood:.5,sail:.5,kitchen:.16,kitchenR:.16,bbq:.15,taboon:.22,sofa:.1,dining:.12,lounger:.07,umbrella:.45,swing:.28,tramp:.14,playh:.45,shed:.42,tree:.6,olive:.6,palm:.75,bush:.16,lavender:.16,rosemary:.16,agave:.16,planter:.1,planterS:.1,lemon:.45,mandarin:.45};
 function shadow(it){
  const t=TY[it.t];if(t.shape==="f"||t.shape==="x"||t.shape==="p")return "";
  const ox=.16,oy=.24,w=it.w,h=it.h,f="#000";
  let s;
- if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="palm"||it.t==="bush"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
+ if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="olive"||it.t==="palm"||it.t==="bush"||it.t==="lavender"||it.t==="rosemary"||it.t==="agave"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
  else if(t.cat==="הצללה"){s="";if(it.t!=="sail")for(let i=-w/2;i<w/2;i+=.3)s+=R(i,-h/2,.09,h,f)}
  else s=R(-w/2,-h/2,w,h,f,.08);
  return `<g transform="translate(${it.x+ox} ${it.y+oy}) rotate(${it.r||0})" opacity=".25" filter="url(#softBlur)" pointer-events="none">${s}</g>`;
@@ -903,13 +935,13 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
   const n=Math.max(2,Math.round(w/.45));for(let i=0;i<=n;i++){const x=-w/2+i*w/n,k=Math.max(1,Math.ceil(h/.6));for(let j=0;j<k;j++)box(x,-h/2+(j+.5)*h/k,.07,h/k,H,H+.09,col,{op:.92})}
   return}
  case"sail":{const a=[-w/2,-h/2,2.7],b=[w/2,-h/2,2.2],d=[w*.1,h/2,2.5];[a,b,d].forEach(q=>box(q[0],q[1],.09,.09,0,q[2],"#555b60"));B.poly([P3(...a),P3(...b),P3(...d)],"#e5d29a",.78,.2);return}
- case"tree":group(()=>{const R0=m/2;cyl(0,0,Math.max(.09,m*.06),0,1.5,"#70502f");
+ case"tree":case"olive":group(()=>{const R0=m/2;cyl(0,0,Math.max(.09,m*.06),0,1.5,"#70502f");
   for(let i=0;i<34;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.68,z=1.35+r()*R0*1.25;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.15),greens[Math.min(3,Math.floor((z-1.35)/(R0*1.25)*4))])}});return;
  case"lemon":case"mandarin":group(()=>{const R0=m/2;cyl(0,0,Math.max(.05,m*.045),0,.9,"#7a5532");
   for(let i=0;i<30;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.62,z=.85+r()*R0*1.15;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.14),greens[Math.min(3,Math.floor((z-.85)/(R0*1.15)*4))])}
   for(let i=0;i<22;i++){const a=i*2.4+r()*.6,q=R0*(.62+r()*.2),z=.85+r()*R0*1.1;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(it.t==="lemon"?.07:.085),CITRUS[it.t],.25)}});return;
  case"planterS":group(()=>{box(0,0,w,h,0,.4,"#a8664a",{top:"#6a4a30"});spans(.28,x=>{for(let j=0;j<6;j++)ball(x+(r()-.5)*.13,(r()-.5)*.13,.45+r()*.14,.055+r()*.025,j%2?"#7cc254":"#4f9a37",.3)})});return;
- case"bush":group(()=>{for(let i=0;i<12;i++){const a=r()*6.283,q=r()*m*.28,z=m*(.15+r()*.4);ball(Math.cos(a)*q,Math.sin(a)*q,z,m*(.18+r()*.1),greens[1+i%3])}});return;
+ case"bush":case"lavender":case"rosemary":case"agave":group(()=>{for(let i=0;i<12;i++){const a=r()*6.283,q=r()*m*.28,z=m*(.15+r()*.4);ball(Math.cos(a)*q,Math.sin(a)*q,z,m*(.18+r()*.1),greens[1+i%3])}});return;
  case"palm":group(()=>{const H=2.7;for(let i=0;i<9;i++)cyl(0,0,.15-i*.007,i*H/9,(i+1)*H/9,i%2?"#8d6a3c":"#7a5a33");
   for(let i=0;i<10;i++){const a=i*.628+r()*.2,l=m*.62,ux=Math.cos(a),uy=Math.sin(a);
    B.poly([P3(0,0,H),P3(ux*l*.5-uy*.2,uy*l*.5+ux*.2,H+.35),P3(ux*l,uy*l,H-.25),P3(ux*l*.5+uy*.2,uy*l*.5-ux*.2,H+.35)],i%2?"#3f8a3c":"#5da64a",1,.3)}
@@ -1146,7 +1178,7 @@ function selBox(){
 function costView(){
  const p=P(),r=rows(p),s=totals(p,r),g=geometry(p);
  let h=`<div class="card"><div class="mute">עלות משוערת לגינה (${dec(g.area)} מ״ר)</div><div class="big" id="tAll">${money(s.all)}</div>
- <div class="tot mute"><span>פריטים</span><span>${money(s.sub)}</span></div><div class="tot mute"><span>רזרבה להפתעות ${p.cont}%</span><span>${money(s.c)}</span></div>
+ <div class="tot mute"><span>פריטים${s.man?" והוצאות נוספות":""}</span><span>${money(s.sub)}</span></div><div class="tot mute"><span>רזרבה להפתעות ${p.cont}%</span><span>${money(s.c)}</span></div>
  <div class="row" style="margin-top:8px">${[["lo","זול"],["mid","ממוצע"],["hi","יקר"]].map(([k,n])=>`<button class="g ${p.level===k?"on":""}" data-a="level" data-v="${k}">${n}</button>`).join("")}</div>
  <div class="row" style="margin-top:8px"><button class="g ${p.vatOn?"on":""}" data-a="vat">${p.vatOn?"✓ ":""}להוסיף מע״מ 18% למחירים שלפני מע״מ</button><label>רזרבה %<input type="number" min="0" max="50" data-c="cont" value="${p.cont}"></label></div></div>
  <div class="card"><h2>פירוט</h2><p class="mute">לחץ על שורה לפרטים ולשינוי מחיר.</p>`;
@@ -1158,14 +1190,26 @@ function costView(){
   <label>המחיר שלי ל${t.unit} (כולל מע״מ)<input type="number" inputmode="decimal" data-c="pm" data-k="${t.id}" value="${x.o.m||""}"></label>
   <label>הצעות שמצאתי, מופרדות ברווח (האפליקציה תחשב ממוצע)<input inputmode="text" data-c="pq" data-k="${t.id}" value="${esc(x.o.q||"")}" placeholder="180 210 195"></label>
   <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">🔎 חפש מחירים בגוגל</a></details>`});
- h+=`</div><div class="card"><h2>עלויות כלליות</h2>${["design","clear","irrig"].map(k=>`<button class="${p.extra[k]?"on":""}" data-a="extra" data-v="${k}">${p.extra[k]?"✓ ":"+ "}${TY[k].name}</button> `).join("")}</div>
+ h+=`</div><div class="card"><h2>הוצאות נוספות שלי</h2><p class="mute">דברים שלא ברשימת הפריטים, למשל הובלה או כלי עבודה. הסכום נכנס לסה״כ.</p>
+ ${(p.manual||[]).map(x=>`<div class="item row"><span><b>${esc(x.desc)}</b></span><b>${money(x.amt)}</b><button data-a="manDel" data-v="${x.id}" aria-label="מחק">✕</button></div>`).join("")}
+ <div class="row" style="margin-top:8px"><input id="manDesc" placeholder="תיאור" maxlength="50"><input id="manAmt" type="number" inputmode="decimal" min="0" placeholder="סכום ₪"><button class="g" data-a="manAdd">＋ הוסף</button></div></div>
+ <div class="card"><h2>עלויות כלליות</h2>${["design","clear","irrig"].map(k=>`<button class="${p.extra[k]?"on":""}" data-a="extra" data-v="${k}">${p.extra[k]?"✓ ":"+ "}${TY[k].name}</button> `).join("")}</div>
  <div class="card"><h2>שיתוף</h2><div class="row"><button class="p g" data-a="copy">העתק סיכום</button><a class="g" href="https://wa.me/?text=${encodeURIComponent(summary())}" target="_blank" rel="noopener">שלח בוואטסאפ</a></div><div id="copybox"></div></div>
  <p class="mute">המחירים הם אומדן שנאסף בדצמבר 2026 ואינו הצעת מחיר. "הערכה כללית" פירושו שלא מצאתי או לא בדקתי מקור. כשלא ידוע אם מחיר כולל מע״מ, לא נוסף מע״מ. בריכה מתומחרת ליחידה, בלי קשר לגודל שציירת.</p>`;
  return h;
 }
+function shopView(){
+ const p=P(),L=p.shop||[],d=L.filter(x=>x.done).length,pct=L.length?Math.round(d/L.length*100):0;
+ return `<div class="card"><h2>רשימת קניות</h2><p class="mute">כל מה שצריך לקנות לגינה "${esc(p.name)}", עם סימון מה כבר נקנה.</p>
+ <button class="p wide" data-a="shopFill">📋 מלא מהתכנון (${p.items.length} פריטים בגינה)</button>
+ <div class="row" style="margin-top:10px"><input id="shopName" placeholder="מה צריך לקנות?" maxlength="60"><input id="shopQty" placeholder="כמות / הערה" maxlength="30"><button class="g" data-a="shopAdd">＋ הוסף</button></div></div>
+ <div class="card"><div class="tot"><b>${d} מתוך ${L.length} נקנו</b><span>${pct}%</span></div><div class="shopbar"><i style="width:${pct}%"></i></div>
+ ${L.length?L.map(x=>`<div class="item row shoprow"><button class="g ${x.done?"on":""}" data-a="shopToggle" data-v="${x.id}" aria-label="סמן">${x.done?"✓":"○"}</button><span class="${x.done?"shopdone":""}"><b>${esc(x.name)}</b>${x.qty?`<small> · ${esc(x.qty)}</small>`:""}</span><button data-a="shopDel" data-v="${x.id}" aria-label="מחק">✕</button></div>`).join(""):`<p class="mute">הרשימה ריקה. לחץ "מלא מהתכנון" או הוסף פריט.</p>`}
+ ${d?`<button class="g wide" data-a="shopClear">נקה את מה שנקנה</button>`:""}</div>`;
+}
 function summary(){
  const p=P(),g=geometry(p),r=rows(p),s=totals(p,r);
- return `${p.name}\nשטח: ${dec(g.area)} מ״ר, היקף: ${dec(g.per)} מ׳\n\n`+r.map(x=>`• ${x.t.name}: ${dec(x.qty)} ${x.t.unit} × ${money(x.price)} = ${money(x.total)}`).join("\n")+`\n\nרזרבה ${p.cont}%: ${money(s.c)}\nסה״כ משוער: ${money(s.all)}`;
+ return `${p.name}\nשטח: ${dec(g.area)} מ״ר, היקף: ${dec(g.per)} מ׳\n\n`+r.map(x=>`• ${x.t.name}: ${dec(x.qty)} ${x.t.unit} × ${money(x.price)} = ${money(x.total)}`).join("\n")+(p.manual||[]).map(x=>`\n• ${x.desc}: ${money(x.amt)}`).join("")+`\n\nרזרבה ${p.cont}%: ${money(s.c)}\nסה״כ משוער: ${money(s.all)}`;
 }
 const shortMoney=n=>n>=100000?fmt(n/1000)+" אלף":fmt(n);
 function projView(){
@@ -1188,8 +1232,8 @@ function render(){
  if(tab!=="plan"||(kedit&&!kItem()))kedit=null;
  if(tab!=="plan"||(oedit&&!oItem()))oedit=null;
  const kb=$("#kbody"),ky=kb?kb.scrollTop:0;
- $("#main").innerHTML=({area:areaView,plan:planView,show:showView,cost:costView,proj:projView})[tab]();
- $("#nav").innerHTML=[["proj","⌂","בית"],["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
+ $("#main").innerHTML=({area:areaView,plan:planView,show:showView,cost:costView,shop:shopView,proj:projView})[tab]();
+ $("#nav").innerHTML=[["proj","⌂","בית"],["area","📐","שטח"],["plan","🌿","תכנון"],["show","🌄","הדמיה"],["cost","₪","עלויות"],["shop","🛒","קניות"]].map(([k,i,n])=>`<button class="${tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("");
  if(tab==="area")drawShape();
  if(tab==="plan"){drawPlan();selBox()}
  if(ky&&$("#kbody"))$("#kbody").scrollTop=ky;
@@ -1207,6 +1251,13 @@ function addItem(id){
  p.items.push(it);sel=it.id;
 }
 const A={
+ shopFill(){const p=P();p.shop=p.shop||[];let n=0;rows(p).forEach(x=>{const q=dec(x.qty)+" "+x.t.unit,e=p.shop.find(i=>i.key===x.t.id);if(e){if(!e.done)e.qty=q}else{p.shop.push({id:uid(),key:x.t.id,name:x.t.name,qty:q,done:false});n++}});toast(n?n+" פריטים נוספו מהתכנון":"הרשימה כבר מעודכנת")},
+ shopAdd(){const p=P(),n=($("#shopName")||{}).value;if(!n||!n.trim())return;p.shop=p.shop||[];p.shop.push({id:uid(),name:n.trim(),qty:(($("#shopQty")||{}).value||"").trim(),done:false})},
+ shopToggle(v){const i=(P().shop||[]).find(x=>x.id===v);if(i)i.done=!i.done},
+ shopDel(v){P().shop=(P().shop||[]).filter(x=>x.id!==v)},
+ shopClear(){P().shop=(P().shop||[]).filter(x=>!x.done)},
+ manAdd(){const p=P(),d=($("#manDesc")||{}).value,a=num(($("#manAmt")||{}).value);if(!d||!d.trim()||!(a>0)){toast("יש למלא תיאור וסכום");return}p.manual=p.manual||[];p.manual.push({id:uid(),desc:d.trim(),amt:a})},
+ manDel(v){P().manual=(P().manual||[]).filter(x=>x.id!==v)},
  tab:v=>{tab=v;sel=null;adding=false;more=false;scrollTo(0,0)},
  openAdd:()=>{adding=true;sel=null;searchQ=""},
  closeAdd:()=>{adding=false},
