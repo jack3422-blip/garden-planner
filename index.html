@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מתכנן הגינה שלי</title>
-<meta name="theme-color" content="#1e7a3a">
+<meta name="theme-color" content="#183c2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
@@ -262,10 +262,35 @@ svg,svg text{letter-spacing:normal}
 .shopbar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 10px}.shopbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .2s}
 .shoprow span{flex:1}.shoprow button{flex:0 0 48px;width:48px}.shopdone{text-decoration:line-through;opacity:.55}
 .row input{min-width:0;flex:1}
+
+/* ===== עיצוב פרימיום: שמנת, ירוק כהה וזהב ===== */
+:root{--bg:#f4f0e6;--card:#fffdf8;--ink:#1f2a22;--mute:#6f7467;--line:#e4dccb;--acc:#183c2b;--acc2:#2c5a42;--accInk:#fff;--soft:#ece5d3;--gold:#c9a15a;--shadow:0 6px 22px rgba(24,60,43,.08);--radius:18px}
+body{background:var(--bg);color:var(--ink)}
+header{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+header h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.3rem;letter-spacing:.5px;color:var(--acc)}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.25rem;color:var(--acc)}
+button.p{background:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(24,60,43,.22);border:none;letter-spacing:.2px}
+button.on{background:#f3ead4;border-color:var(--gold);color:var(--acc)}
+a{color:var(--acc2)}
+.card{border-color:var(--line);box-shadow:var(--shadow);border-radius:18px}
+.card.hero{background:linear-gradient(160deg,#183c2b,#245338);color:#f4f0e6;border:none}
+.card.hero .mute,.card.hero small,.card.hero span{color:#d8d2bf}
+.card.hero input{background:transparent;border:none;border-bottom:1px solid rgba(201,161,90,.5);border-radius:0;color:#fff;font-family:Georgia,serif;font-size:1.5rem;padding-inline:0}
+.card.hero .stats b{color:var(--gold);font-family:Georgia,serif;font-weight:400}
+.card.hero button.p{background:var(--gold);color:#1b2a1f;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.card.hero .stats>div{background:rgba(255,255,255,.08);border:1px solid rgba(201,161,90,.3)}.card.hero .stats span{color:#d8d2bf}
+.card.hero .seg{background:rgba(255,255,255,.08)}
+.card.hero .seg button{background:transparent;color:#f4f0e6;border-color:rgba(201,161,90,.35)}
+nav{background:rgba(255,253,248,.95);border:1px solid var(--line);border-bottom:0}
+nav button{color:var(--mute)}
+nav button.on{background:transparent;color:var(--acc);box-shadow:inset 0 -3px 0 var(--gold);border-radius:0}
+.big{font-family:Georgia,serif;font-weight:400;color:var(--acc)}
+input,select{background:#fffdf8;border-color:var(--line);border-radius:14px}
+.shopbar i{background:var(--gold)}
 </style>
 </head>
 <body>
-<header><h1>🌿 מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
+<header><h1>✳ מתכנן הגינה</h1><span id="saved"></span><button id="undo">↶ בטל</button></header>
 <main id="main"></main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
