@@ -2136,6 +2136,7 @@ async function shareLink(p){
 async function shareGarden(){
  const say=h=>{const el=$("#shareMsg");if(!el)return;el.innerHTML=h;clearTimeout(el._t);if(!/<input/.test(h))el._t=setTimeout(()=>el.innerHTML="",6000)};
  let url;try{url=await shareLink(P())}catch(e){say("הדפדפן הזה לא תומך בשיתוף. נסה ב-Chrome מעודכן.");return}
+ try{if(NATIVE){await Capacitor.Plugins.Share.share({title:P().name,text:P().name,url,dialogTitle:"שיתוף הגינה"});say("נשלח עותק של הגינה. שינויים שתעשה מעכשיו לא יופיעו אצל מי שקיבל.");return}}catch(e){if(/cancel/i.test(String(e&&e.message)))return}
  try{if(navigator.share){await navigator.share({title:P().name,url});say("נשלח עותק של הגינה. שינויים שתעשה מעכשיו לא יופיעו אצל מי שקיבל.");return}}catch(e){if(e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(url);say("הקישור הועתק. הדבק אותו בוואטסאפ.")}
  catch(e){say(`העתק את הקישור:<input readonly value="${esc(url)}" aria-label="קישור לשיתוף">`)}
@@ -2171,7 +2172,13 @@ async function importShare(){
 }
 addEventListener("hashchange",()=>{importShare().then(ok=>ok&&render())});
 
-(async()=>{try{if(window.claude)dl=await claude.use("downloads");
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+/* באפליקציית האנדרואיד: שמירת קובץ דרך חלון השיתוף של הטלפון */
+const nativeSave=async({filename,data})=>{const {Filesystem,Share}=Capacitor.Plugins;
+ const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(data)});
+ const f=await Filesystem.writeFile({path:filename,data:b64,directory:"CACHE"});
+ await Share.share({title:filename,files:[f.uri]})};
+(async()=>{try{if(NATIVE)dl={save:nativeSave};else if(window.claude)dl=await claude.use("downloads");
  else dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}}}catch(e){}})();
 
 /* =====================================================================
