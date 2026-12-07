@@ -1,14 +1,14 @@
 {
-  "name": "מתכנן הגינה שלי",
-  "short_name": "הגינה שלי",
+  "name": "Premium Garden Pro",
+  "short_name": "Garden Pro",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#eef3ea",
-  "theme_color": "#1e7a3a",
+  "background_color": "#F5F1E8",
+  "theme_color": "#173D32",
   "icons": [
     {
       "src": "icon-192.png",
@@ -22,5 +22,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "description": "תכנון גינות מקצועי: מדידה, תכנון, הדמיה, תקציב ורשימת קניות"
 }
