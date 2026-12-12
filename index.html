@@ -613,7 +613,7 @@ summary{cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .tico{width:44px;height:44px;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
-.lart .tico{width:72%;height:72%}.pt-ic .tico{width:28px;height:28px}summary .tico{width:22px;height:22px;filter:none}
+.lart .tico{width:72%;height:72%}.lyr .tico{width:22px;height:22px;filter:none}.pt-ic .tico{width:28px;height:28px}summary .tico{width:22px;height:22px;filter:none}
 </style>
 </head>
 <body>
@@ -2458,7 +2458,7 @@ function selBox(){
   const groups={};p.items.forEach(i=>{const c=TY[i.t].cat;(groups[c]=groups[c]||[]).push(i)});
   el.innerHTML=`<div class="insp"><div class="insp-head"><h3>${I("plan")} שכבות</h3><small>${p.items.length} אלמנטים</small></div>
   <div class="stats"><div><b>${dec(g.area)}</b><span>מ״ר שטח</span></div><div><b>${dec(freeArea(p,g))}</b><span>מ״ר פנוי</span></div><div><b>${dec(g.per)}</b><span>מ׳ היקף</span></div></div>
-  ${p.items.length?Object.entries(groups).map(([c,l])=>`<details class="layer" ${Object.keys(groups).length<=3?"open":""}><summary>${c} <small>(${l.length})</small></summary><div class="lyr">${l.map(i=>`<button data-a="sel" data-v="${i.id}">${TY[i.t].ico} ${TY[i.t].name}</button>`).join("")}</div></details>`).join("")
+  ${p.items.length?Object.entries(groups).map(([c,l])=>`<details class="layer" ${Object.keys(groups).length<=3?"open":""}><summary>${c} <small>(${l.length})</small></summary><div class="lyr">${l.map(i=>`<button data-a="sel" data-v="${i.id}">${(icoDefs(),ICON(TY[i.t]))} ${TY[i.t].name}</button>`).join("")}</div></details>`).join("")
    :`<div class="empty" style="padding:14px 6px"><div class="e-art">${I("leaf")}</div><p class="mute">משטח התכנון ריק. התחל בהוספת דשא, ריצוף, צמחייה או ריהוט.</p><button class="p" data-a="openAdd">${I("plus")}הוסף אלמנט ראשון</button></div>`}
   <p class="hint">לחיצה על אלמנט בוחרת אותו. גוררים את הידית הכתומה כדי להזיז, לסובב או לשנות מידה. במחשב: Delete למחיקה, Ctrl+Z לביטול.</p></div>`;return}
  const t=TY[it.t],fixed=t.shape==="f"||it.sides;
