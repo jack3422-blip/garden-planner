@@ -1219,7 +1219,7 @@ function scene(p,g,v,o){
    else if(isLight(it.t))s+=glow(it.x,it.y,it.t==="lSolar"?1.1:1.9)+C(it.x,it.y,.1,"#fffbe6");
   });
  }
- if(!o.night)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
+ if(!o.night&&!o.edit)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
  if(o.labels&&g.pts.length>2)s+=sideLabels(g,fs*.8,!o.edit);
  if(o.edit){const it=p.items.find(i=>i.id===sel);if(it)s+=handles(it,g,fs*.75)}
  return s;
@@ -2504,7 +2504,7 @@ function adviceBox(p){
  const a=advise(p);if(!p.items.length)return "";
  const bad=a.filter(x=>!x.ok).length,good=a.length-bad;
  const row=x=>`<li class="adv ${x.ok?"ok":"warn"}"><span class="adv-dot">${x.ok?"✓":"!"}</span><div><b>${x.title}</b><small>${x.why}</small></div>${x.id?`<button class="sm" data-a="sel" data-v="${x.id}">הצג</button>`:""}</li>`;
- return `<details class="advice" open><summary>${I("leaf")} יועץ הגינה <small>${bad?`${bad} הצעות לשיפור`:"הכול נראה טוב"}${good?` · ${good} דברים טובים`:""}</small></summary>
+ return `<details class="advice" open><summary>${I("leaf")} יועץ הגינה <small>${bad?(bad===1?"הצעה אחת לשיפור":`${bad} הצעות לשיפור`):"הכול נראה טוב"}${good?(good===1?" · דבר אחד טוב":` · ${good} דברים טובים`):""}</small></summary>
   ${a.length?`<ul>${a.map(row).join("")}</ul>`:`<p class="mute">הוסף פינת ישיבה, מטבח או צמחייה, ואגיד לך איפה כדאי לשים אותם ולמה.</p>`}
   <p class="hint">אלה כללי אצבע כלליים לגינה בישראל. כדאי לבדוק מול איש מקצוע לפני שבונים.</p></details>`;
 }
