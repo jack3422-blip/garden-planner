@@ -1413,7 +1413,7 @@ function scene3d(p,g,v){
    else if(isLight(it.t))glow(q.x,q.y,it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:1.7,.09);
   }));
  }
- if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke" font-family="Heebo,Arial,sans-serif">${dec(g.sides[i])} מ׳</text>`})}
+ if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke">${dec(g.sides[i])} מ׳</text>`})}
  return {v:pv,svg:s};
 }
 function redraw3d(){const el=$("#show");if(!el)return;const {v,svg}=showSvg();el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);el.innerHTML=svg}
