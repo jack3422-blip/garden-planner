@@ -963,17 +963,17 @@ function totals(p,r){const man=(p.manual||[]).reduce((s,x)=>s+x.amt,0),sub=r.red
 function polyStr(pts){return pts.map(p=>p[0].toFixed(3)+","+p[1].toFixed(3)).join(" ")}
 function viewFor(p,g,pad){const b=bbox(g.pts),m=Math.max(b.w,b.h)*(pad??0.12)+0.4;return {x:b.x-m,y:b.y-m,w:b.w+2*m,h:b.h+2*m}}
 function sideLabels(g,fs,fixed){
- fs*=.85;const n=g.pts.length;let A=0;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]});const dir=A>0?1:-1;
+ fs*=1;const n=g.pts.length;let A=0;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]});const dir=A>0?1:-1;
  /* תגית מידה לכל צלע, מחוץ לקו, בלי לעלות על תגית אחרת */
  const tags=[];
  g.sides.forEach((l,i)=>{if(!l)return;const a=g.pts[i],b=g.pts[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=dir*dy/L,ny=-dir*dx/L;
-  const h=fs*1.45,tw=dec(l).length*fs*.5+fs*1.05,w=tw+(fixed?fs*.9:h+fs*.5);let off=fs*1.05,x,y;
+  const h=fs*1.45,tw=dec(l).length*fs*.44+fs*.95,w=tw+(fixed?fs*.9:h+fs*.5);let off=fs*1.05,x,y;
   const hit=()=>tags.some(t=>Math.abs(t.x-x)<(t.w+w)/2+fs*.1&&Math.abs(t.y-y)<(t.h+h)/2+fs*.1);
   for(let k=0;k<8;k++){x=(a[0]+b[0])/2+nx*off;y=(a[1]+b[1])/2+ny*off;if(!hit())break;off+=h*.75}
   tags.push({i,l,x,y,w,h})});
  return tags.map(({i,l,x,y,w,h})=>{const nr=fixed?w/2-fs*.45:w/2-h-fs*.02;
   const badge=fixed?"":`<circle cx="${w/2-h/2}" cy="0" r="${h*.34}" fill="#1f3d2b"/><text x="${w/2-h/2}" y="0" font-size="${fs*.62}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;
-  return `<g transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fffdf7" fill-opacity=".96" stroke="#d6ccb8" stroke-width="${fs*.07}"/>${badge}<text x="${nr}" y="0" font-size="${fs*.82}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#1f3d2b" text-anchor="end" dominant-baseline="central" direction="ltr">${dec(l)}</text><text x="${nr-dec(l).length*fs*.5-fs*.2}" y="0" font-size="${fs*.72}" font-family="Heebo,Arial,sans-serif" fill="#6b7a6e" text-anchor="end" dominant-baseline="central">מ׳</text></g>`}).join("");
+  return `<g transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fffdf7" fill-opacity=".96" stroke="#d6ccb8" stroke-width="${fs*.07}"/>${badge}<text x="${nr}" y="0" font-size="${fs*.82}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#1f3d2b" text-anchor="end" dominant-baseline="central" direction="ltr">${dec(l)}</text><text x="${nr-dec(l).length*fs*.44-fs*.18}" y="0" font-size="${fs*.72}" font-family="Heebo,Arial,sans-serif" fill="#6b7a6e" text-anchor="end" dominant-baseline="central">מ׳</text></g>`}).join("");
 }
 function grid(v){
  let s="";const st=Math.max(v.w,v.h)>40?5:1;
@@ -1392,7 +1392,7 @@ function scene3d(p,g,v){
    else if(isLight(it.t))glow(q.x,q.y,it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:1.7,.09);
   }));
  }
- if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke" font-family="Heebo,Arial,sans-serif">${dec(g.sides[i])} מ׳</text>`})}
+ if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke" font-family="Heebo,Arial,sans-serif">${dec(g.sides[i])} מ׳</text>`})}
  return {v:pv,svg:s};
 }
 function redraw3d(){const el=$("#show");if(!el)return;const {v,svg}=showSvg();el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);el.innerHTML=svg}
