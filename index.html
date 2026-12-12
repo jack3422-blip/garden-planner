@@ -811,6 +811,27 @@ const IC=(()=>{
  };
 })();
 IC.kCoal=IC.bbq;IC.kTaboon=IC.taboon;IC.kitchenR=IC.kitchen;IC.kDraw=IC.drawers;
+/* סמלים שהיו חסרים: מקרר, אשפה, בר, מאוורר, ספה, כורסה, תכנון ופינוי */
+(()=>{const S=b=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+ const r=(x,y,w,h,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+ const p=(d,f="none",st="",w=1.6)=>`<path d="${d}" fill="${f}" ${st?`stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`:""}/>`;
+ const c=(x,y,q,f)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}"/>`;
+ const ed='stroke="#777" stroke-width=".6"';
+ const stool=x=>c(x,17.5,2.1,"#4a4e53")+r(x-.5,18.5,1,3.5,"#4a4e53");
+ const blade=a=>`<g transform="rotate(${a} 12 12)">${p("M12 12C9.5 7 12 2.5 14.5 3.5S15 9.5 12 12Z","#a9b2b7","#6f767d",.6)}</g>`;
+ const sofa=(x,w)=>r(x,9,w,8,"#d8cbb5",'rx="2" '+ed)+r(x-1,7.5,3.6,10.5,"#b9a98f",'rx="1.5"')+r(x+w-2.6,7.5,3.6,10.5,"#b9a98f",'rx="1.5"')+r(x+.5,18,1.4,3,"#6b4a2e")+r(x+w-1.9,18,1.4,3,"#6b4a2e");
+ Object.assign(IC,{
+  kFridge:S(r(5,2,14,20,"#dfe3e6",'rx="1.5" '+ed)+r(5,9,14,.9,"#8d949a")+r(15.5,4,1.3,3.4,"#6f767d",'rx=".6"')+r(15.5,11,1.3,5,"#6f767d",'rx=".6"')),
+  kTrash:S(p("M6 7.5h12l-1.3 13.5H7.3Z","#7d8a93","#555",.7)+r(4,5,16,2.4,"#5d6a73",'rx="1"')+r(9.5,3,5,2.2,"#5d6a73",'rx=".8"')+p("M10 10.5v7.5M14 10.5v7.5","none","#cfd6da",1.1)),
+  kBar:S(r(1.5,6,21,3,"#b07d43",'rx="1"')+r(3,9,18,5,"#8a6a48")+stool(6)+stool(12)+stool(18)),
+  kFan:S(blade(0)+blade(120)+blade(240)+c(12,12,2.2,"#4a4e53")+c(12,12,.8,"#ccc")),
+  kSofaX:S(sofa(3,18)+r(4.5,11.5,7,4,"#efe6d6",'rx="1"')+r(12.5,11.5,7,4,"#efe6d6",'rx="1"')),
+  kArm:S(sofa(6,12)+r(7.5,11.5,9,4,"#efe6d6",'rx="1"')),
+  design:S(p("M3 21V4l17 17Z","#eadcae","#a8905c",.8)+p("M7 17v-5l5 5Z","#fffdf7")+p("M15 2.5l6.5 6.5-9.5 9.5-3.5 1 1-3.5Z","#2f6b45","#1f3d2b",.7)+p("M15 2.5l6.5 6.5","none","#b08d4f",2)),
+  clear:S(r(2,17,13,4.5,"#444",'rx="2.2"')+[5,8.5,12].map(x=>c(x,19.25,1,"#888")).join("")+r(3.5,11,9,6,"#f0b429",'rx="1"')+r(4.5,6.5,5.5,4.5,"#9fc8d6",'rx=".8" '+ed)+p("M12 13.5l4.5-6 4 2.5-.5 5.5","none","#d99a12",2)+p("M17.5 15.5h4.5l-1 4.5h-3.5Z","#777","#555",.6))
+ });
+
+})();
 for(const t of T)if(IC[t.id])t.ico=IC[t.id];
 const TY=Object.fromEntries(T.map(t=>[t.id,t]));
 const ICN={};
@@ -1680,7 +1701,7 @@ const KM={
  taboon:["טאבון","🍕",.9,"kTaboon"],burner:["כיריים צד","♨️",.4,"kBurner"],fridge:["מקרר חוץ","🧊",.6,"kFridge"],
  trash:["מגירת אשפה","🗑️",.4,"kTrash"],bar:["בר ישיבה","🍹",1.2,"kBar"]
 };
-for(const [k,i] of Object.entries({cab:"cab",drawers:"drawers",open:"open",sink:"kSink",grill:"kGas",charcoal:"bbq",taboon:"taboon",burner:"kBurner"}))KM[k][1]=IC[i];
+for(const [k,i] of Object.entries({cab:"cab",drawers:"drawers",open:"open",sink:"kSink",grill:"kGas",charcoal:"bbq",taboon:"taboon",burner:"kBurner",fridge:"kFridge",trash:"kTrash",bar:"kBar"}))KM[k][1]=IC[i];
 const KTOPS={granite:["גרניט אפור","#6c6f75"],quartz:["קוורץ בהיר","#e4e1d8"],concrete:["בטון","#a9a6a0"],steel:["נירוסטה","#c3c9cd"],wood:["עץ","#b07d43"]};
 const KFRONTS={wood:["עץ","#a97c4e"],dark:["אנתרציט","#4a4e53"],white:["לבן","#e9e6de"],olive:["זית","#78805a"],stone:["אבן","#b3a690"]};
 const KW=[.4,.6,.8,.9,1.2];
