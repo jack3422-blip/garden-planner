@@ -1219,7 +1219,7 @@ function scene(p,g,v,o){
    else if(isLight(it.t))s+=glow(it.x,it.y,it.t==="lSolar"?1.1:1.9)+C(it.x,it.y,.1,"#fffbe6");
   });
  }
- if(!o.night&&!o.edit)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
+ if(!o.night&&!o.edit&&!THUMB)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
  if(o.labels&&g.pts.length>2)s+=sideLabels(g,fs*.8,!o.edit);
  if(o.edit){const it=p.items.find(i=>i.id===sel);if(it)s+=handles(it,g,fs*.75)}
  return s;
@@ -1416,7 +1416,7 @@ function scene3d(p,g,v){
   if(it.kit||(it.opt&&oKind(it)))return customSolid(B,it,q);
   solid(B,it.t,q.x,q.y,q.r,q.w,q.h,q.seed,covered,it);
  }));
- const gc=cam.pt(mx,my,0);let s=defs()+R(pv.x,pv.y,pv.w,pv.h,show.night?"#0d1530":"url(#sky)")+(show.night?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
+ const gc=cam.pt(mx,my,0);let s=defs()+R(pv.x,pv.y,pv.w,pv.h,show.night?"#0d1530":THUMB?"#e6eee1":"url(#sky)")+(show.night||THUMB?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
  if(show.night){
   s+=R(pv.x,pv.y,pv.w,pv.h,"#07102e",0,`opacity=".58"`);
   const glow=(x,y,z,r,core)=>{const q=cam.pt(x,y,z);s+=C(q[0],q[1],r,tx("glow"))+(core?C(q[0],q[1],core,"#fff6cc"):"")};
@@ -2316,14 +2316,16 @@ function progressOf(q){
 }
 /* תמונות תצוגה מקדימה: ציור המנוע עצמו כקובץ תמונה, כדי שלא יהיו מזהים כפולים בדף */
 const thumbs=new Map();
+let THUMB=false;
 function thumb(q,mode){
  const g=geometry(q);if(!(g.ok&&g.area>0))return "";
  const sig=q.updated+":"+q.items.length+":"+mode,c=thumbs.get(q.id+mode);if(c&&c.sig===sig)return c.url;
  let v,svg;
- try{
+ THUMB=true;try{
   if(mode==="3d"){const keep={night:show.night,az:show.az,el:show.el,labels:show.labels};Object.assign(show,{night:false,az:32,el:36,labels:false});try{({v,svg}=scene3d(q,g,renderBox(q,g)))}finally{Object.assign(show,keep)}}
   else{v=renderBox(q,g);svg=scene(q,g,v,{labels:false,night:false})}
- }catch(e){return ""}
+ }catch(e){THUMB=false;return ""}
+ THUMB=false;
  const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.x} ${v.y} ${v.w} ${v.h}" preserveAspectRatio="xMidYMid slice">${svg}</svg>`);
  thumbs.set(q.id+mode,{sig,url});return url;
 }
