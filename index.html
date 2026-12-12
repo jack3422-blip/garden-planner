@@ -612,6 +612,8 @@ summary{cursor:pointer}
  .cstage,#plan,#shape,#kfront{background:#DDE3D8}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.tico{width:44px;height:44px;display:inline-block;vertical-align:middle;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.lart .tico{width:72%;height:72%}.pt-ic .tico{width:28px;height:28px}summary .tico{width:22px;height:22px;filter:none}
 </style>
 </head>
 <body>
@@ -811,6 +813,20 @@ const IC=(()=>{
 IC.kCoal=IC.bbq;IC.kTaboon=IC.taboon;IC.kitchenR=IC.kitchen;IC.kDraw=IC.drawers;
 for(const t of T)if(IC[t.id])t.ico=IC[t.id];
 const TY=Object.fromEntries(T.map(t=>[t.id,t]));
+const ICN={};
+function ICON(t){
+ if(ICN[t.id])return ICN[t.id];let svg="";
+ try{
+  if(SURF[t.id]||t.shape==="f"){const id=SURF[t.id]||"t-grass";svg=`<svg viewBox="0 0 2 2" class="tico"><rect x=".1" y=".1" width="1.8" height="1.8" rx=".35" fill="url(#${id})" stroke="rgba(0,0,0,.12)" stroke-width=".04"/></svg>`}
+  else if(t.shape==="l"&&t.id!=="gate"&&t.id!=="door"){const L=1.3,o=.55,mk=(x,y,r)=>itemSvg({id:"ico-"+t.id+r,t:t.id,x,y,w:L,h:t.h,r},{pts:[],sides:[]});
+   svg=`<svg viewBox="-.95 -.95 1.9 1.9" class="tico">${mk(0,o,0)+mk(-o,0,90)}</svg>`}
+  else if(t.shape!=="x"&&t.shape!=="k"&&!(t.shape==="p"&&String(t.ico).startsWith("<svg"))){const w=t.w||1,h=t.h||1;
+   const body=itemSvg({id:"ico-"+t.id,t:t.id,x:0,y:0,w,h,r:0},{pts:[],sides:[]});
+   if(body){const m=Math.max(w,h,.3)*1.12;svg=`<svg viewBox="${-m/2} ${-m/2} ${m} ${m}" class="tico">${body}</svg>`}}
+ }catch(e){}
+ return ICN[t.id]=svg||(String(t.ico).startsWith("<svg")?t.ico:`<span class="tico-e">${t.ico}</span>`);
+}
+function icoDefs(){if(document.getElementById("icoDefs"))return;const d=document.createElement("div");d.id="icoDefs";d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.innerHTML=`<svg width="0" height="0">${defs()}</svg>`;document.body.appendChild(d)}
 const CATS=[...new Set(T.map(t=>t.cat))];
 const GROUND=new Set(["grassA","lawn","soil","tuff","pebble","paving","step","deckPine","deckSyn","deckIpe","poolC","poolF","jacuzzi","fountain","kitchen","kitchenR","shed","house","stairs","playh"]);
 
@@ -947,9 +963,17 @@ function totals(p,r){const man=(p.manual||[]).reduce((s,x)=>s+x.amt,0),sub=r.red
 function polyStr(pts){return pts.map(p=>p[0].toFixed(3)+","+p[1].toFixed(3)).join(" ")}
 function viewFor(p,g,pad){const b=bbox(g.pts),m=Math.max(b.w,b.h)*(pad??0.12)+0.4;return {x:b.x-m,y:b.y-m,w:b.w+2*m,h:b.h+2*m}}
 function sideLabels(g,fs,fixed){
- const ink=fixed?"#25302a":"var(--ink)",bg=fixed?"#ffffff":"var(--card)";
- return g.sides.map((l,i)=>{const a=g.pts[i],b=g.pts[(i+1)%g.pts.length];
-  return `<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2}" font-size="${fs}" font-family="Arial,sans-serif" direction="ltr" text-anchor="middle" dominant-baseline="middle" fill="${ink}" stroke="${bg}" stroke-width="${fs*.3}" paint-order="stroke" pointer-events="none">${fixed?dec(l)+" m":(i+1)+": "+dec(l)}</text>`}).join("");
+ fs*=.85;const n=g.pts.length;let A=0;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]});const dir=A>0?1:-1;
+ /* תגית מידה לכל צלע, מחוץ לקו, בלי לעלות על תגית אחרת */
+ const tags=[];
+ g.sides.forEach((l,i)=>{if(!l)return;const a=g.pts[i],b=g.pts[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=dir*dy/L,ny=-dir*dx/L;
+  const h=fs*1.45,tw=dec(l).length*fs*.5+fs*1.05,w=tw+(fixed?fs*.9:h+fs*.5);let off=fs*1.05,x,y;
+  const hit=()=>tags.some(t=>Math.abs(t.x-x)<(t.w+w)/2+fs*.1&&Math.abs(t.y-y)<(t.h+h)/2+fs*.1);
+  for(let k=0;k<8;k++){x=(a[0]+b[0])/2+nx*off;y=(a[1]+b[1])/2+ny*off;if(!hit())break;off+=h*.75}
+  tags.push({i,l,x,y,w,h})});
+ return tags.map(({i,l,x,y,w,h})=>{const nr=fixed?w/2-fs*.45:w/2-h-fs*.02;
+  const badge=fixed?"":`<circle cx="${w/2-h/2}" cy="0" r="${h*.34}" fill="#1f3d2b"/><text x="${w/2-h/2}" y="0" font-size="${fs*.62}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;
+  return `<g transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fffdf7" fill-opacity=".96" stroke="#d6ccb8" stroke-width="${fs*.07}"/>${badge}<text x="${nr}" y="0" font-size="${fs*.82}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#1f3d2b" text-anchor="end" dominant-baseline="central" direction="ltr">${dec(l)}</text><text x="${nr-dec(l).length*fs*.5-fs*.2}" y="0" font-size="${fs*.72}" font-family="Heebo,Arial,sans-serif" fill="#6b7a6e" text-anchor="end" dominant-baseline="central">מ׳</text></g>`}).join("");
 }
 function grid(v){
  let s="";const st=Math.max(v.w,v.h)>40?5:1;
@@ -977,7 +1001,7 @@ function defs(){
  <radialGradient id="pglow"><stop offset="0" stop-color="#8ff6ff" stop-opacity=".75"/><stop offset="1" stop-color="#18b6e0" stop-opacity="0"/></radialGradient>
  <filter id="softBlur"><feGaussianBlur stdDeviation=".05"/></filter>
  <linearGradient id="depth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022a45" stop-opacity=".38"/><stop offset=".55" stop-color="#022a45" stop-opacity="0"/></linearGradient>
- ${blades("t-grass","#5d9c40",["#477f2e","#74b350","#8cc45e","#518c35"])}${blades("t-lawn","#6f9f43",["#587f30","#8dbb58","#a8c96b","#5f8f36"])}
+ ${blades("t-grass","#6a9a4a",["#557f3a","#7aa858","#8fb86a","#5f8c43"])}${blades("t-lawn","#6f9f43",["#587f30","#8dbb58","#a8c96b","#5f8f36"])}
  ${planks("t-pine",["#d2a469","#c6955a","#dab077","#bf8d52"],"#76552f")}${planks("t-syn",["#9b7c62","#8d6e55","#a3856b","#86684f"],"#4f3b2c")}${planks("t-ipe",["#8d5236","#7d442b","#97593b","#733d26"],"#3d2013")}
  ${pat("t-paving",.8,.4,paving)}${pat("t-tiles",1.2,1.2,tiles)}${pat("t-water",2,2,water)}
  ${dots("t-base",2,"#ddd2bc",["#cfc2a8","#e6dcc8","#c4b69a"],150,.008,.03)}${dots("t-soil",1,"#6e4f35",["#5a3f29","#87644a","#4a3322"],110,.012,.04)}
@@ -1164,7 +1188,7 @@ function scene(p,g,v,o){
  return s;
 }
 let zoom=1,pan=[0,0];
-function planBox(p,g){const v=viewFor(p,g),w=v.w/zoom,h=v.h/zoom;return {x:v.x+(v.w-w)/2+pan[0],y:v.y+(v.h-h)/2+pan[1],w,h}}
+function planBox(p,g){const v=renderBox(p,g,.1),w=v.w/zoom,h=v.h/zoom;return {x:v.x+(v.w-w)/2+pan[0],y:v.y+(v.h-h)/2+pan[1],w,h}}
 function drawPlan(){
  const p=P(),g=geometry(p),el=$("#plan");if(!el)return;
  const v=planBox(p,g);
@@ -1181,10 +1205,10 @@ if(ui.mode==="2d")show.mode="2d";
 if(ui.night===true)show.night=true;
 if(ui.labels===false)show.labels=false;
 function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
-function renderBox(p,g){
+function renderBox(p,g,pad){
  /* כולל גם פריטים שחורגים מגבול הגינה */
  const pts=g.pts.slice();p.items.forEach(i=>{if(i.sides||["f","x"].includes(TY[i.t].shape))return;const r=Math.max(i.w,i.h)/2;pts.push([i.x-r*.8,i.y-r*.8],[i.x+r*.8,i.y+r*.8])});
- return viewFor(p,{pts},0.05);
+ return viewFor(p,{pts},pad??0.05);
 }
 /* ---------- תלת־ממד: היטל אורתוגרפי עם גובה אמיתי לכל פריט ---------- */
 const D2R=Math.PI/180;
@@ -1368,7 +1392,7 @@ function scene3d(p,g,v){
    else if(isLight(it.t))glow(q.x,q.y,it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:1.7,.09);
   }));
  }
- if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="ltr" fill="#1d2b1f" stroke="#fff" stroke-width="${fs*.28}" paint-order="stroke">${dec(g.sides[i])} m</text>`})}
+ if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke" font-family="Heebo,Arial,sans-serif">${dec(g.sides[i])} מ׳</text>`})}
  return {v:pv,svg:s};
 }
 function redraw3d(){const el=$("#show");if(!el)return;const {v,svg}=showSvg();el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);el.innerHTML=svg}
@@ -1462,7 +1486,7 @@ const POPULAR=["lawn","paving","deckPine","perWood","tree","sofa","poolF","fHedg
 function catalogList(){
  const q=searchQ.trim().toLowerCase();
  const list=T.filter(t=>t.shape!=="k").filter(t=>q?(t.name+t.cat+t.id).toLowerCase().includes(q):cat==="*"?POPULAR.includes(t.id):t.cat===cat);
- return list.length?`<div class="cat">${list.map(t=>`<button data-a="add" data-v="${t.id}"><b>${t.ico}</b>${t.name}${t.lo?`<small>מ־${fmt(t.lo)} ₪ ל${t.unit}</small>`:""}</button>`).join("")}</div>`:`<p class="mute">לא נמצאו פריטים</p>`;
+ return list.length?`<div class="cat">${list.map(t=>`<button data-a="add" data-v="${t.id}"><b>${(icoDefs(),ICON(t))}</b>${t.name}${t.lo?`<small>מ־${fmt(t.lo)} ₪ ל${t.unit}</small>`:""}</button>`).join("")}</div>`:`<p class="mute">לא נמצאו פריטים</p>`;
 }
 function addSheet(){
  return `<div class="shade" data-a="closeAdd"></div><div class="sheet" role="dialog" aria-label="הוסף לגינה">
@@ -2376,7 +2400,7 @@ function libItems(){
 function libList(){
  const list=libItems();
  if(!list.length)return `<div class="card empty" style="grid-column:1/-1"><div class="e-art">${I("search")}</div><h2>לא נמצאו פריטים</h2><p class="mute">נסה מילה אחרת או בחר קטגוריה אחרת.</p></div>`;
- return list.map(t=>`<article class="lcard"><div class="lart" style="--tone:${t.col}">${t.ico.startsWith("<svg")?t.ico:`<span>${t.ico}</span>`}<span class="tag">${t.cat}</span></div>
+ return list.map(t=>`<article class="lcard"><div class="lart" style="--tone:${t.col}">${(icoDefs(),ICON(t))}<span class="tag">${t.cat}</span></div>
   <div class="lbody"><h3>${t.name}</h3><p class="lspec"><span>${SHAPE_HE[t.shape]||""}</span>${t.w?`<span>${dec(t.w)}${t.shape==="l"?"":" × "+dec(t.h)} מ׳</span>`:""}${t.src?`<span>מקור: ${esc(t.src)}</span>`:""}</p>
   <div class="lprice">${t.hi?`${fmt(t.lo)}–${fmt(t.hi)} ₪ <small>ל${t.unit}${t.vat==="ex"?" · לפני מע״מ":""}</small>`:`<small>ללא עלות · אלמנט תכנון</small>`}</div>
   <button class="p sm" data-a="libAdd" data-v="${t.id}">${I("plus")}הוסף לפרויקט</button></div></article>`).join("");
@@ -2417,7 +2441,7 @@ function selBox(){
    :`<div class="empty" style="padding:14px 6px"><div class="e-art">${I("leaf")}</div><p class="mute">משטח התכנון ריק. התחל בהוספת דשא, ריצוף, צמחייה או ריהוט.</p><button class="p" data-a="openAdd">${I("plus")}הוסף אלמנט ראשון</button></div>`}
   <p class="hint">לחיצה על אלמנט בוחרת אותו. גוררים את הידית הכתומה כדי להזיז, לסובב או לשנות מידה. במחשב: Delete למחיקה, Ctrl+Z לביטול.</p></div>`;return}
  const t=TY[it.t],fixed=t.shape==="f"||it.sides;
- let h=`<div class="panel"><div class="ptitle"><span class="pt-ic">${t.ico}</span><div><b>${t.name}</b><small>${t.cat}</small></div><button class="icon-btn sm btn-ghost x" data-a="sel" data-v="" aria-label="סגור">${I("close")}</button></div>`;
+ let h=`<div class="panel"><div class="ptitle"><span class="pt-ic">${(icoDefs(),ICON(t))}</span><div><b>${t.name}</b><small>${t.cat}</small></div><button class="icon-btn sm btn-ghost x" data-a="sel" data-v="" aria-label="סגור">${I("close")}</button></div>`;
  if(!fixed)h+=`<div class="dims"><div><small>${t.shape==="l"?"אורך":"רוחב"}</small><b>${dec(it.w)} מ׳</b></div><div><small>עומק</small><b>${t.shape==="l"?"—":dec(it.h)+" מ׳"}</b></div><div><small>סיבוב</small><b>${Math.round(it.r||0)}°</b></div><div><small>מיקום</small><b>${dec(it.x)},${dec(it.y)}</b></div></div>`;
  h+=`<div class="row">${!fixed?`<button data-a="rot">${I("rotate")}סובב 45°</button><button data-a="dup">${I("copy")}שכפל</button>`:""}<button class="danger-ic" data-a="askDel">${I("trash")}מחק</button></div>`;
  /* הזזה עדינה בחצים; לא רלוונטי לדשא ממלא ולגדר שצמודה לצלעות */
@@ -2488,7 +2512,7 @@ function costView(){
   <section class="card"><div class="card-head"><h2>טבלת פריטים</h2><small class="mute">${r.length} שורות</small></div>
   ${r.length?`<div class="tbl-head"><span>פריט · כמות × מחיר</span><span>סה״כ</span></div>`:`<div class="empty" style="padding:18px"><div class="e-art">${I("plan")}</div><p class="mute">עדיין אין פריטים. הוסף אלמנטים במתכנן הגינה.</p><button class="p" data-a="tab" data-v="plan">למתכנן</button></div>`}`;
  r.forEach(x=>{const t=x.t,q=encodeURIComponent("מחיר "+t.name.replace(/\(.*\)/,"")+" כולל התקנה");
-  h+=`<details class="line" data-k="${t.id}" ${p.open===t.id?"open":""}><summary><span>${t.ico} ${t.name} <small>${dec(x.qty)} ${t.unit} × ${money(x.price)}</small></span><b>${money(x.total)}</b></summary>
+  h+=`<details class="line" data-k="${t.id}" ${p.open===t.id?"open":""}><summary><span>${(icoDefs(),ICON(t))} ${t.name} <small>${dec(x.qty)} ${t.unit} × ${money(x.price)}</small></span><b>${money(x.total)}</b></summary>
   <div class="mute">${x.how}</div>
   <div class="mute">טווח התחלתי: ${fmt(t.lo)}–${fmt(t.hi)} ₪ ל${t.unit}${t.vat==="ex"?" לפני מע״מ":""}</div>
   <label>המחיר שלי ל${t.unit} (כולל מע״מ)<input type="number" inputmode="decimal" data-c="pm" data-k="${t.id}" value="${x.o.m||""}"></label>
