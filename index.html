@@ -1416,9 +1416,10 @@ function scene3d(p,g,v){
   if(it.kit||(it.opt&&oKind(it)))return customSolid(B,it,q);
   solid(B,it.t,q.x,q.y,q.r,q.w,q.h,q.seed,covered,it);
  }));
- const gc=cam.pt(mx,my,0);let s=defs()+R(pv.x,pv.y,pv.w,pv.h,show.night?"#0d1530":THUMB?"#e6eee1":"url(#sky)")+(show.night||THUMB?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
+ const gc=cam.pt(mx,my,0);const skyBg=`<linearGradient id="skyU" gradientUnits="userSpaceOnUse" x1="0" y1="${pv.y-pv.h*.3}" x2="0" y2="${pv.y+pv.h}"><stop offset="0" stop-color="#bcd9ee"/><stop offset=".45" stop-color="#e3eef3"/><stop offset=".62" stop-color="#eef0e4"/><stop offset="1" stop-color="#dfe4d2"/></linearGradient>`+R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"url(#skyU)");
+ let s=defs()+(show.night?R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"#0d1530"):THUMB?R(pv.x,pv.y,pv.w,pv.h,"#e6eee1"):skyBg)+(show.night||THUMB?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
  if(show.night){
-  s+=R(pv.x,pv.y,pv.w,pv.h,"#07102e",0,`opacity=".58"`);
+  s+=R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"#07102e",0,`opacity=".58"`);
   const glow=(x,y,z,r,core)=>{const q=cam.pt(x,y,z);s+=C(q[0],q[1],r,tx("glow"))+(core?C(q[0],q[1],core,"#fff6cc"):"")};
   live.forEach(it=>segs(it).forEach(q=>{
    if(it.opt&&it.opt.lights&&oKind(it)==="per"){const a=q.r*D2R;[-1,1].forEach(j=>{for(let i=0;i<4;i++){const x=-q.w/2+(i+.5)*q.w/4,y=j*q.h/2;glow(q.x+x*Math.cos(a)-y*Math.sin(a),q.y+x*Math.sin(a)+y*Math.cos(a),2.26,.55,.06)}})}
