@@ -391,6 +391,12 @@ main.enter>*{animation:rise .32s var(--ease) both}
 .viz{display:grid;gap:14px}
 .vstage{position:relative;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(160deg,#EEF3EA,#DCE6D6);border:1px solid var(--line);box-shadow:var(--sh-2)}
 .vstage.night{background:linear-gradient(160deg,#16213A,#0D1530)}
+.vstage.studio{background:radial-gradient(120% 90% at 50% 40%,#2b3b43 0%,#18242a 55%,#0d1519 100%);border-color:#2a3940}
+.vstage.studio .vbar .seg,.vstage.studio .vtools,.vstage.studio .vtag{background:rgba(22,34,40,.74);border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.vstage.studio .seg button,.vstage.studio .vtools button{color:#dfe9e8}
+.vstage.studio .seg button:hover,.vstage.studio .vtools button:hover{background:rgba(255,255,255,.08)}
+.vstage.studio .seg button.on{background:#a9e4dc;color:#10262a;box-shadow:none}
+.vstage.studio .vtag{color:#dfe9e8}
 #show{display:block;width:100%;height:calc(100vh - 300px);height:calc(100dvh - 300px);min-height:340px;direction:ltr;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .vbar{position:absolute;top:12px;inset-inline:12px;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none;flex-wrap:wrap}
 .vbar>*{pointer-events:auto}
@@ -1044,6 +1050,10 @@ function defs(){
  <filter id="sunBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".12"/></filter>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ee"/><stop offset=".45" stop-color="#e3eef3"/><stop offset=".62" stop-color="#eef0e4"/><stop offset="1" stop-color="#dfe4d2"/></linearGradient>
  <radialGradient id="groundGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfd6c0"/><stop offset=".7" stop-color="#d9dfcc" stop-opacity=".7"/><stop offset="1" stop-color="#dfe4d2" stop-opacity="0"/></radialGradient>
+ <pattern id="t-oak" width="2.4" height=".9" patternUnits="userSpaceOnUse">${(()=>{const r=rng("oak");let b=R(0,0,2.4,.9,"#8a6a48");for(let i=0;i<6;i++){const y=i*.15,cut=.3+r()*1.8,c=["#c9a77e","#bf9c72","#d2b28a","#c4a178"];b+=R(0,y,cut-.006,.142,c[i%4])+R(cut,y,2.4-cut,.142,c[(i+1)%4]);for(let k=0;k<3;k++){const yy=y+.03+r()*.08,x=r()*1.8;b+=Ln(x,yy,x+.3+r()*.4,yy,"rgba(90,60,30,.16)",.006)}}return b})()}</pattern>
+ <filter id="stShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".45"/></filter>
+ <filter id="stSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".2"/></filter>
+ <radialGradient id="stPool"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc766" stop-opacity=".22"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
  <pattern id="t-mow" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><rect width="1.2" height="2.4" fill="#fff" opacity=".07"/><rect x="1.2" width="1.2" height="2.4" fill="#000" opacity=".045"/></pattern>
  <radialGradient id="vign" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a3020" stop-opacity=".16"/></radialGradient>
  <linearGradient id="depth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022a45" stop-opacity=".38"/><stop offset=".55" stop-color="#022a45" stop-opacity="0"/></linearGradient>
@@ -1131,7 +1141,8 @@ function art(it){
  case"socket":return R(-.15,-.15,.3,.3,"#eef2f5",.06,`stroke="#59636b" stroke-width=".03"`)+C(-.06,0,.03,"#333")+C(.06,0,.03,"#333");
  case"lFlood":return R(-.18,-.12,.36,.24,"#3b3f44",.03)+R(-.13,-.07,.26,.14,"#ffe58a",.02);
  case"lPath":case"lSpot":case"lWall":case"lSolar":return C(0,0,.17,"#3b3f44")+C(0,0,.1,"#ffe58a")+C(0,0,.045,"#fffbe6");
- case"house":{let s=R(x,y,w,h,tx("t-tiles"))+R(x+.11,y+.11,w-.22,h-.22,"none",0,`stroke="#3f4245" stroke-width=".22"`);
+ case"house":{if(STV){const t=.26;let q=R(x,y,w,h,tx("t-oak"))+R(x+t,y+t,w-2*t,h-2*t,"none",0,`stroke="#000" stroke-opacity=".28" stroke-width=".35" filter="url(#stSoft)"`)+R(x+t/2,y+t/2,w-t,h-t,"none",0,`stroke="#ece6da" stroke-width="${t}"`)+R(x,y,w,h,"none",0,`stroke="#a99f8f" stroke-width=".04"`)+R(x+t,y+t,w-2*t,h-2*t,"none",0,`stroke="#cfc6b6" stroke-width=".04"`);return q}
+  let s=R(x,y,w,h,tx("t-tiles"))+R(x+.11,y+.11,w-.22,h-.22,"none",0,`stroke="#3f4245" stroke-width=".22"`);
   return s+`<text transform="rotate(${-(it.r||0)})" font-size="${Math.min(m*.22,1)}" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="central" fill="#4a4d50">הבית</text>`}
  case"wall":return R(x,-h/2,w,h,"#4a4d50",.02);
  case"door":return R(x,-.13,w,.26,"#4a4d50")+R(x+.06,-.09,w-.12,.18,"#d9f0f6")+R(x+.06,-.07,w*.52,.05,"#7fa9b8")+R(w/2-.06-w*.52,.02,w*.52,.05,"#7fa9b8");
@@ -1173,12 +1184,12 @@ const HGT={cypress:5.5,house:3.2,shed:2.3,playh:1.8,tree:3.2,olive:3,palm:4,lemo
 const hgt=it=>HGT[it.t]??(TY[it.t].cat==="הצללה"?2.6:.7);
 function shadow(it){
  const t=TY[it.t];if(t.shape==="f"||t.shape==="x"||t.shape==="p")return "";
- const H=hgt(it),ox=.12+H*.32,oy=.16+H*.42,w=it.w,h=it.h,f="#1a2410";
+ const H=hgt(it),ox=.12+H*.32,oy=.16+H*.42,w=it.w,h=it.h,f=STV?"#05090b":"#1a2410";
  let s;
  if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="cypress"||it.t==="olive"||it.t==="palm"||it.t==="bush"||it.t==="lavender"||it.t==="rosemary"||it.t==="agave"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
  else if(t.cat==="הצללה"){s="";if(it.t!=="sail")for(let i=-w/2;i<w/2;i+=.3)s+=R(i,-h/2,.09,h,f)}
  else s=R(-w/2,-h/2,w,h,f,.08);
- return `<g transform="translate(${it.x+ox} ${it.y+oy}) rotate(${it.r||0})" opacity="${H>2?.22:.26}" filter="url(#sunBlur)" pointer-events="none">${s}</g>`;
+ return `<g transform="translate(${it.x+ox} ${it.y+oy}) rotate(${it.r||0})" opacity="${STV?(H>2?.26:.32):H>2?.22:.26}" filter="url(#${STV?"stSoft":"sunBlur"})" pointer-events="none">${s}</g>`;
 }
 const isLight=t=>t.startsWith("l")&&t!=="lawn"&&t!=="lounger";
 function layer(it){
@@ -1213,19 +1224,25 @@ function handles(it,g,fs){
 }
 /* כל הסצנה. o: {grid, labels, night, edit} */
 function scene(p,g,v,o){
+ const keepST=STV;STV=ST()&&!o.edit;try{return sceneIn(p,g,v,o)}finally{STV=keepST}
+}
+function sceneIn(p,g,v,o){
  const fs=Math.max(v.w,v.h)/36;
  const fill=p.items.find(i=>TY[i.t].shape==="f");
  const list=p.items.filter(i=>!["f","x"].includes(TY[i.t].shape)).sort((a,b)=>layer(a)-layer(b));
- let s=defs()+R(v.x,v.y,v.w,v.h,tx("t-out"));
+ let s=defs()+(STV?`<radialGradient id="stBgP" gradientUnits="userSpaceOnUse" cx="${v.x+v.w/2}" cy="${v.y+v.h/2}" r="${Math.max(v.w,v.h)*.75}"><stop offset="0" stop-color="#2d3e46"/><stop offset=".6" stop-color="#1a262c"/><stop offset="1" stop-color="#0e161a"/></radialGradient>`+R(v.x-v.w,v.y-v.h,v.w*3,v.h*3,"url(#stBgP)"):R(v.x,v.y,v.w,v.h,tx("t-out")));
  if(g.pts.length>2){
-  s+=`<polygon points="${polyStr(g.pts)}" transform="translate(.15 .2)" fill="#000" opacity=".18"/>`;
+  s+=STV?`<polygon points="${polyStr(g.pts)}" transform="translate(.35 .5)" fill="#000" opacity=".6" filter="url(#stShadow)"/><polygon points="${polyStr(g.pts)}" fill="none" stroke="#d9d2c5" stroke-width=".6" stroke-linejoin="round"/>`:`<polygon points="${polyStr(g.pts)}" transform="translate(.15 .2)" fill="#000" opacity=".18"/>`;
   s+=`<polygon points="${polyStr(g.pts)}" fill="${tx(fill?"t-grass":"t-base")}" stroke="#a39a88" stroke-width=".16" stroke-linejoin="round"/>`;
   if(fill)s+=`<polygon points="${polyStr(g.pts)}" fill="url(#t-mow)" pointer-events="none"/><polygon points="${polyStr(g.pts)}" fill="none" stroke="#1d3a12" stroke-opacity=".12" stroke-width=".5" pointer-events="none"/>`;
  }
  if(o.grid)s+=grid(v);
  list.forEach(it=>{if(!it.sides)s+=shadow(it);s+=itemSvg(it,g)});
+ if(STV&&g.pts.length>2){const poly=polyStr(g.pts);
+  s+=`<clipPath id="stClipP"><polygon points="${poly}"/></clipPath><g clip-path="url(#stClipP)" pointer-events="none"><polygon points="${poly}" fill="none" stroke="#06100a" stroke-width="1.1" opacity=".3" filter="url(#stSoft)"/></g><polygon points="${poly}" fill="none" stroke="#ebe5d9" stroke-width=".16" stroke-linejoin="round" pointer-events="none"/>`;
+  if(!o.night){s+=`<g clip-path="url(#stClipP)">`;list.filter(i=>isLight(i.t)||i.t==="firepit"||(i.opt&&i.opt.lights)).forEach(it=>s+=C(it.x,it.y,it.t==="lSolar"?1:1.7,"url(#stPool)",`pointer-events="none"`));s+="</g>"}}
  if(o.night){
-  s+=R(v.x,v.y,v.w,v.h,"#07102e",0,`opacity=".66" pointer-events="none"`);
+  s+=R(v.x-(STV?v.w:0),v.y-(STV?v.h:0),v.w*(STV?3:1),v.h*(STV?3:1),STV?"#04090c":"#07102e",0,`opacity="${STV?.55:.66}" pointer-events="none"`);
   const glow=(x,y,r,id)=>C(x,y,r,tx(id||"glow"),`pointer-events="none"`);
   list.forEach(it=>{
    if(it.t.startsWith("pool")||it.t==="jacuzzi")s+=`<ellipse cx="${it.x}" cy="${it.y}" rx="${it.w*.62}" ry="${it.h*.7}" fill="url(#pglow)" transform="rotate(${it.r||0} ${it.x} ${it.y})" pointer-events="none"/>`;
@@ -1234,8 +1251,8 @@ function scene(p,g,v,o){
    else if(isLight(it.t))s+=glow(it.x,it.y,it.t==="lSolar"?1.1:1.9)+C(it.x,it.y,.1,"#fffbe6");
   });
  }
- if(!o.night&&!o.edit&&!THUMB)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
- if(o.labels&&g.pts.length>2)s+=sideLabels(g,fs*.8,!o.edit);
+ if(!o.night&&!o.edit&&!THUMB&&!STV)s+=R(v.x,v.y,v.w,v.h,"url(#vign)",0,`pointer-events="none"`);
+ if(o.labels&&g.pts.length>2)s+=STV?sideLabels(g,fs*.8,true).split('fill="#fffdf7" fill-opacity=".96" stroke="#d6ccb8"').join('fill="#14212a" fill-opacity=".9" stroke="#ffffff" stroke-opacity=".22"').split('fill="#1f3d2b"').join('fill="#f3f6f5"').split('fill="#6b7a6e"').join('fill="#b9c8c6"'):sideLabels(g,fs*.8,!o.edit);
  if(o.edit){const it=p.items.find(i=>i.id===sel);if(it)s+=handles(it,g,fs*.75)}
  return s;
 }
@@ -1262,13 +1279,16 @@ function fitSel(){
 }
 
 /* ---------- מסך הדמיה ---------- */
-let show={night:false,labels:true,mode:"3d",az:32,el:36},dl=null;
+let show={night:false,labels:true,mode:"3d",az:32,el:44,studio:true},dl=null;
 /* העדפות תצוגה שנשמרות במכשיר */
 let ui={};try{ui=JSON.parse(localStorage.getItem("gardenUI"))||{}}catch(e){}
 if(ui.mode==="2d")show.mode="2d";
 if(ui.night===true)show.night=true;
 if(ui.labels===false)show.labels=false;
-function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
+if(ui.studio===false)show.studio=false;
+/* מראה סטודיו: במה כהה, בית בחתך, בסיס אבן, צללים רכים ותאורה חמה */
+let STV=false;const ST=()=>show.studio&&!THUMB;
+function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels,studio:show.studio});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
 function renderBox(p,g,pad){
  /* כולל גם פריטים שחורגים מגבול הגינה */
  const pts=g.pts.slice();p.items.forEach(i=>{if(i.sides||["f","x"].includes(TY[i.t].shape))return;const r=Math.max(i.w,i.h)/2;pts.push([i.x-r*.8,i.y-r*.8],[i.x+r*.8,i.y+r*.8])});
@@ -1331,7 +1351,13 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
   B.poly([a,b,g,f],shade(roof,1.05),1,.02);B.poly([e,d,g,f],shade(roof,.85),1,.02);B.poly([a,e,f],shade(wall,.9),1,.01);B.poly([b,d,g],shade(wall,.75),1,.01);
   box(0,h/2+.015,Math.min(.6,w*.35),.03,0,Math.min(wh,1.1),"#4e3426")});
  switch(id){
- case"house":{const H=2.8;box(0,0,w,h,0,H,"#e9e2d4",{top:"#b9b4aa"});
+ case"house":{if(STV){const H=2.5,t=.26,col="#e6dfd1",top={top:"#f4efe6"};
+  box(0,-h/2+t/2,w,t,0,H,col,top);box(0,h/2-t/2,w,t,0,H,col,top);box(-w/2+t/2,0,t,h-2*t,0,H,col,top);box(w/2-t/2,0,t,h-2*t,0,H,col,top);
+  const gl=(x,y,ww,hh)=>box(x,y,ww,hh,.95,2.15,"#7fa9bd",{top:"#9cc3d4"});
+  for(let x=-w/2+1.2;x<w/2-.8;x+=2){gl(x,h/2+.01,.9,.03);gl(x,-h/2-.01,.9,.03)}
+  for(let y=-h/2+1.2;y<h/2-.8;y+=2){gl(w/2+.01,y,.03,.9);gl(-w/2-.01,y,.03,.9)}
+  return}
+  const H=2.8;box(0,0,w,h,0,H,"#e9e2d4",{top:"#b9b4aa"});
   [[0,-h/2+.06,w,.12],[0,h/2-.06,w,.12],[-w/2+.06,0,.12,h],[w/2-.06,0,.12,h]].forEach(a=>box(a[0],a[1],a[2],a[3],H,H+.22,"#d8d0c0"));
   const win=(x,y,ww,hh)=>box(x,y,ww,hh,1,2.05,"#8fb9cc");
   for(let x=-w/2+1.2;x<w/2-.8;x+=2){win(x,h/2+.02,.9,.04);win(x,-h/2-.02,.9,.04)}
@@ -1418,6 +1444,9 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
 }
 function shade2(col,k=.68){return "#"+[1,3,5].map(i=>Math.round(parseInt(col.slice(i,i+2),16)*k).toString(16).padStart(2,"0")).join("")}
 function scene3d(p,g,v){
+ const keepST=STV;STV=ST();try{return scene3dIn(p,g,v)}finally{STV=keepST}
+}
+function scene3dIn(p,g,v){
  const cam=camera(show.az,show.el),B=builder(cam);
  const live=p.items.filter(i=>!["f","x"].includes(TY[i.t].shape));
  const segs=it=>it.sides?sideSegs(it,g).map(q=>({x:q.cx,y:q.cy,r:q.ang,w:q.L,h:it.h,seed:it.id+q.i})):[{x:it.x,y:it.y,r:it.r||0,w:it.w,h:it.h,seed:it.id}];
@@ -1433,11 +1462,18 @@ function scene3d(p,g,v){
  let ground="";
  if(g.pts.length>2){
   const poly=polyStr(g.pts);
-  const under=g.pts.map((a,i)=>{const b=g.pts[(i+1)%g.pts.length];return [a,b]}).map(([a,b])=>({d:cam.depth((a[0]+b[0])/2,(a[1]+b[1])/2,0),s:[cam.pt(...a,0),cam.pt(...b,0),cam.pt(...b,-.35),cam.pt(...a,-.35)].join(" ")})).sort((a,b)=>a.d-b.d);
-  ground+=under.map(f=>`<polygon points="${f.s}" fill="#8a6f50" stroke="#6d563c" stroke-width=".03"/>`).join("");
+  const Z=STV?-.55:-.35;
+  const under=g.pts.map((a,i)=>{const b=g.pts[(i+1)%g.pts.length];return [a,b]}).map(([a,b])=>({d:cam.depth((a[0]+b[0])/2,(a[1]+b[1])/2,0),k:(()=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return .78+.2*((dy*cam.ca+dx*cam.sa)/L)})(),s:[cam.pt(...a,0),cam.pt(...b,0),cam.pt(...b,Z),cam.pt(...a,Z)].join(" ")})).sort((a,b)=>a.d-b.d);
+  if(STV)ground+=`<g transform="${cam.matrix}"><polygon points="${poly}" transform="translate(.5 .7)" fill="#000" opacity=".55" filter="url(#stShadow)"/></g>`;
+  ground+=under.map(f=>STV?`<polygon points="${f.s}" fill="${shade("#d3ccbf",f.k)}" stroke="${shade("#d3ccbf",f.k)}" stroke-width=".02"/>`:`<polygon points="${f.s}" fill="#8a6f50" stroke="#6d563c" stroke-width=".03"/>`).join("");
   ground+=`<g transform="${cam.matrix}"><polygon points="${poly}" fill="${tx(fill?"t-grass":"t-base")}" stroke="#a39a88" stroke-width=".1" stroke-linejoin="round"/>`+(fill?`<polygon points="${poly}" fill="url(#t-mow)"/>`:"");
  }else ground+=`<g transform="${cam.matrix}">`;
+ if(STV)live.filter(i=>i.t==="house").forEach(it=>ground+=itemSvg(it,g));
  flat.forEach(it=>ground+=itemSvg(it,g));
+ if(STV&&g.pts.length>2){const poly=polyStr(g.pts);
+  ground+=`<clipPath id="stClip"><polygon points="${poly}"/></clipPath><g clip-path="url(#stClip)" pointer-events="none"><polygon points="${poly}" fill="none" stroke="#06100a" stroke-width="1.1" opacity=".3" filter="url(#stSoft)"/>`+live.filter(i=>i.t==="house").map(o=>`<rect x="${o.x-o.w/2}" y="${o.y-o.h/2}" width="${o.w}" height="${o.h}" transform="rotate(${o.r||0} ${o.x} ${o.y})" fill="none" stroke="#06100a" stroke-width="1" opacity=".3" filter="url(#stSoft)"/>`).join("")+`</g><polygon points="${poly}" fill="none" stroke="#ebe5d9" stroke-width=".16" stroke-linejoin="round"/>`;
+  if(!show.night){ground+=`<g clip-path="url(#stClip)">`;live.filter(i=>isLight(i.t)||i.t==="firepit"||(i.opt&&i.opt.lights)).forEach(it=>ground+=C(it.x,it.y,it.t==="lSolar"?1:1.7,"url(#stPool)",`pointer-events="none"`));ground+="</g>"}
+ }
  live.filter(i=>!isFlat(i.t)&&!i.sides&&!["l","p"].includes(TY[i.t].shape)).forEach(it=>ground+=shadow(it));
  ground+="</g>";
  const houses=live.filter(i=>i.t==="house");
@@ -1447,9 +1483,10 @@ function scene3d(p,g,v){
   solid(B,it.t,q.x,q.y,q.r,q.w,q.h,q.seed,covered,it);
  }));
  const gc=cam.pt(mx,my,0);const skyBg=`<linearGradient id="skyU" gradientUnits="userSpaceOnUse" x1="0" y1="${pv.y-pv.h*.3}" x2="0" y2="${pv.y+pv.h}"><stop offset="0" stop-color="#bcd9ee"/><stop offset=".45" stop-color="#e3eef3"/><stop offset=".62" stop-color="#eef0e4"/><stop offset="1" stop-color="#dfe4d2"/></linearGradient>`+R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"url(#skyU)");
- let s=defs()+(show.night?R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"#0d1530"):THUMB?R(pv.x,pv.y,pv.w,pv.h,"#e6eee1"):skyBg)+(show.night||THUMB?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
+ const stBg=`<radialGradient id="stBgU" gradientUnits="userSpaceOnUse" cx="${gc[0]}" cy="${gc[1]}" r="${rad*2.2}"><stop offset="0" stop-color="${show.night?"#17232a":"#2d3e46"}"/><stop offset=".55" stop-color="${show.night?"#0e171b":"#1a262c"}"/><stop offset="1" stop-color="${show.night?"#070c0f":"#0e161a"}"/></radialGradient>`+R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"url(#stBgU)");
+ let s=defs()+(STV?stBg:show.night?R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"#0d1530"):THUMB?R(pv.x,pv.y,pv.w,pv.h,"#e6eee1"):skyBg)+(show.night||THUMB||STV?"":`<ellipse cx="${gc[0]}" cy="${gc[1]}" rx="${rad*1.25}" ry="${rad*1.25*Math.max(cam.se,.35)}" fill="url(#groundGlow)"/>`)+ground+B.svg();
  if(show.night){
-  s+=R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,"#07102e",0,`opacity=".58"`);
+  s+=R(pv.x-pv.w*2,pv.y-pv.h*2,pv.w*5,pv.h*5,STV?"#04090c":"#07102e",0,`opacity="${STV?.5:.58}"`);
   const glow=(x,y,z,r,core)=>{const q=cam.pt(x,y,z);s+=C(q[0],q[1],r,tx("glow"))+(core?C(q[0],q[1],core,"#fff6cc"):"")};
   live.forEach(it=>segs(it).forEach(q=>{
    if(it.opt&&it.opt.lights&&oKind(it)==="per"){const a=q.r*D2R;[-1,1].forEach(j=>{for(let i=0;i<4;i++){const x=-q.w/2+(i+.5)*q.w/4,y=j*q.h/2;glow(q.x+x*Math.cos(a)-y*Math.sin(a),q.y+x*Math.sin(a)+y*Math.cos(a),2.26,.55,.06)}})}
@@ -1460,8 +1497,17 @@ function scene3d(p,g,v){
    else if(isLight(it.t))glow(q.x,q.y,it.t==="lFlood"?2.3:it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:it.t==="lFlood"?2.1:1.7,.09);
   }));
  }
- if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke">${dec(g.sides[i])} מ׳</text>`})}
+ if(show.labels&&g.pts.length>2&&STV)s+=pills3d(g,cam,rad);
+ else if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke">${dec(g.sides[i])} מ׳</text>`})}
  return {v:pv,svg:s};
+}
+/* תגיות מידה כהות, בלי חפיפה */
+function pills3d(g,cam,rad){
+ const fs=rad/21,n=g.pts.length,tags=[];
+ g.pts.forEach((a,i)=>{if(!g.sides[i])return;const b=g.pts[(i+1)%n],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0),t=dec(g.sides[i])+" מ׳",w=t.length*fs*.56+fs*1.1,h=fs*1.55;
+  let x=q[0],y=q[1];const hit=()=>tags.some(o=>Math.abs(o.x-x)<(o.w+w)/2+fs*.15&&Math.abs(o.y-y)<(o.h+h)/2+fs*.12);
+  for(let k=0;k<10&&hit();k++)y+=h*.7*(k%2?-1:1)*(k+1);tags.push({x,y,w,h,t})});
+ return tags.map(o=>`<g transform="translate(${o.x} ${o.y})" pointer-events="none"><rect x="${-o.w/2}" y="${-o.h/2}" width="${o.w}" height="${o.h}" rx="${o.h/2}" fill="#14212a" fill-opacity=".9" stroke="#fff" stroke-opacity=".22" stroke-width="${fs*.06}"/><text x="0" y="${fs*.05}" font-size="${fs*.9}" font-family="Heebo,Arial,sans-serif" font-weight="700" fill="#f3f6f5" text-anchor="middle" dominant-baseline="central" direction="rtl" unicode-bidi="embed">${o.t}</text></g>`).join("");
 }
 function redraw3d(){const el=$("#show");if(!el)return;const {v,svg}=showSvg();el.setAttribute("viewBox",`${v.x} ${v.y} ${v.w} ${v.h}`);el.innerHTML=svg}
 let turn=null;
@@ -1662,6 +1708,7 @@ const A={
  day:()=>{show.night=false},
  night:()=>{show.night=true},
  labels:()=>{show.labels=!show.labels},
+ studio:()=>{show.studio=!show.studio;toast(show.studio?"מראה סטודיו":"מראה קלאסי")},
  view3d:()=>{show.mode="3d"},
   turnL:()=>{show.az+=45},
   turnR:()=>{show.az-=45},
@@ -2594,10 +2641,10 @@ function showView(){
  if(!p.items.length)return pageHead("הדמיה","תצוגת הגינה","")+`<div class="card empty"><div class="e-art">${I("cube")}</div><h2>אין עדיין מה להציג</h2><p class="mute">הוסף אלמנטים במתכנן הגינה כדי לראות הדמיה.</p><div class="row"><button class="p" data-a="tab" data-v="plan">${I("plan")}עבור למתכנן</button><button data-a="sample">${I("sparkle")}טען גינה לדוגמה</button></div></div>`;
  const {v,svg}=showSvg();
  return `<div class="viz">
-  <div class="vstage ${show.night?"night":""}">
+  <div class="vstage ${show.night?"night":""} ${show.studio?"studio":""}">
    <svg id="show" viewBox="${v.x} ${v.y} ${v.w} ${v.h}" role="img" aria-label="הדמיה של ${esc(p.name)}">${svg}</svg>
    <div class="vbar"><div class="seg"><button class="${is3?"on":""}" data-a="view3d">${I("cube")}מבט תלת־ממדי</button><button class="${is3?"":"on"}" data-a="view2d">${I("grid")}מבט על</button></div>
-    <div class="seg"><button class="${show.night?"":"on"}" data-a="day" aria-label="יום">${I("sun")}</button><button class="${show.night?"on":""}" data-a="night" aria-label="לילה">${I("moon")}</button><button class="${show.labels?"on":""}" data-a="labels" title="הצגת מידות" aria-pressed="${show.labels}">${I("ruler2")}</button></div></div>
+    <div class="seg"><button class="${show.night?"":"on"}" data-a="day" aria-label="יום">${I("sun")}</button><button class="${show.night?"on":""}" data-a="night" aria-label="לילה">${I("moon")}</button><button class="${show.labels?"on":""}" data-a="labels" title="הצגת מידות" aria-pressed="${show.labels}">${I("ruler2")}</button><button class="${show.studio?"on":""}" data-a="studio" title="מראה סטודיו" aria-pressed="${show.studio}">${I("sparkle")}סטודיו</button></div></div>
    ${is3?`<div class="vtools"><button class="icon-btn" data-a="turnL" title="סובב שמאלה" aria-label="סובב שמאלה">${I("rotL")}</button><button class="icon-btn" data-a="turnR" title="סובב ימינה" aria-label="סובב ימינה">${I("rotate")}</button><button class="icon-btn" data-a="tilt" title="גובה מבט" aria-label="שנה גובה מבט">${I("tilt")}</button></div>`:""}
    <span class="vtag">${esc(p.name)} · ${dec(g.area)} מ״ר${is3?" · גרור לצדדים לסיבוב":""}</span>
   </div>
