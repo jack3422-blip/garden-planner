@@ -675,6 +675,7 @@ const T=[
 ["tuff","דשא וקרקע","חיפוי טוף","🟤","a",2,2,"מ״ר",100,150,"?",M,"#b4674c"],
 ["pebble","דשא וקרקע","חלוקי נחל","⚪","a",2,1,"מ״ר",200,300,"?",M,"#b9b6ac"],
 ["paving","ריצוף ודק","אבן משתלבת","🧱","a",3,3,"מ״ר",150,280,"ex",M,"#b8aa99"],
+["tiles","ריצוף ודק","ריצוף אריחים אפור","⬜","a",3,3,"מ״ר",180,350,"ex",E,"#9a9da0"],
 ["step","ריצוף ודק","אבני מדרך","👣","a",1,4,"מ״ר",200,400,"?",M,"#cfc6b4"],
 ["deckPine","ריצוף ודק","דק עץ אורן","🪵","a",3,3,"מ״ר",300,450,"ex",M,"#c99a5f"],
 ["deckSyn","ריצוף ודק","דק סינטטי","🪵","a",3,3,"מ״ר",600,650,"ex",M,"#9a7658"],
@@ -736,6 +737,7 @@ const T=[
 ["lSpot","תאורה וחשמל","דוקרן / ספוט","🔦","p",0.3,0.3,"נקודה",200,450,"?",E,"#ffb52e"],
 ["lWall","תאורה וחשמל","תאורת קיר","🏮","p",0.3,0.3,"נקודה",250,550,"?",E,"#ff9248"],
 ["lSolar","תאורה וחשמל","תאורה סולארית","☀️","p",0.3,0.3,"יח׳",90,250,"in","הום סנטר","#ffe98a"],
+["lFlood","תאורה וחשמל","פרוז׳קטור לד","🔦","p",0.3,0.3,"יח׳",150,450,"?",E,"#ffe58a"],
 ["lString","תאורה וחשמל","שרשרת נורות","✨","l",3,0.08,"מטר",25,70,"?",E,"#ffcf5c"],
 ["socket","תאורה וחשמל","שקע חוץ","🔌","p",0.3,0.3,"נקודה",250,600,"?",E,"#8fb4ff"],
 ["tree","צמחייה והשקיה","עץ","🌳","c",2,2,"יח׳",250,1500,"?",E,"#3c8f46"],
@@ -747,6 +749,7 @@ const T=[
 ["lavender","צמחייה והשקיה","לבנדר","💜","c",0.5,0.5,"יח׳",25,50,"?",E,"#8a7ab8"],
 ["rosemary","צמחייה והשקיה","רוזמרין","🌿","c",0.6,0.6,"יח׳",20,40,"?",E,"#5f8f5a"],
 ["agave","צמחייה והשקיה","אגבה","🌵","c",0.9,0.9,"יח׳",80,150,"?",E,"#6aa58a"],
+["cypress","צמחייה והשקיה","ברוש","🌲","c",0.8,0.8,"יח׳",150,600,"?",E,"#2f5d2c"],
 ["planterS","צמחייה והשקיה","אדנית עם שתילים","🌱","a",1.2,0.4,"יח׳",150,500,"?",E,"#a86e4e"],
 ["planter","צמחייה והשקיה","אדנית / עציץ גדול","🪴","a",1,0.4,"יח׳",150,800,"?",E,"#a86e4e"],
 ["tap","צמחייה והשקיה","ברז גינה","🚰","p",0.3,0.3,"נקודה",300,900,"?",E,"#59a8ff"],
@@ -819,6 +822,7 @@ const IC=(()=>{
   tramp:S(`<ellipse cx="12" cy="12" rx="10" ry="4.4" fill="#333" stroke="#2f7fd0" stroke-width="2.4"/>`+p("M4 15v6M20 15v6M9 16.5v5M15 16.5v5","none","#777",1.6)),
   lSpot:S(r(1,19,22,3,"#8a6a48")+p("M11 20V13","none","#555",2)+p("M8 13L13 8L17 12L12 16Z","#444")+p("M16 8l3-4M18 11l4-2M13 6l1-4","none","#ffbe2e",1.5)),
   lWall:S(r(3,2,5,20,"#b8b5ad",ed)+r(8,9,4,2,"#444")+p("M11 8h8l-2 8h-4Z","#ffd76a","#444",1)+p("M10 8h10","none","#444",1.8)+p("M12 18l-1 3M18 18l1 3M15 18v4","none","#ffbe2e",1.3)),
+  lFlood:S(r(2,6,13,9,"#3b3f44",'rx="1.2"')+r(3.6,7.6,9.8,5.8,"#ffe58a",'rx=".6"')+p("M8.5 15v4M4.5 20.5h8","none","#3b3f44",1.8)+p("M16 8.5l5-2M16 10.5h6M16 12.5l5 2","none","#ffbe2e",1.4)),
   tap:S(r(2,3,3,19,"#b8b5ad",ed)+p("M5 9H14q3 0 3 3v2","none","#b0893a",3)+p("M11 9V5M8 5h6","none","#b0893a",1.8)+p("M17 16q-2.4 3 0 4.4q2.4-1.4 0-4.4Z","#3aa0e0"))
  };
 })();
@@ -861,7 +865,7 @@ function ICON(t){
 }
 function icoDefs(){if(document.getElementById("icoDefs"))return;const d=document.createElement("div");d.id="icoDefs";d.style.cssText="position:absolute;width:0;height:0;overflow:hidden";d.innerHTML=`<svg width="0" height="0">${defs()}</svg>`;document.body.appendChild(d)}
 const CATS=[...new Set(T.map(t=>t.cat))];
-const GROUND=new Set(["grassA","lawn","soil","tuff","pebble","paving","step","deckPine","deckSyn","deckIpe","poolC","poolF","jacuzzi","fountain","kitchen","kitchenR","shed","house","stairs","playh"]);
+const GROUND=new Set(["grassA","lawn","soil","tuff","pebble","paving","tiles","step","deckPine","deckSyn","deckIpe","poolC","poolF","jacuzzi","fountain","kitchen","kitchenR","shed","house","stairs","playh"]);
 
 /* ---------- מצב ---------- */
 function newProject(name,demo){
@@ -871,6 +875,9 @@ function newProject(name,demo){
 }
 /* גינה מוכנה נוספת: מופיעה למי שנכנס בפעם הראשונה, ואפשר להוסיף עותק ממנה ממסך הבית */
 const OURS={"mode":"draw","sides":[[3.6,0],[6.3,270],[1.8,180],[1,270],[3.7,180],[6.8,285],[1.9,180],[6.8,123]],"auto":true,"tri":{"s":[8,6,7,5],"d":[10],"flip":[]},"draw":[[10.8,18.68],[14.14,17.34],[13.93,10.94],[12.13,10.84],[12.11,9.94],[8.43,9.95],[8.45,3.16],[6.53,3.17],[6.52,9.33],[7.26,9.33]],"board":10,"items":[{"id":"mxaqc7k9xvrw","t":"deckPine","x":10.5,"y":8,"w":4,"h":4,"r":0},{"id":"mxaqdcn6tjd0","t":"shed","x":13,"y":8.5,"w":5,"h":2,"r":90},{"id":"mxaqears09jy","t":"sofa","x":10,"y":8,"w":2.8,"h":2.2,"r":0},{"id":"mxaqewcaimn8","t":"house","x":11.5,"y":4,"w":6,"h":4,"r":0},{"id":"mxaqf3s893ce","t":"house","x":10.5,"y":1.5,"w":8,"h":3.5,"r":0},{"id":"mxaqfw0jtrix","t":"perWood","x":11.5,"y":8,"w":5.5,"h":4,"r":0},{"id":"mxaqhdmrilqq","t":"grass","x":9.33,"y":9.92,"w":0,"h":0,"r":0},{"id":"mxaqht24446r","t":"fPvc","x":9.73,"y":10.32,"w":3,"h":0.1,"r":0,"sides":[8,9,7,0,1]}],"extra":{},"prices":{"deckPine":{"m":0}},"level":"mid","vatOn":true,"cont":10};
+/* "הגינה שלנו" כמו בתמונה (20.12): בלי המחסן, ריצוף אפור עד הקיר ומטבח גינה */
+const PHOTO={"mode":"draw","sides":[[3.6,0],[6.3,270],[1.8,180],[1,270],[3.7,180],[6.8,285],[1.9,180],[6.8,123]],"auto":true,"tri":{"s":[8,6,7,5],"d":[10],"flip":[]},"draw":[[10.8,18.68],[14.14,17.34],[13.93,10.94],[12.13,10.84],[12.11,9.94],[8.43,9.95],[8.45,3.16],[6.53,3.17],[6.52,9.33],[7.26,9.33]],"board":10,"items":[{"id":"ph0tile1","t":"tiles","x":11.35,"y":8,"w":5.8,"h":4,"r":0},{"id":"ph0tile2","t":"tiles","x":13.06,"y":10.42,"w":1.9,"h":0.95,"r":0},{"id":"mxaqears09jy","t":"sofa","x":10,"y":8,"w":2.8,"h":2.2,"r":0},{"id":"mxaqewcaimn8","t":"house","x":11.5,"y":4,"w":6,"h":4,"r":0},{"id":"mxaqf3s893ce","t":"house","x":10.5,"y":1.5,"w":8,"h":3.5,"r":0},{"id":"mxaqfw0jtrix","t":"perWood","x":11.5,"y":8,"w":5.5,"h":4,"r":0},{"id":"mxaqhdmrilqq","t":"grass","x":9.33,"y":9.92,"w":0,"h":0,"r":0},{"id":"mxaqht24446r","t":"fPvc","x":9.73,"y":10.32,"w":3,"h":0.1,"r":0,"sides":[8,9,7,0,1]},{"id":"ph0kitch","t":"kitchen","x":13.35,"y":6.4,"w":2.1,"h":0.7,"r":0,"kit":{"top":"concrete","front":"dark","m":[{"k":"sink","w":0.6},{"k":"grill","w":0.9},{"k":"fridge","w":0.6}]}}],"extra":{},"prices":{},"level":"mid","vatOn":true,"cont":10};
+function photoGarden(){return Object.assign(newProject("הגינה שלנו כמו בתמונה"),JSON.parse(JSON.stringify(PHOTO)))}
 function ourGarden(){return Object.assign(newProject("הגינה שלנו"),JSON.parse(JSON.stringify(OURS)))}
 let store={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem("garden1"));if(s&&s.list&&s.list[s.cur])store=s}catch(e){}
@@ -1027,6 +1034,7 @@ function defs(){
  const planks=(id,cols,gap)=>{const r=rng(id);let b=R(0,0,2.4,.9,gap);for(let i=0;i<6;i++){const y=i*.15,cut=.3+r()*1.8;b+=R(0,y,cut-.008,.138,cols[(i*2)%cols.length])+R(cut,y,2.4-cut,.138,cols[(i*2+1)%cols.length]);
    for(let k=0;k<3;k++){const yy=y+.025+r()*.09,x=r()*1.8;b+=Ln(x,yy,x+.2+r()*.4,yy+r()*.012-.006,"rgba(60,30,10,.22)",.007)}}return pat(id,2.4,.9,b)};
  let paving=R(0,0,.8,.4,"#8f877c");[[0,0,"#c9bcaa"],[.4,0,"#bfb19e"],[-.2,.2,"#b9ac9b"],[.2,.2,"#d0c4b2"],[.6,.2,"#b9ac9b"]].forEach(a=>paving+=R(a[0]+.008,a[1]+.008,.384,.184,a[2],.02));
+ let tileG=R(0,0,1.2,1.2,"#6c6f72");[[0,0,"#9c9fa2"],[.6,0,"#95989b"],[0,.6,"#989b9e"],[.6,.6,"#a1a4a7"]].forEach(a=>tileG+=R(a[0]+.007,a[1]+.007,.586,.586,a[2]));
  let tiles=R(0,0,1.2,1.2,"#b9b6ae");[[0,0,"#d8d5cd"],[.6,0,"#d1cec6"],[0,.6,"#d4d1c9"],[.6,.6,"#dbd8d0"]].forEach(a=>tiles+=R(a[0]+.006,a[1]+.006,.588,.588,a[2]));
  let water=R(0,0,2,2,"url(#wg)");const wr=rng("water");for(let i=0;i<26;i++){const x=wr()*1.6+.05,y=wr()*1.8+.1,l=.18+wr()*.25;water+=`<path d="M${x} ${y}q${l*.25} ${-.09} ${l*.5} 0t${l*.5} 0" fill="none" stroke="rgba(255,255,255,${(.18+wr()*.3).toFixed(2)})" stroke-width="${.012+wr()*.018}" stroke-linecap="round"/>`}
  DEFS=`<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ea6cf"/><stop offset=".5" stop-color="#48bcdc"/><stop offset="1" stop-color="#2ea6cf"/></linearGradient>
@@ -1041,13 +1049,13 @@ function defs(){
  <linearGradient id="depth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#022a45" stop-opacity=".38"/><stop offset=".55" stop-color="#022a45" stop-opacity="0"/></linearGradient>
  ${blades("t-grass","#6a9a4a",["#557f3a","#7aa858","#8fb86a","#5f8c43"])}${blades("t-lawn","#6f9f43",["#587f30","#8dbb58","#a8c96b","#5f8f36"])}
  ${planks("t-pine",["#d2a469","#c6955a","#dab077","#bf8d52"],"#76552f")}${planks("t-syn",["#9b7c62","#8d6e55","#a3856b","#86684f"],"#4f3b2c")}${planks("t-ipe",["#8d5236","#7d442b","#97593b","#733d26"],"#3d2013")}
- ${pat("t-paving",.8,.4,paving)}${pat("t-tiles",1.2,1.2,tiles)}${pat("t-water",2,2,water)}
+ ${pat("t-paving",.8,.4,paving)}${pat("t-tiles",1.2,1.2,tiles)}${pat("t-tileG",1.2,1.2,tileG)}${pat("t-water",2,2,water)}
  ${dots("t-base",2,"#ddd2bc",["#cfc2a8","#e6dcc8","#c4b69a"],150,.008,.03)}${dots("t-soil",1,"#6e4f35",["#5a3f29","#87644a","#4a3322"],110,.012,.04)}
  ${dots("t-pebble",1,"#a9a49a",["#e8e5dd","#cfcabf","#8d887f","#f2f0ea","#b9a98f"],130,.03,.08)}${dots("t-tuff",1,"#9c4f38",["#b96548","#7f3b29","#c97d5c","#8e4330"],150,.02,.055)}
  ${dots("t-out",3,"#e9e8e2",["#dfded7","#f1f0ec"],120,.015,.05)}${dots("t-granite",.6,"#55575c",["#6c6f75","#3d3f44","#85888d"],60,.008,.022)}</defs>`;
  return DEFS;
 }
-const SURF={grassA:"t-grass",lawn:"t-lawn",soil:"t-soil",tuff:"t-tuff",pebble:"t-pebble",paving:"t-paving",deckPine:"t-pine",deckSyn:"t-syn",deckIpe:"t-ipe"};
+const SURF={grassA:"t-grass",lawn:"t-lawn",soil:"t-soil",tuff:"t-tuff",pebble:"t-pebble",paving:"t-paving",tiles:"t-tileG",deckPine:"t-pine",deckSyn:"t-syn",deckIpe:"t-ipe"};
 const tx=id=>`url(#${id})`;
 const flowers=(w,h,seed,n)=>{const r=rng(seed);let s="";const cols=["#4f8f3a","#6bad4c","#3f7a30"];for(let i=0;i<n;i++){const x=(r()-.5)*(w-.2),y=(r()-.5)*(h-.2),z=.07+r()*.1;s+=C(x,y,z,cols[i%3]);if(r()>.45){const f=["#e0527a","#f2c238","#f7f4ee","#a56bd1","#ea7b3c"][Math.floor(r()*5)];for(let k=0;k<3;k++)s+=C(x+(r()-.5)*z,y+(r()-.5)*z,.028,f)}}return s};
 function canopy(rad,seed,cols){
@@ -1113,6 +1121,7 @@ function art(it){
   for(let i=0;i<n;i++)for(let j=0;j<k;j++){const cx=x+.05+(i+.5)*(w-.1)/n,cy=y+.05+(j+.5)*(h-.1)/k,l=Math.min((w-.1)/n,(h-.1)/k)*.45;
    for(let a=0;a<5;a++)s+=`<ellipse cx="${cx+l*.5}" cy="${cy}" rx="${l*.55}" ry="${l*.28}" fill="${a%2?"#7cc254":"#4f9a37"}" transform="rotate(${a*72+i*37+j*19} ${cx} ${cy})"/>`}
   return s}
+ case"cypress":return canopy(m/2,it.id,["#1d4520","#28572a","#346a33","#467d40"])+C(0,0,m*.12,"#2a5a2a")+C(0,0,m*.05,"#4f3720");
  case"bush":case"lavender":case"rosemary":case"agave":return canopy(m/2,it.id,["#3d7430","#589640","#74b052","#a5cd6c"]);
  case"palm":{const r=rng(it.id);let s="";for(let i=0;i<11;i++){const a=i*32.7+r()*12,l=m/2*(.85+r()*.2);s+=`<g transform="rotate(${a})"><path d="M0 0Q${l*.45} ${-l*.28} ${l} ${l*.04}Q${l*.5} ${l*.12} 0 0Z" fill="${i%2?"#3f8a3c":"#5da64a"}"/><path d="M0 0Q${l*.5} ${-l*.08} ${l} ${l*.04}" fill="none" stroke="#2d6129" stroke-width=".02"/></g>`}return s+C(0,0,m*.09,"#8a6636")}
  case"planter":return R(x,y,w,h,"#9c5f44",.07)+R(x+.05,y+.05,w-.1,h-.1,tx("t-soil"),.04)+flowers(w,h,it.id,Math.round(w*h*30)+4);
@@ -1120,6 +1129,7 @@ function art(it){
  case"tap":return C(0,0,.2,"#bdb8ad")+C(0,0,.1,"#3f8fe0")+R(-.03,0,.06,.24,"#8d969d",.02);
  case"irrig":return C(0,0,.45,"none",`stroke="#7cc4f4" stroke-width=".03" stroke-dasharray=".08 .08"`)+C(0,0,.17,"#2f74c0")+C(0,0,.07,"#cfe8ff");
  case"socket":return R(-.15,-.15,.3,.3,"#eef2f5",.06,`stroke="#59636b" stroke-width=".03"`)+C(-.06,0,.03,"#333")+C(.06,0,.03,"#333");
+ case"lFlood":return R(-.18,-.12,.36,.24,"#3b3f44",.03)+R(-.13,-.07,.26,.14,"#ffe58a",.02);
  case"lPath":case"lSpot":case"lWall":case"lSolar":return C(0,0,.17,"#3b3f44")+C(0,0,.1,"#ffe58a")+C(0,0,.045,"#fffbe6");
  case"house":{let s=R(x,y,w,h,tx("t-tiles"))+R(x+.11,y+.11,w-.22,h-.22,"none",0,`stroke="#3f4245" stroke-width=".22"`);
   return s+`<text transform="rotate(${-(it.r||0)})" font-size="${Math.min(m*.22,1)}" font-family="Arial,sans-serif" text-anchor="middle" dominant-baseline="central" fill="#4a4d50">הבית</text>`}
@@ -1159,13 +1169,13 @@ function lineArt(id,L,seed,it){
 }
 function sideSegs(it,g){return it.sides.map(i=>{const a=g.pts[i],b=g.pts[(i+1)%g.pts.length];return a&&b?{a,L:g.sides[i],ang:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,i}:null}).filter(Boolean)}
 const TALL={poolC:0,poolF:0,perAlu:.5,perLook:.5,perWood:.5,sail:.5,kitchen:.16,kitchenR:.16,bbq:.15,taboon:.22,sofa:.1,dining:.12,lounger:.07,umbrella:.45,swing:.28,tramp:.14,playh:.45,shed:.42,tree:.6,olive:.6,palm:.75,bush:.16,lavender:.16,rosemary:.16,agave:.16,planter:.1,planterS:.1,lemon:.45,mandarin:.45};
-const HGT={house:3.2,shed:2.3,playh:1.8,tree:3.2,olive:3,palm:4,lemon:2.4,mandarin:2.4,bush:.9,lavender:.5,rosemary:.6,agave:.8,umbrella:2.4,perAlu:2.6,perLook:2.6,perWood:2.6,sail:2.6,kitchen:.95,kitchenR:.95,bbq:1,taboon:1.4,firepit:.4,sofa:.8,dining:.8,lounger:.4,swing:2,tramp:.8,fountain:1,jacuzzi:.8,stairs:.9,planter:.6,planterS:.4};
+const HGT={cypress:5.5,house:3.2,shed:2.3,playh:1.8,tree:3.2,olive:3,palm:4,lemon:2.4,mandarin:2.4,bush:.9,lavender:.5,rosemary:.6,agave:.8,umbrella:2.4,perAlu:2.6,perLook:2.6,perWood:2.6,sail:2.6,kitchen:.95,kitchenR:.95,bbq:1,taboon:1.4,firepit:.4,sofa:.8,dining:.8,lounger:.4,swing:2,tramp:.8,fountain:1,jacuzzi:.8,stairs:.9,planter:.6,planterS:.4};
 const hgt=it=>HGT[it.t]??(TY[it.t].cat==="הצללה"?2.6:.7);
 function shadow(it){
  const t=TY[it.t];if(t.shape==="f"||t.shape==="x"||t.shape==="p")return "";
  const H=hgt(it),ox=.12+H*.32,oy=.16+H*.42,w=it.w,h=it.h,f="#1a2410";
  let s;
- if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="olive"||it.t==="palm"||it.t==="bush"||it.t==="lavender"||it.t==="rosemary"||it.t==="agave"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
+ if(t.shape==="c"||it.t==="umbrella"||it.t==="tree"||it.t==="cypress"||it.t==="olive"||it.t==="palm"||it.t==="bush"||it.t==="lavender"||it.t==="rosemary"||it.t==="agave"||CITRUS[it.t])s=`<ellipse rx="${w*.5}" ry="${h*.36}" fill="${f}"/>`;
  else if(t.cat==="הצללה"){s="";if(it.t!=="sail")for(let i=-w/2;i<w/2;i+=.3)s+=R(i,-h/2,.09,h,f)}
  else s=R(-w/2,-h/2,w,h,f,.08);
  return `<g transform="translate(${it.x+ox} ${it.y+oy}) rotate(${it.r||0})" opacity="${H>2?.22:.26}" filter="url(#sunBlur)" pointer-events="none">${s}</g>`;
@@ -1179,7 +1189,7 @@ function layer(it){
  if(it.t.startsWith("curb"))return 3;
  if(t.cat==="גדרות"||it.t==="wall"||it.t==="door")return 7;
  if(t.cat==="הצללה")return 5;
- if(["tree","palm","umbrella"].includes(it.t)||CITRUS[it.t])return 6;
+ if(["tree","cypress","palm","umbrella"].includes(it.t)||CITRUS[it.t])return 6;
  if(t.shape==="p"||it.t==="lString")return 8;
  return 4;
 }
@@ -1359,6 +1369,8 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
  case"sail":{const a=[-w/2,-h/2,2.7],b=[w/2,-h/2,2.2],d=[w*.1,h/2,2.5];[a,b,d].forEach(q=>box(q[0],q[1],.09,.09,0,q[2],"#555b60"));B.poly([P3(...a),P3(...b),P3(...d)],"#e5d29a",.78,.2);return}
  case"tree":case"olive":group(()=>{const R0=m/2;cyl(0,0,Math.max(.09,m*.06),0,1.5,"#70502f");
   for(let i=0;i<34;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.68,z=1.35+r()*R0*1.25;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.15),greens[Math.min(3,Math.floor((z-1.35)/(R0*1.25)*4))])}});return;
+ case"cypress":group(()=>{const R0=m/2,H=5.3,dk=["#1d4520","#28572a","#346a33","#467d40"];cyl(0,0,Math.max(.05,m*.06),0,.6,"#5b3d22");
+  for(let i=0;i<56;i++){const z=.45+(i/56)*(H-.75)+r()*.15,t=1-(z-.45)/(H-.3),rad=R0*(.28+.72*Math.pow(Math.max(t,0),.55)),a=r()*6.283,q=r()*rad*.3;ball(Math.cos(a)*q,Math.sin(a)*q,z,rad*(.58+r()*.14),dk[Math.min(3,Math.floor(r()*2+(z/H)*2))])}});return;
  case"lemon":case"mandarin":group(()=>{const R0=m/2;cyl(0,0,Math.max(.05,m*.045),0,.9,"#7a5532");
   for(let i=0;i<30;i++){const a=r()*6.283,q=Math.sqrt(r())*R0*.62,z=.85+r()*R0*1.15;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(.24+r()*.14),greens[Math.min(3,Math.floor((z-.85)/(R0*1.15)*4))])}
   for(let i=0;i<22;i++){const a=i*2.4+r()*.6,q=R0*(.62+r()*.2),z=.85+r()*R0*1.1;ball(Math.cos(a)*q,Math.sin(a)*q,z,R0*(it.t==="lemon"?.07:.085),CITRUS[it.t],.25)}});return;
@@ -1395,6 +1407,7 @@ function solid(B,id,cx,cy,rot,w,h,seed,covered,it){
  case"shed":return gable(1.9,2.4,"#9aa38f","#5e6758");
  case"stairs":{const n=Math.max(2,Math.round(h/.3));for(let i=0;i<n;i++)box(0,-h/2+(i+.5)*h/n,w,h/n,0,(n-i)*.17,"#cdc8bd");return}
  case"lPath":case"lSolar":group(()=>{cyl(0,0,.05,0,.6,"#3b3f44");cyl(0,0,.11,.6,.72,"#ffe58a");cyl(0,0,.13,.72,.77,"#3b3f44")});return;
+ case"lFlood":group(()=>{box(0,0,.32,.1,2.2,2.42,"#2f3337");box(0,.06,.26,.02,2.24,2.38,"#ffe58a")});return;
  case"lSpot":group(()=>{cyl(0,0,.05,0,.2,"#3b3f44");ball(0,0,.26,.1,"#ffe58a",.1)});return;
  case"lWall":group(()=>{cyl(0,0,.04,0,1.7,"#3b3f44");box(0,0,.2,.14,1.7,1.95,"#ffe58a")});return;
  case"tap":group(()=>{cyl(0,0,.05,0,.7,"#8d969d");ball(0,0,.74,.09,"#3f8fe0",.1)});return;
@@ -1444,7 +1457,7 @@ function scene3d(p,g,v){
    else if(it.t==="jacuzzi"){const a=cam.pt(q.x,q.y,.76);s+=C(a[0],a[1],q.w*.55,tx("pglow"))}
    else if(it.t==="firepit"||it.t==="taboon")glow(q.x,q.y,it.t==="taboon"?.9:.45,1.7,.1);
    else if(it.t==="lString"){const n=Math.max(1,Math.ceil(q.w/.5)),a=q.r*D2R;for(let i=0;i<n;i++){const d=-q.w/2+(i+.5)*q.w/n;glow(q.x+Math.cos(a)*d,q.y+Math.sin(a)*d,2.45-.18*Math.abs(Math.sin((d+q.w/2)*Math.PI/2))-.06,.4,.05)}}
-   else if(isLight(it.t))glow(q.x,q.y,it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:1.7,.09);
+   else if(isLight(it.t))glow(q.x,q.y,it.t==="lFlood"?2.3:it.t==="lWall"?1.82:it.t==="lSpot"?.26:.66,it.t==="lSolar"?1:it.t==="lFlood"?2.1:1.7,.09);
   }));
  }
  if(show.labels&&g.pts.length>2){const fs=rad/17;g.pts.forEach((a,i)=>{const b=g.pts[(i+1)%g.pts.length],q=cam.pt((a[0]+b[0])/2,(a[1]+b[1])/2,0);if(g.sides[i])s+=`<text x="${q[0]}" y="${q[1]+fs*.9}" font-size="${fs}" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#1d2b1f" stroke="#fffdf7" stroke-width="${fs*.45}" stroke-linejoin="round" paint-order="stroke">${dec(g.sides[i])} מ׳</text>`})}
@@ -1659,6 +1672,7 @@ const A={
  extra:v=>{const e=P().extra;e[v]?delete e[v]:e[v]=1},
  newP:()=>{const p=newProject("גינה "+(Object.keys(store.list).length+1));store.list[p.id]=p;store.cur=p.id;hist=[];tab="area"},
  share:()=>{shareGarden()},
+ photo:()=>{const p=photoGarden();store.list[p.id]=p;store.cur=p.id;sel=null;hist=[];zoom=1;pan=[0,0];tab="show";show.mode="3d";show.az=15;show.el=30;scrollTo(0,0)},
  ours:()=>{const p=ourGarden();store.list[p.id]=p;store.cur=p.id;sel=null;hist=[]},
  dupP:()=>{const p=JSON.parse(JSON.stringify(P()));p.id=uid();p.name+=" (חלופה)";store.list[p.id]=p;store.cur=p.id;hist=[]},
  openP:v=>{store.cur=v;hist=[];sel=null;persist()},
@@ -1683,7 +1697,7 @@ document.addEventListener("click",e=>{
  if(TOASTS[a])toast(TOASTS[a]);
  render();
 });
-const TOASTS={dup:"האלמנט שוכפל",newP:"נוצר פרויקט חדש",dupP:"נוצרה חלופה לפרויקט",dupAny:"הפרויקט שוכפל",sample:"נטענה גינה לדוגמה",ours:"נוספה \"הגינה שלנו\"",shopAdd:"הפריט נוסף לרשימה",manAdd:"ההוצאה נוספה לתקציב",shopDel:"הפריט הוסר",manDel:"ההוצאה הוסרה",extra:"התקציב עודכן",copy:""};
+const TOASTS={dup:"האלמנט שוכפל",newP:"נוצר פרויקט חדש",dupP:"נוצרה חלופה לפרויקט",dupAny:"הפרויקט שוכפל",sample:"נטענה גינה לדוגמה",ours:"נוספה \"הגינה שלנו\"",photo:"נוספה \"הגינה שלנו כמו בתמונה\" כפרויקט חדש",shopAdd:"הפריט נוסף לרשימה",manAdd:"ההוצאה נוספה לתקציב",shopDel:"הפריט הוסר",manDel:"ההוצאה הוסרה",extra:"התקציב עודכן",copy:""};
 /* חיפוש חי: מעדכן רק את הרשימה כדי שהמקלדת לא תיסגר */
 document.addEventListener("input",e=>{
  if(e.target.id==="libsearch"){libQ=e.target.value;if(libQ)libCat="*";$("#libgrid").innerHTML=libList();return}
@@ -2436,7 +2450,7 @@ function homeView(){
 function projView(){
  const p=P(),all=projList();
  return pageHead("ניהול פרויקטים","הפרויקטים שלי",`${all.length} פרויקטים · שכפל פרויקט כדי להשוות חלופות, למשל "עם בריכה" מול "בלי בריכה".`,
-  `<button data-a="sample">${I("sparkle")}גינה לדוגמה</button><button data-a="ours">${I("home")}הגינה שלנו</button><button class="p" data-a="newP">${I("plus")}פרויקט חדש</button>`)
+  `<button data-a="sample">${I("sparkle")}גינה לדוגמה</button><button data-a="ours">${I("home")}הגינה שלנו</button><button data-a="photo">${I("sparkle")}הגינה שלנו כמו בתמונה</button><button class="p" data-a="newP">${I("plus")}פרויקט חדש</button>`)
  +`<div class="pgrid">${all.map(q=>{const t=thumb(q,"3d"),qp=progressOf(q),a=area0(q),est=totals(q,rows(q)).all;
   return `<article class="pcard ${q.id===p.id?"active":""}">
    <button class="pthumb" data-a="openGo" data-v="${q.id}" aria-label="פתח את ${esc(q.name)}">${t?`<img src="${t}" alt="" loading="lazy" decoding="async">`:`<span class="ph"><span>${I("area")}טרם נמדד שטח</span></span>`}<span class="badge s${qp.st}">${qp.label}</span>${q.id===p.id?`<span class="cur">פעיל</span>`:""}</button>
