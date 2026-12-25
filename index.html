@@ -630,6 +630,69 @@ summary{cursor:pointer}
 .adv div{flex:1;min-width:0}.adv b{display:block;font-size:.9rem}.adv small{display:block;color:var(--text-2);line-height:1.45;margin-top:2px}
 .adv-dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff}
 .adv.warn .adv-dot{background:#c98a2b}.adv.ok .adv-dot{background:#3f7a4a}.adv button{flex:none;font-size:.8rem;padding:4px 10px}
+/* ---------- הדמיה מציאותית ומסלול קל ---------- */
+.g3h{position:relative;width:100%;direction:ltr;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.g3h .g3c{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}.g3h .g3c:active{cursor:grabbing}
+.g3l{position:absolute;inset:0;pointer-events:none}.g3l svg{position:absolute;inset:0}
+.g3l span{position:absolute;transform:translate(-50%,-50%);font:700 12px/1 var(--font);color:#23443a;white-space:nowrap;direction:rtl}
+.g3l.night span{color:#d5e0dc}
+.g3l .tagp{background:#1f2f2a;color:#fff;padding:6px 9px;border-radius:8px;font-size:12px}
+.g3l.night .tagp{background:#f3efe4;color:#1f2f2a}
+.g3wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-2);font-weight:600;font-size:13.5px}
+.vstage.real{background:linear-gradient(180deg,#EEF0E8,#E2E6DB)}.vstage.real.night{background:linear-gradient(180deg,#1b272c,#10191d);border-color:#24343a}
+.vstage.real .g3h{height:calc(100vh - 300px);height:calc(100dvh - 300px);min-height:380px}
+@media (min-width:1024px){.vstage.real .g3h{height:calc(100dvh - var(--top-h) - 150px);min-height:480px}}
+.ez-hero{display:flex;align-items:center;gap:14px;width:100%;text-align:right;justify-content:flex-start;white-space:normal;padding:14px 16px;margin:0 0 14px;border-radius:var(--r-lg);border:1px solid var(--gold);background:linear-gradient(135deg,var(--forest),#24523f);color:var(--cream);box-shadow:var(--sh-2)}
+.ez-hero:hover{background:linear-gradient(135deg,var(--forest),#24523f);border-color:var(--gold-2)}
+.ez-hero .ez-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(205,184,134,.18);color:var(--gold-2)}
+.ez-hero b{display:block;font-family:var(--display);font-size:1.18rem;font-weight:700}.ez-hero small{display:block;font-weight:400;color:#D5DED5;font-size:13px}
+.ez-hero .go{margin-inline-start:auto;flex:none;color:var(--gold-2)}
+body[data-tab="easy"] .topbar,body[data-tab="easy"] .bnav,body[data-tab="easy"] .sidebar{display:none!important}
+body[data-tab="easy"] main{padding:0;max-width:none}body[data-tab="easy"] .workspace{margin:0!important;padding:0!important}
+body[data-tab="easy"] .app{display:block}
+.ez{--ezbg1:#EFF1EA;--ezbg2:#E1E6DB;--ezink:#173D32;--ezcard:#FFFEFB;--ezchip:#F1F3EC;--ezmut:#5C645D;height:100vh;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--ezbg1),var(--ezbg2));transition:background .4s;color:var(--ezink);overflow:hidden}
+.ez.night{--ezbg1:#1b272c;--ezbg2:#10191d;--ezink:#F1EEE4}
+.ez-top{display:flex;align-items:center;gap:10px;padding:10px 14px 0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;flex:none}
+.ez-top .icon-btn{background:transparent;border-color:transparent;color:var(--ezink);width:44px;min-height:44px}
+.ez-dots{flex:1;display:flex;justify-content:center;gap:6px}
+.ez-dots button,.ez-dots button:hover,.ez-dots button.on{min-height:0;border:0;border-radius:8px;background:transparent;padding:14px 2px;box-shadow:none}.ez-dots i{display:block;width:20px;height:5px;border-radius:9px;background:var(--ezink);opacity:.18;transition:opacity .2s,width .2s}
+.ez-dots button.done i{opacity:.45}.ez-dots button.on i{opacity:1;width:30px;background:var(--gold)}
+.ez-dots button:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.ez h1{flex:none;text-align:center;color:var(--ezink);font-size:27px;margin:4px 14px 0}
+.ez-view{flex:1;min-height:220px;position:relative}.ez-view .g3h{position:absolute;inset:0;height:100%}
+.ez-view>svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.ez-cost{position:absolute;bottom:8px;right:16px;font-size:12.5px;font-weight:700;color:var(--ezink);opacity:.85;pointer-events:none}
+.ez-day{position:absolute;top:8px;left:14px;display:flex;background:rgba(255,254,251,.92);border-radius:99px;padding:3px;box-shadow:var(--sh-2)}
+.ez-day button{border:0;background:transparent;border-radius:99px;min-height:38px;width:42px;padding:0;color:#5C645D}.ez-day button.on{background:var(--forest);color:var(--gold-2)}
+.ez-move{position:absolute;top:8px;right:14px;display:flex;gap:4px;align-items:center;background:var(--forest);color:var(--cream);border-radius:99px;padding:3px 6px 3px 3px;font-size:12.5px;font-weight:600;box-shadow:var(--sh-2);max-width:calc(100% - 130px)}
+.ez-move button{border:0;background:rgba(255,255,255,.14);color:var(--gold-2);border-radius:99px;min-height:38px;min-width:42px;padding:0 10px;font-size:12.5px}
+.ez-card{flex:none;background:var(--ezcard);color:#252C27;border-radius:22px;margin:0 12px;padding:14px 14px 12px;box-shadow:0 18px 44px -20px rgba(23,61,50,.45),0 3px 10px rgba(23,61,50,.07);width:min(560px,calc(100% - 24px));align-self:center}
+.ez-card h2{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:1.05rem;color:#173D32}
+.ez-card h2 b{width:26px;height:26px;border-radius:50%;background:#173D32;color:#fff;text-align:center;line-height:26px;font-size:.85rem;flex:none}
+.ez-card h2 small{margin-inline-start:auto;font-weight:500;color:#5C645D}
+.ez-lab{font-size:12.5px;font-weight:600;color:#5C645D;margin:8px 2px 5px}
+.ez-row{display:flex;gap:7px}
+.ez-row.sc{overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.ez-row.sc::-webkit-scrollbar{display:none}.ez-row.sc button{flex:none;padding-inline:16px}
+.ez-row button{flex:1 1 0;min-width:0;min-height:48px;border:0;border-radius:12px;background:var(--ezchip);color:#173D32;font-size:13.5px;font-weight:600;padding:4px 6px;white-space:normal;line-height:1.15;gap:6px}
+.ez-row button:hover{background:#E6EADF}.ez-row button.on{background:#173D32;color:#fff}
+.ez-row button i{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 1.5px rgba(255,255,255,.6)}
+.ez-sl{display:grid;grid-template-columns:52px 1fr 72px;align-items:center;gap:12px;min-height:46px;font-weight:600;font-size:14px}
+.ez-sl output{background:var(--ezchip);border-radius:9px;text-align:center;padding:6px 4px;font-weight:800;color:#173D32;font-variant-numeric:tabular-nums}
+.ez-sl input{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;height:44px;background:transparent;border:0;padding:0;margin:0;touch-action:pan-y;cursor:pointer;box-shadow:none!important}
+.ez-sl input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(to left,#173D32 var(--f,50%),#DDE2D6 var(--f,50%))}
+.ez-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#173D32;border:3px solid #fff;box-shadow:0 2px 8px rgba(23,61,50,.45)}
+.ez-sl input:active::-webkit-slider-thumb{box-shadow:0 0 0 9px rgba(182,154,97,.28)}
+.ez-sl input::-moz-range-track{height:6px;border-radius:9px;background:#DDE2D6}.ez-sl input::-moz-range-progress{height:6px;border-radius:9px;background:#173D32}
+.ez-sl input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#173D32;border:3px solid #fff}
+.ez-note{font-size:13px;color:#5C645D;margin:8px 2px 0}
+.ez-sum{display:flex;align-items:baseline;gap:8px;margin:10px 2px 0}.ez-sum b{font-family:var(--display);font-size:1.9rem;color:#173D32;font-variant-numeric:tabular-nums}.ez-sum small{color:#5C645D}
+.ez-list{max-height:118px;overflow:auto;margin:6px 0 0;padding:0;list-style:none;font-size:13px}.ez-list li{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-top:1px solid #ECE7DB}
+.ez-nav{flex:none;display:flex;gap:8px;padding:10px 12px calc(12px + var(--safe-b));width:min(584px,100%);align-self:center}
+.ez-nav button{min-height:52px;font-size:15.5px;border-radius:14px}.ez-nav .p{flex:1;background:#B69A61;border-color:#B69A61;color:#1B261F;font-weight:800}.ez-nav .p:hover{background:#CDB886}
+.ez.night .ez-nav button:not(.p){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#F1EEE4}
+@media (max-width:370px){.ez h1{font-size:23px}.ez-row button{font-size:12.5px}}
+@media (max-height:680px){.ez h1{font-size:20px;margin-top:0}.ez-row button{min-height:44px}.ez-list{max-height:76px}}
+@media (min-width:1024px){.ez-view{min-height:320px}}
 </style>
 </head>
 <body>
@@ -1292,9 +1355,10 @@ if(ui.mode==="2d")show.mode="2d";
 if(ui.night===true)show.night=true;
 if(ui.labels===false)show.labels=false;
 if(ui.studio===false)show.studio=false;
+if(ui.real===false)show.real=false;
 /* מראה סטודיו: במה כהה, בית בחתך, בסיס אבן, צללים רכים ותאורה חמה */
 let STV=false;const ST=()=>show.studio&&!THUMB;
-function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels,studio:show.studio});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
+function saveUi(){Object.assign(ui,{mode:show.mode,night:show.night,labels:show.labels,studio:show.studio,real:show.real!==false});try{localStorage.setItem("gardenUI",JSON.stringify(ui))}catch(e){}}
 function renderBox(p,g,pad){
  /* כולל גם פריטים שחורגים מגבול הגינה */
  const pts=g.pts.slice();p.items.forEach(i=>{if(i.sides||["f","x"].includes(TY[i.t].shape))return;const r=Math.max(i.w,i.h)/2;pts.push([i.x-r*.8,i.y-r*.8],[i.x+r*.8,i.y+r*.8])});
@@ -1527,7 +1591,15 @@ function showSvg(){
  if(show.mode==="3d")return scene3d(p,g,v);
  return {v,svg:scene(p,g,v,{labels:show.labels,night:show.night})};
 }
+async function exportReal(){
+ const box=$("#pngbox"),say=t=>box.innerHTML=`<p class="mute">${t}</p>`;
+ try{const c=G3D.snapshot();const blob=await new Promise(ok=>c.toBlob(ok,"image/png"));
+  if(dl){try{await dl.save({filename:"garden-plan.png",data:blob});say("התמונה נשלחה לשמירה.")}catch(e){say("השמירה לא בוצעה. אפשר לנסות שוב.")}}
+  else{say("לחץ לחיצה ארוכה על התמונה כדי לשמור:");const i=new Image();i.style.width="100%";i.src=c.toDataURL("image/png");box.appendChild(i)}
+ }catch(e){say("לא הצלחתי ליצור תמונה במכשיר הזה. אפשר לצלם מסך.")}
+}
 function exportPng(btn){
+ if(g3on())return exportReal();
  const {v,svg}=showSvg(),W=Math.round(v.w>=v.h?2200:2200*v.w/v.h),H=Math.round(W*v.h/v.w);
  const src=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${v.x} ${v.y} ${v.w} ${v.h}">${svg}</svg>`;
  const box=$("#pngbox"),say=t=>box.innerHTML=`<p class="mute">${t}</p>`;
@@ -1721,9 +1793,9 @@ const A={
  labels:()=>{show.labels=!show.labels},
  studio:()=>{show.studio=!show.studio;toast(show.studio?"מראה סטודיו":"מראה קלאסי")},
  view3d:()=>{show.mode="3d"},
-  turnL:()=>{show.az+=45},
-  turnR:()=>{show.az-=45},
-  tilt:()=>{show.el=show.el<50?55:show.el<65?72:36},
+  turnL:()=>{show.az+=45;if(g3on())G3D.glide({az:show.az})},
+  turnR:()=>{show.az-=45;if(g3on())G3D.glide({az:show.az})},
+  tilt:()=>{show.el=show.el<50?55:show.el<65?72:36;if(g3on())G3D.glide({el:show.el})},
  view2d:()=>{show.mode="2d"},
  sample:()=>{const p=sampleProject();store.list[p.id]=p;store.cur=p.id;hist=[];sel=null;zoom=1;pan=[0,0];tab="show";scrollTo(0,0)},
  vat:()=>{P().vatOn=!P().vatOn},
@@ -2455,9 +2527,9 @@ function I(n,cls){return `<svg class="i ${cls||""}" viewBox="0 0 24 24" fill="no
 
 /* מצב ממשק בלבד (לא נשמר בפרויקט) */
 let navMore=false,profOpen=false,pedit=null,confirmState=null,libCat="*",libQ="",libSort="rec",lastOv=null,prevTab=null;
-const TITLES={home:"לוח בקרה",proj:"פרויקטים",area:"מדידת שטח",plan:"מתכנן הגינה",show:"הדמיה",lib:"קטלוג צמחים וחומרים",cost:"תקציב",shop:"רשימת קניות"};
+const TITLES={home:"לוח בקרה",proj:"פרויקטים",area:"מדידת שטח",plan:"מתכנן הגינה",show:"הדמיה",easy:"מסלול קל",lib:"קטלוג צמחים וחומרים",cost:"תקציב",shop:"רשימת קניות"};
 const NAVS=[
- ["סביבת עבודה",[["home","home","לוח בקרה"],["proj","folder","פרויקטים"]]],
+ ["סביבת עבודה",[["home","home","לוח בקרה"],["easy","sparkle","מסלול קל"],["proj","folder","פרויקטים"]]],
  ["הפרויקט",[["area","ruler","מדידת שטח"],["plan","plan","מתכנן הגינה"],["show","cube","הדמיה"]]],
  ["משאבים",[["lib","leaf","קטלוג"],["cost","wallet","תקציב"],["shop","cart","רשימת קניות"]]]
 ];
@@ -2524,6 +2596,13 @@ function overlays(){
 }
 function ask(title,msg,a,v,done,yes){confirmState={title,msg,a,v,done,yes}}
 
+/* ---------- הדמיה מציאותית (garden3d.js) ---------- */
+const G3H={TY,layer,sideSegs,hgt,gq:1,
+ per:it=>{const o=oKind(it)==="per"?oOf(it):{};return {...o,colHex:o.col&&PCOL[o.col]?PCOL[o.col][1]:""}},
+ sofa:it=>sofaParts(it),
+ pool:it=>{const P=poolParts(it);return {...P,rail:P.o.rail&&P.d>0?poolRail(P):[],leds:P.o.lights&&P.d>0?poolLeds(P):[]}},
+ side:d=>dec(d.L)+" מ׳"};
+
 /* ---------- א. לוח בקרה ---------- */
 function homeView(){
  const p=P(),g=geometry(p),ready=g.ok&&g.area>0,pr=progressOf(p),s=totals(p,rows(p)),st=shopTotals(p),all=projList();
@@ -2538,6 +2617,7 @@ function homeView(){
  const budget=p.budget>0?p.budget:0,est=s.all,over=budget&&est>budget;
  return `<div class="dash-hello"><div><p class="eyebrow">${new Date().toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${greet()}, <em>ברוך הבא לסטודיו</em></h1><p class="mute">כל הפרויקטים, התכנון והתקציב במקום אחד.</p></div>
  <div class="ph-actions"><button class="p" data-a="newP">${I("plus")}פרויקט חדש</button><button data-a="tab" data-v="lib">${I("leaf")}קטלוג</button></div></div>
+ <button class="ez-hero" data-a="easy"><span class="ez-ic">${I("sparkle")}</span><span><b>גינה בשישה צעדים קלים</b><small>בוחרים, רואים מיד בהדמיה, ומקבלים אומדן</small></span><span class="go">${I("arrow")}</span></button>
  <div class="dash-top">
   <article class="feature ${img?"":"no-img"}">${img?`<img class="f-img" src="${img}" alt="הדמיה של ${esc(p.name)}" decoding="async">`:`<div class="f-ph">${I("leaf")}</div>`}
    <div class="f-body"><p class="eyebrow">הפרויקט האחרון</p><h2>${esc(p.name)}</h2>
@@ -2718,20 +2798,29 @@ function selBox(){
 function showView(){
  const p=P(),g=geometry(p),is3=show.mode==="3d";
  if(!p.items.length)return pageHead("הדמיה","תצוגת הגינה","")+`<div class="card empty"><div class="e-art">${I("cube")}</div><h2>אין עדיין מה להציג</h2><p class="mute">הוסף אלמנטים במתכנן הגינה כדי לראות הדמיה.</p><div class="row"><button class="p" data-a="tab" data-v="plan">${I("plan")}עבור למתכנן</button><button data-a="sample">${I("sparkle")}טען גינה לדוגמה</button></div></div>`;
- const {v,svg}=showSvg();
+ const rl=is3&&real3();if(rl)g3load();const {v,svg}=rl?{v:{x:0,y:0,w:1,h:1},svg:""}:showSvg();
  return `<div class="viz">
-  <div class="vstage ${show.night?"night":""} ${show.studio?"studio":""}">
-   <svg id="show" viewBox="${v.x} ${v.y} ${v.w} ${v.h}" role="img" aria-label="הדמיה של ${esc(p.name)}">${svg}</svg>
+  <div class="vstage ${show.night?"night":""} ${rl?"real":show.studio?"studio":""}">
+   ${rl?`<div id="g3host" class="g3h">${g3s<2?`<div class="g3wait">מכינים את ההדמיה…</div>`:""}</div>`:""}<svg id="show" ${rl?"hidden style=\"display:none\"":""} viewBox="${v.x} ${v.y} ${v.w} ${v.h}" role="img" aria-label="הדמיה של ${esc(p.name)}">${svg}</svg>
    <div class="vbar"><div class="seg"><button class="${is3?"on":""}" data-a="view3d">${I("cube")}מבט תלת־ממדי</button><button class="${is3?"":"on"}" data-a="view2d">${I("grid")}מבט על</button></div>
-    <div class="seg"><button class="${show.night?"":"on"}" data-a="day" aria-label="יום">${I("sun")}</button><button class="${show.night?"on":""}" data-a="night" aria-label="לילה">${I("moon")}</button><button class="${show.labels?"on":""}" data-a="labels" title="הצגת מידות" aria-pressed="${show.labels}">${I("ruler2")}</button><button class="${show.studio?"on":""}" data-a="studio" title="מראה סטודיו" aria-pressed="${show.studio}">${I("sparkle")}סטודיו</button></div></div>
+    <div class="seg"><button class="${show.night?"":"on"}" data-a="day" aria-label="יום">${I("sun")}</button><button class="${show.night?"on":""}" data-a="night" aria-label="לילה">${I("moon")}</button><button class="${show.labels?"on":""}" data-a="labels" title="הצגת מידות" aria-pressed="${show.labels}">${I("ruler2")}</button>${is3&&g3s>=0?`<button class="${rl?"on":""}" data-a="real" title="הדמיה מציאותית או מצוירת" aria-pressed="${rl}">${I("sparkle")}מציאותי</button>`:""}${rl?"":`<button class="${show.studio?"on":""}" data-a="studio" title="מראה סטודיו" aria-pressed="${show.studio}">סטודיו</button>`}</div></div>
    ${is3?`<div class="vtools"><button class="icon-btn" data-a="turnL" title="סובב שמאלה" aria-label="סובב שמאלה">${I("rotL")}</button><button class="icon-btn" data-a="turnR" title="סובב ימינה" aria-label="סובב ימינה">${I("rotate")}</button><button class="icon-btn" data-a="tilt" title="גובה מבט" aria-label="שנה גובה מבט">${I("tilt")}</button></div>`:""}
    <span class="vtag">${esc(p.name)} · ${dec(g.area)} מ״ר${is3?" · גרור לצדדים לסיבוב":""}</span>
   </div>
   <div class="vactions"><button data-a="tab" data-v="plan">${I("plan")}חזרה לתכנון</button><button class="p" data-a="png">${I("download")}ייצוא תמונה (PNG)</button><button class="btn-ghost" data-a="sample">${I("sparkle")}גינה לדוגמה</button></div>
   <div id="pngbox"></div>
-  <p class="disclaimer">ההדמיה היא איור וקטורי (SVG) המשורטט בהיטל אורתוגרפי עם גובה לכל אלמנט. זו אינה הדמיה פוטוריאליסטית או מנוע תלת־ממד בזמן אמת.</p>
+  <p class="disclaimer">${rl?"גוררים באצבע כדי להסתובב, ובשתי אצבעות מתקרבים. ההדמיה להמחשה בלבד; הבית והגובה של חלק מהפריטים משוערים.":"ההדמיה המצוירת היא איור להמחשה, עם גובה משוער לכל אלמנט."}</p>
  </div>`;
 }
+
+let showFor="";
+function showMount(){
+ if(!$("#g3host")||g3s!==2)return;const p=P(),g=geometry(p);
+ /* פרויקט שנפתח בפעם הראשונה מוצג מהצד הנוח שלו */
+ if(showFor!==p.id){if(showFor!==""||show.az===32)show.az=bestAz(p,g);show.el=31;showFor=p.id;G3D.V.zoom=1;G3D.V.pan=[0,0]}
+ g3put(p,{turned:V=>{show.az=V.az;show.el=V.el}},{az:show.az,el:show.el,night:show.night,labels:show.labels,minSide:.9,pad:.86});
+}
+const g3on=()=>tab==="show"&&show.mode==="3d"&&real3()&&g3s===2;
 
 /* ---------- ו. תקציב ---------- */
 function donut(parts,total){
@@ -2811,8 +2900,226 @@ function shopView(){
 /* ---------- מדידת שטח (עטיפה למסך הקיים) ---------- */
 function areaPage(){return pageHead("שלב 1 · מדידה","מדידת שטח הגינה","בחר שיטה: צלעות וכיוונים, משולשים לשטח עקום, או ציור באצבע. הכל מחושב אוטומטית.")+`<div class="area-layout">${areaView()}</div>`}
 
+/* ---------- הדמיה מציאותית: טעינה, חיבור למסך ומעבר חלק ---------- */
+/* 0 לא נטען, 1 נטען, 2 מוכן, -1 לא נתמך במכשיר */
+let g3s=0,g3sig="";
+const real3=()=>show.real!==false&&g3s>=0;
+function g3load(){
+ if(g3s)return;g3s=1;
+ const done=ok=>{g3s=ok?2:-1;if(ok)G3H.lost=()=>{g3s=-1;render()};if(tab==="show"||tab==="easy")render()};
+ const go=()=>{if(!G3D.supported())return done(false);G3D.ready({three:"three.min.js"}).then(()=>done(true),()=>done(false))};
+ if(window.G3D)return go();
+ const s=document.createElement("script");s.src="garden3d.js";s.onload=go;s.onerror=()=>done(false);document.head.appendChild(s);
+}
+/* זווית פתיחה: הבית מאחור, הגינה קרובה לצופה */
+function bestAz(p,g,off=30){const h=p.items.filter(i=>i.t==="house");if(!h.length||g.pts.length<3)return 32;const b=bbox(g.pts),A=h.reduce((s,i)=>s+i.w*i.h,0),hx=h.reduce((s,i)=>s+i.x*i.w*i.h,0)/A,hy=h.reduce((s,i)=>s+i.y*i.w*i.h,0)/A;return Math.round(Math.atan2(b.x+b.w/2-hx,b.y+b.h/2-hy)/D2R+off)}
+function g3put(p,hook,view){
+ const el=$("#g3host");if(!el||g3s!==2)return;
+ Object.assign(G3H,{tap:null,dragId:null,dragTo:null,dragEnd:null,turned:null,overlay:null,gq:1},hook);
+ const g=geometry(p),sig=JSON.stringify([p.items,g.pts]);
+ G3D.mount(el);
+ if(sig!==g3sig){G3D.setProject(p,g,G3H);g3sig=sig}
+ G3D.view(view);
+}
+
+/* ---------- מסלול קל: גינה בשישה צעדים, ההדמיה למעלה וכרטיס אחד למטה ---------- */
+/* הבחירות נשמרות בנפרד (gardenEasy). שום פרויקט קיים לא משתנה; בסיום נוסף פרויקט חדש */
+const EZ0=()=>({src:"rect",w:10,l:9,v:{},mv:{},step:0});
+let ez=null,ezSel=null,ezP=null,ezAz=null,ezMsg={},ezSize="";
+try{const e=JSON.parse(localStorage.getItem("gardenEasy"));if(e&&e.v&&typeof e.step==="number")ez=Object.assign(EZ0(),e)}catch(e){}
+const ezStore=()=>{try{localStorage.setItem("gardenEasy",JSON.stringify(ez))}catch(e){}};
+const EZR={ /* ערכי פתיחה לחצר מלבנית חדשה */
+ floor:"deckPine",fsize:"m",shade:"none",seat:"sofa",water:"none",wsize:"m",green:"mid",extra:"",light:"path"};
+const EZO={
+ floor:[["deckPine","דק עץ","#c99a5f"],["deckSyn","דק סינטטי","#8d7159"],["tiles","אריחים","#a9acac"],["paving","אבן","#cbb79b"]],
+ fsize:[["s","קטנה"],["m","בינונית"],["l","גדולה"]],
+ seat:[["sofa","ספות"],["dining","פינת אוכל"],["both","גם וגם"],["none","בלי"]],
+ shade:[["perWood","פרגולת עץ","#b17c45"],["perAlu","אלומיניום","#59626a"],["umbrella","שמשייה","#efe7d3"],["none","בלי"]],
+ water:[["none","בלי"],["poolF","בתוך הקרקע"],["poolA","מעל הקרקע"],["jacuzzi","ג׳קוזי"]],
+ wsize:[["s","\u20663×2\u2069"],["m","\u20664.5×2\u2069"],["l","\u20666×3\u2069"]],
+ green:[["none","בלי"],["low","מעט"],["mid","מאוזן"],["high","שופע"]],
+ extra:[["kitchen","מטבח"],["firepit","מדורה"],["lounger","שיזוף"]],
+ light:[["none","בלי"],["solar","סולארי"],["path","עמודונים"],["string","שרשרת"]]};
+const EZT=[["איזו חצר מתכננים?","החצר שלי"],["איפה עומדים ויושבים?","המרפסת שלי"],["יושבים בצל","ישיבה וצל"],["רוצים בריכה?","המים שלי"],["ירוק ועוד משהו קטן","צמחים ותוספות"],["ככה זה נראה בערב","האור והעלות"]];
+/* לאיזה תפקיד שייך כל פריט */
+const EZK={floor:["deckPine","deckSyn","deckIpe","tiles","paving"],shade:["perWood","perAlu","perLook","sail","umbrella"],seat:["sofa","dining"],water:["poolC","poolF","poolA","jacuzzi"],
+ extra:["kitchen","kitchenR","firepit","lounger"],green:["tree","olive","palm","lemon","mandarin","cypress","bush","lavender","rosemary","agave","planter","planterS"],light:["lPath","lSolar","lSpot","lFlood","lString"]};
+const ezRole=t=>Object.keys(EZK).find(k=>EZK[k].includes(t));
+/* מלבן מסובב: פינות, חיתוך והכלה */
+const obb=(i,m=0)=>{const a=(i.r||0)*D2R,c=Math.cos(a),s=Math.sin(a);return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const x=u*(i.w/2+m),y=v*(i.h/2+m);return [i.x+x*c-y*s,i.y+x*s+y*c]})};
+function hitO(A,B){for(const P2 of [A,B])for(let i=0;i<2;i++){const nx=P2[i+1][1]-P2[i][1],ny=P2[i][0]-P2[i+1][0],q=S=>{const d=S.map(p=>p[0]*nx+p[1]*ny);return [Math.min(...d),Math.max(...d)]},[a,b]=q(A),[c,e]=q(B);if(b<=c+1e-6||e<=a+1e-6)return false}return true}
+const segHit=(a,b,c,d)=>{const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};
+const inside=(Q,pts)=>Q.every(q=>inPoly(q[0],q[1],pts))&&!Q.some((q,i)=>pts.some((p,j)=>segHit(q,Q[(i+1)%4],p,pts[(j+1)%pts.length])));
+const segDist=(x,y,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)};
+const edgeDist=(x,y,pts)=>Math.min(...pts.map((a,i)=>segDist(x,y,a,pts[(i+1)%pts.length])));
+function ezRect(e){ /* חצר מלבנית: הבית בראש, קיר משמאל. בית וקיר קיימים ולכן לא נספרים בעלות */
+ const p=newProject("הגינה שלי בקלות");p.sides=[[e.w,0],[e.l,90],[e.w,180],[e.l,270]];p.auto=true;
+ p.items=[{id:"ezgrass",t:"grass",x:e.w/2,y:e.l/2,w:0,h:0,r:0},{id:"ezhouse",t:"house",x:e.w/2,y:-2.35,w:e.w,h:4.5,r:0},{id:"ezwall",t:"wall",x:.02,y:e.l/2,w:e.l,h:.18,r:90}];
+ return p;
+}
+const ezVal=k=>ez.v[k]!==undefined?ez.v[k]:ez.src==="rect"?EZR[k]:undefined;
+/* מצב נוכחי של תפקיד לפי מה שיש בפועל בגינה, כדי לסמן את הכפתור הנכון */
+function ezNow(k){if(k==="wsize"&&ezP&&ezP.items.some(i=>i.id==="ezwater"))return ezSize;const v=ezVal(k);if(v!==undefined)return v;const L=ezP?ezP.items:[],has=t=>L.some(i=>i.t===t);
+ if(k==="seat")return has("sofa")?(has("dining")?"both":"sofa"):has("dining")?"dining":"none";
+ if(k==="extra")return EZO.extra.map(o=>o[0]).filter(t=>has(t)||(t==="kitchen"&&has("kitchenR"))).join();
+ if(k==="light")return has("lSolar")?"solar":has("lPath")?"path":has("lString")?"string":"none";
+ if(k==="green"){const n=L.filter(i=>ezRole(i.t)==="green").length;return !n?"none":n<5?"low":n<11?"mid":"high"}
+ const f=L.find(i=>EZK[k]&&EZK[k].includes(i.t));return f?(f.t==="deckIpe"?"deckPine":f.t==="perLook"?"perWood":f.t==="poolC"?"poolF":f.t):"none"}
+function ezBuild(){
+ let src=ez.src!=="rect"&&store.list[ez.src];if(ez.src!=="rect"&&!src){ez.src="rect";ez.mv={}}
+ const p=src?JSON.parse(JSON.stringify(src)):ezRect(ez),g=geometry(p),pts=g.pts,own=!!src;ezMsg={};
+ if(pts.length<3)return p;
+ const drop=f=>{p.items=p.items.filter(i=>!f(i))},of=k=>p.items.filter(i=>EZK[k].includes(i.t)),houses=p.items.filter(i=>i.t==="house"),b=bbox(pts);
+ const add=(id,t,x,y,w,h,r,ex)=>{const it=Object.assign({id:"ez"+id,t,x:r2(x),y:r2(y),w:r2(w),h:r2(h),r:Math.round(((r||0)%360+360)%360*10)/10},ex);p.items.push(it);return it};
+ const angs=[...new Set([0,90,...pts.flatMap((a,i)=>{const c=pts[(i+1)%pts.length],L=g.sides[i];if(L<2)return [];const t=Math.round(Math.atan2(c[1]-a[1],c[0]-a[0])/D2R);return [((t%180)+180)%180,((t+90)%180+180)%180]})])].slice(0,10);
+ const hDist=(x,y)=>houses.length?Math.min(...houses.map(h=>{const c=Math.cos(-(h.r||0)*D2R),s=Math.sin(-(h.r||0)*D2R),dx=x-h.x,dy=y-h.y,u=Math.abs(dx*c-dy*s)-h.w/2,v=Math.abs(dx*s+dy*c)-h.h/2;return Math.hypot(Math.max(u,0),Math.max(v,0))})):y-b.y;
+ /* מה תופס מקום על הקרקע */
+ const solidOf=not=>p.items.filter(i=>!i.sides&&!not(i)&&!["f","x","p"].includes(TY[i.t].shape)&&(TY[i.t].shape!=="l"||i.t==="wall"));
+ const floorQ=()=>of("floor").map(i=>obb(i));
+ const okOn=(Q,where)=>{if(where==="floor"){const F=of("floor");const S=[...Q,...Q.map((q,i)=>[(q[0]+Q[(i+1)%4][0])/2,(q[1]+Q[(i+1)%4][1])/2]),[(Q[0][0]+Q[2][0])/2,(Q[0][1]+Q[2][1])/2]];return S.every(q=>F.some(f=>inItem(q[0],q[1],{...f,w:f.w+.04,h:f.h+.04})))}return inside(Q,pts)};
+ /* חיפוש מקום: עוברים על רשת ועל הזוויות של הגינה ובוחרים את הציון הטוב ביותר */
+ const find=(w,h,o)=>{const where=o.on||"lawn",A=o.angs||angs,st=Math.max(.25,Math.min(.5,Math.sqrt(b.w*b.h)/26));let bx=b;if(where==="floor"){const c=floorQ().flat();if(!c.length)return null;bx=bbox(c)}
+  const block=solidOf(o.free||(()=>false)).map(i=>obb(i,o.gap??.25));let best=null;
+  for(let x=bx.x+.2;x<bx.x+bx.w;x+=st)for(let y=bx.y+.2;y<bx.y+bx.h;y+=st)for(const r of A){const it={x,y,w:w+2*(o.pad||0),h:h+2*(o.pad||0),r},Q=obb(it);if(!okOn(Q,where))continue;if(block.some(k=>hitO(k,Q)))continue;const sc=o.score(x,y,r,Q);if(sc!=null&&(!best||sc>best.sc))best={x,y,r,sc}}
+  return best};
+ const V=k=>own&&ez.v[k]===undefined?undefined:ezVal(k);
+ /* 1. מרפסת */
+ const fl=V("floor"),fs=V("fsize")||"m";
+ if(fl!==undefined){
+  const F=of("floor");if(F.length&&own&&ez.v.fsize===undefined)F.forEach(i=>i.t=fl);
+  else{const S={s:[3.6,2.8],m:[5,3.6],l:[7,4.2]}[fs];drop(i=>EZK.floor.includes(i.t));
+   if(!own){const w=Math.min(ez.w-.5,Math.max(S[0],ez.w*{s:.38,m:.52,l:.74}[fs])),h=Math.min(ez.l*.62,S[1]);add("floor",fl,ez.w-w/2-.35,h/2+.02,w,h,0)}
+   else if(F.length){const m=F.reduce((a,i)=>i.w*i.h>a.w*a.h?i:a),k={s:.75,m:1,l:1.25}[fs];F.forEach(i=>p.items.push({...i,t:fl}));const it=p.items.find(i=>i.id===m.id);const dy=it.h*(k-1)/2;it.h=r2(it.h*k);const c=houses.length&&hDist(it.x,it.y-it.h)<hDist(it.x,it.y+it.h)?1:-1;it.x=r2(it.x-Math.sin((it.r||0)*D2R)*dy*c);it.y=r2(it.y+Math.cos((it.r||0)*D2R)*dy*c)}
+   else{let q=null,sz=S;for(const k of [1,.85,.7,.55]){sz=S.map(v=>v*k);q=find(sz[0],sz[1],{gap:.02,free:i=>i.t!=="house"&&i.t!=="shed",score:(x,y)=>-hDist(x,y)});if(q)break}if(q)add("floor",fl,q.x,q.y,sz[0],sz[1],q.r)}}
+ }
+ const F0=of("floor").sort((a,c)=>c.w*c.h-a.w*a.h)[0],anchor=F0?[F0.x,F0.y]:houses.length?[houses[0].x,houses[0].y+houses[0].h/2]:[b.x+b.w/2,b.y];
+ const nearFloor=(x,y)=>-Math.hypot(x-anchor[0],y-anchor[1]);
+ /* 2. צל: פרגולה חדשה מחליפה את הקיימת באותו מקום */
+ const sh=V("shade");let umb=false;
+ if(sh!==undefined){const S=of("shade"),per=S.find(i=>i.t.startsWith("per"));
+  if(sh==="none")drop(i=>EZK.shade.includes(i.t));
+  else if(sh==="umbrella"){drop(i=>EZK.shade.includes(i.t));umb=true}
+  else if(per){S.forEach(i=>{if(i!==per)drop(k=>k===i)});per.t=sh}
+  else{drop(i=>EZK.shade.includes(i.t));if(F0){const w=Math.min(F0.w-.1,4.6),h=Math.min(F0.h-.1,3.5),k=F0.w-w>1.6?-1:0,a=(F0.r||0)*D2R,ux=k*(F0.w-w)/2;add("shade",sh,F0.x+ux*Math.cos(a),F0.y+ux*Math.sin(a),w,h,F0.r||0)}else{const q=find(4,3,{gap:.05,free:i=>EZK.seat.includes(i.t),score:nearFloor});if(q)add("shade",sh,q.x,q.y,4,3,q.r);else ezMsg.shade="אין כאן מקום לפרגולה"}}}
+ /* 3. ישיבה */
+ const se=V("seat"),roof=()=>p.items.find(i=>i.t.startsWith("per")),free0=i=>EZK.floor.includes(i.t)||EZK.shade.includes(i.t)||SURF[i.t]||i.t==="step";
+ const put=(id,t,w,h)=>{const R0=roof(),sc=(x,y,r)=>(R0&&inItem(x,y,R0)?6:0)-hDist(x,y)*.35-Math.hypot(x-anchor[0],y-anchor[1])*.15-((r%90)?1:0)-(t==="sofa"&&r!==(F0?F0.r||0:0)?.6:0);let q=null,k=1;for(k of [1,.88]){q=find(w*k,h*k,{on:"floor",gap:.12,free:free0,angs:F0?[F0.r||0,((F0.r||0)+90)%180]:undefined,score:sc});if(q)break}if(!q){k=1;q=find(w,h,{gap:.3,free:i=>false,score:nearFloor})}if(q)return add(id,t,q.x,q.y,w*k,h*k,q.r);ezMsg.seat="אין מספיק מקום לשתי הפינות"};
+ if(se!==undefined){const so=p.items.find(i=>i.t==="sofa"),di=p.items.find(i=>i.t==="dining");
+  if(se==="none"||se==="dining")drop(i=>i.t==="sofa");if(se==="none"||se==="sofa")drop(i=>i.t==="dining");
+  if((se==="sofa"||se==="both")&&!so)put("sofa","sofa",2.7,2.1);if((se==="dining"||se==="both")&&!di)put("dining","dining",2.4,1.7)}
+ if(umb){const s=p.items.find(i=>i.t==="dining")||p.items.find(i=>i.t==="sofa");const c=s?[s.x,s.y]:anchor;add("shade","umbrella",c[0],c[1],2.7,2.7,0)}
+ /* 4. בריכה: מנסים את הגודל שנבחר, ואם אין מקום יורדים בגודל ואומרים */
+ const wa=V("water");
+ if(wa!==undefined||(own&&ez.v.wsize!==undefined)){const kind=wa===undefined?(of("water")[0]||{}).t:wa;drop(i=>EZK.water.includes(i.t));
+  if(kind&&kind!=="none"){const Z={s:[3,2],m:[4.5,2],l:[6,3]},ord=["l","m","s"],want=V("wsize")||"m";let done=false;
+   for(const z of ord.slice(ord.indexOf(want))){for(const d of kind==="poolA"?[.9,.6,.3]:[0]){const [w,h]=kind==="jacuzzi"?[2.1,2.1]:[Z[z][0]+2*d,Z[z][1]+2*d],ex=kind==="poolA"&&d?1:0;
+     const q=find(w,h+ex,{gap:.35,pad:kind==="poolF"?.35:.15,score:(x,y,r,Q)=>Math.min(1.6,Math.min(...Q.map(c=>edgeDist(c[0],c[1],pts))))*1.6-Math.hypot(x-anchor[0],y-anchor[1])*.12-Math.hypot(x-b.x-b.w/2,y-b.y-b.h/2)*.1});
+     if(!q)continue;let {x,y,r}=q;if(ex){/* המדרגות פונות אל המרפסת */const a=r*D2R,f=k=>[x-Math.sin(a)*-k*.5,y+Math.cos(a)*-k*.5];const s1=[x-Math.sin(a)*2,y+Math.cos(a)*2],s2=[x+Math.sin(a)*2,y-Math.cos(a)*2],D=s=>Math.hypot(s[0]-anchor[0],s[1]-anchor[1]);if(D(s2)<D(s1)){x+=-Math.sin(a)*.5;y+=Math.cos(a)*.5;r+=180}else{x-=-Math.sin(a)*.5;y-=Math.cos(a)*.5}}
+     ezSize=z;add("water",kind,x,y,w,h,r,kind==="poolA"?{opt:{shape:"rect",deck:String(d),wood:"syn",kind:"frame",steps:d>0,rail:false,lights:true}}:undefined);done=true;if(z!==want&&kind!=="jacuzzi")ezMsg.water="הגודל שבחרת לא נכנס, אז שמתי "+EZO.wsize.find(o=>o[0]===z)[1]+" מ׳";break}if(done||kind==="jacuzzi")break}
+   if(!done)ezMsg.water="אין מספיק מקום פנוי כאן. אפשר להקטין את המרפסת"}}
+ /* 5. תוספות */
+ const ex=V("extra");
+ if(ex!==undefined){const on=ex.split(",");drop(i=>(i.t==="kitchen"||i.t==="kitchenR")&&!on.includes("kitchen")||i.t==="firepit"&&!on.includes("firepit")||i.t==="lounger"&&!on.includes("lounger"));
+  if(on.includes("kitchen")&&!p.items.some(i=>i.t.startsWith("kitchen"))){let q=null;for(const w of [2.3,1.5]){q=find(w,.7,{on:"floor",gap:.08,free:free0,angs:F0?[F0.r||0,((F0.r||0)+90)%360,((F0.r||0)+270)%360]:undefined,score:(x,y,r)=>-hDist(x,y)*2+(r===(F0&&F0.r||0)?.7:0)+Math.hypot(x-anchor[0],y-anchor[1])*.2})||find(w,.7,{gap:.2,score:(x,y)=>-hDist(x,y)});if(q){add("kitchen","kitchen",q.x,q.y,w,.7,q.r,{kit:{top:"granite",front:"wood",m:w>2?[{k:"sink",w:.6},{k:"cab",w:.8},{k:"grill",w:.9}]:[{k:"sink",w:.6},{k:"grill",w:.9}]}});break}}if(!q)ezMsg.extra="אין מקום למטבח"}
+  if(on.includes("firepit")&&!p.items.some(i=>i.t==="firepit")){const q=find(1.2,1.2,{gap:.7,pad:.3,angs:[0],score:(x,y)=>Math.min(hDist(x,y),3)*2-Math.hypot(x-anchor[0],y-anchor[1])*.2+Math.min(edgeDist(x,y,pts),1.6)});if(q)add("fire","firepit",q.x,q.y,1.2,1.2,0);else ezMsg.extra="אין מקום בטוח למדורה"}
+  if(on.includes("lounger")&&!p.items.some(i=>i.t==="lounger")){const w0=of("water")[0];const q=find(1.9,2,{gap:.2,score:(x,y)=>w0?-Math.hypot(x-w0.x,y-w0.y):nearFloor(x,y)-(edgeDist(x,y,pts)<1?.5:0)});if(q){const a=q.r*D2R;[-1,1].forEach((k,i)=>add("lg"+i,"lounger",q.x+Math.cos(a)*k*.5,q.y+Math.sin(a)*k*.5,.7,1.95,q.r))}else ezMsg.extra="אין מקום למיטות שיזוף"}}
+ /* הזזות שנעשו באצבע */
+ for(const id in ez.mv){const it=p.items.find(i=>i.id===id);if(it)Object.assign(it,ez.mv[id])}
+ /* 6. צמחים לאורך הגבולות, רק היכן שפנוי */
+ const gr=V("green"),spots=(n,mrg,gap,size)=>{const out=[];const R=rng("spots"+n+mrg);pts.forEach((a,i)=>{const c=pts[(i+1)%pts.length],L=g.sides[i];if(L<1.2)return;const nx=-(c[1]-a[1])/L,ny=(c[0]-a[0])/L,k=Math.floor(L/gap);for(let j=0;j<k;j++){const t=(j+.5)/k;for(const s of [1,-1]){const x=a[0]+(c[0]-a[0])*t+nx*s*mrg,y=a[1]+(c[1]-a[1])*t+ny*s*mrg;if(inPoly(x,y,pts))out.push([x,y,R()])}}});
+  return out.filter(([x,y])=>{const Q=obb({x,y,w:size,h:size,r:0});return hDist(x,y)>size*.55&&!solidOf(i=>i.t==="umbrella").some(k=>hitO(obb(k,.1),Q))}).sort((u,v)=>u[2]-v[2])};
+ const plant=(list,n,ts,sz,pre,far)=>{let k=0;for(const [x,y] of list){if(k>=n)break;const t=ts[k%ts.length],s=sz||TY[t].w;if(p.items.some(i=>i.id.startsWith("ezg")&&Math.hypot(i.x-x,i.y-y)<far))continue;if(solidOf(i=>i.t==="umbrella").some(q=>hitO(obb(q,.05),obb({x,y,w:Math.min(s,1.1),h:Math.min(s,1.1),r:0}))))continue;add(pre+k,t,x,y,s,s,0);k++}return k};
+ if(gr!==undefined){drop(i=>EZK.green.includes(i.t));const q={none:[0,0,0],low:[1,4,0],mid:[2,8,3],high:[4,15,7]}[gr]||[0,0,0],big=Math.max(1,Math.min(1.6,g.area/60));
+  plant(spots("t",1,2.4,1.1).filter(q=>hDist(q[0],q[1])>1.8&&(gr==="high"||hDist(q[0],q[1])<Math.max(3.5,(b.w+b.h)/2*.6))&&!of("floor").some(f=>inItem(q[0],q[1],{...f,w:f.w+2.8,h:f.h+2.8}))).sort((u,v)=>hDist(u[0],u[1])+u[2]*2-hDist(v[0],v[1])-v[2]*2),Math.round(q[0]*big),["olive","lemon","palm","tree"],0,"gt",2.6);plant(spots("b",.5,.95,.7),Math.round(q[1]*big),["bush","lavender","bush","rosemary"],.75,"gb",.85);
+  if(q[2]&&F0){const Q=obb(F0,-.3);Q.filter(c=>hDist(c[0],c[1])>.35).slice(0,2).forEach((c,i)=>{if(!solidOf(k=>free0(k)).some(k=>hitO(obb(k,.05),obb({x:c[0],y:c[1],w:.5,h:.5,r:0}))))add("gp"+i,"planter",c[0],c[1],.9,.38,F0.r||0)})}}
+ /* 7. תאורה */
+ const li=V("light");
+ if(li!==undefined){drop(i=>EZK.light.includes(i.t));if(li==="solar"||li==="path"){const s=spots("l",gr==="none"||(own&&gr===undefined)?.4:1.02,li==="solar"?1.6:2.4,.16);s.slice(0,li==="solar"?18:12).forEach(([x,y],i)=>add("l"+i,li==="solar"?"lSolar":"lPath",x,y,.3,.3,0))}
+  if(li==="string"){const r=roof();if(r)r.opt={...oOf(r),lights:true};const f=F0||{x:anchor[0],y:anchor[1]+1.5,w:4,h:3,r:0},a=(f.r||0)*D2R,d=f.h/2-.1;if(!r)[-1,1].forEach((k,i)=>add("ls"+i,"lString",f.x-Math.sin(a)*d*k,f.y+Math.cos(a)*d*k,f.w-.2,.08,f.r||0));else add("ls0","lString",f.x-Math.sin(a)*d,f.y+Math.cos(a)*d,f.w-.2,.08,f.r||0)}}
+ return p;
+}
+function ezEnter(from){
+ const id=from||store.cur,q=store.list[id];
+ if(!ez||(from&&ez.src!==from))ez=Object.assign(EZ0(),q&&area0(q)>0&&q.items.length?{src:id}:{});
+ ez.step=0;ezSel=null;ezAz=null;ezStore();
+}
+const EZSTEP=[[0,31,1],[-6,33,1.12],[-10,30,1.18],[4,36,1.05],[8,32,1],[0,28,1]];
+function ezView(){
+ const s=ez.step,n=EZT.length;ezP=ezBuild();const p=ezP,g=geometry(p),night=ez.night!=null?ez.night:s===5,r=rows(p),t=totals(p,r),src=ez.src!=="rect"&&store.list[ez.src],was=src?totals(src,rows(src)).all:0,add=t.all-was;
+ const row=(k,multi,sub)=>{const now=ezNow(k);return `<div class="ez-row">${EZO[k].map(([v,name,col])=>{const on=multi?now.split(",").includes(v):now===v;return `<button class="${on?"on":""}" aria-pressed="${on}" data-a="ezSet" data-v="${k}:${v}">${col?`<i style="background:${col}"></i>`:""}${name}</button>`}).join("")}</div>`};
+ const lab=x=>`<div class="ez-lab">${x}</div>`,note=k=>ezMsg[k]?`<p class="ez-note">${ezMsg[k]}</p>`:"";let body="",side="";
+ if(s===0){const L=projList().filter(q=>area0(q)>0&&q.items.length&&!q.ez);const cur=store.list[store.cur];L.sort((a,b)=>(b===cur)-(a===cur));
+  body=`<div class="ez-row sc"><button class="${ez.src==="rect"?"on":""}" data-a="ezSrc" data-v="rect">חצר חדשה</button>${L.map(q=>`<button class="${ez.src===q.id?"on":""}" data-a="ezSrc" data-v="${q.id}">${esc(q.name)}</button>`).join("")}</div>`
+   +(ez.src==="rect"?["w","l"].map(k=>`<label class="ez-sl" style="margin:${k==="w"?8:0}px 0 0"><span>${k==="w"?"רוחב":"אורך"}</span><input type="range" min="4" max="20" step="0.5" value="${ez[k]}" data-ez="${k}" style="--f:${(ez[k]-4)/16*100}%"><output id="ez_${k}">${dec(ez[k])} מ׳</output></label>`).join(""):`<p class="ez-note">${dec(g.area)} מ״ר, בצורה ובמידות שמדדת. הפרויקט המקורי לא ישתנה.</p>`);side=dec(g.area)+" מ״ר"}
+ if(s===1)body=row("floor")+lab("גודל")+`<div class="ez-row">${EZO.fsize.map(([v,nm])=>{const on=(ez.v.fsize||(ez.src==="rect"?"m":""))===v;return `<button class="${on?"on":""}" data-a="ezSet" data-v="fsize:${v}">${nm}</button>`}).join("")}</div>`;
+ if(s===2)body=lab("איפה יושבים")+row("seat")+lab("מה מעל")+row("shade")+note("seat")+note("shade");
+ if(s===3){const w=ezNow("water");body=row("water")+(w==="poolF"||w==="poolA"?lab("גודל במטרים")+row("wsize"):"")+note("water")}
+ if(s===4)body=lab("צמחים")+row("green")+lab("אפשר לבחור כמה")+row("extra",true)+note("extra");
+ if(s===5){body=row("light")+`<div class="ez-sum">${src?`<small>${add<0?"פחות":"תוספת"}</small><b>${money(Math.abs(add))}</b><small>על מה שכבר תוכנן. הכל יחד: ${money(t.all)}</small>`:`<small>אומדן</small><b>${money(t.all)}</b><small>כולל ${p.cont}% רזרבה</small>`}</div>`+(ez.open?`<ul class="ez-list">${r.slice().sort((a,b)=>b.total-a.total).map(x=>`<li><span>${x.t.name} · ${dec(x.qty)} ${x.t.unit}</span><b>${money(x.total)}</b></li>`).join("")}</ul>`:"")}
+ const sel=ezSel&&p.items.find(i=>i.id===ezSel);
+ const title=s===5&&!night?"הגינה שלך מוכנה":EZT[s][0];
+ return `<div class="ez ${night?"night":""}">
+  <div class="ez-top"><button class="icon-btn" data-a="ezExit" aria-label="סגירה">${I("close")}</button><div class="ez-dots" role="tablist">${EZT.map((x,i)=>`<button class="${i===s?"on":i<s?"done":""}" data-a="ezGo" data-v="${i}" aria-label="צעד ${i+1}: ${x[1]}"><i></i></button>`).join("")}</div><button class="icon-btn" data-a="ezReset" aria-label="להתחיל מחדש" title="להתחיל מחדש">${I("rotL")}</button></div>
+  <h1>${title}</h1>
+  <div class="ez-view">${ezStage(p,g,night)}
+   <div class="ez-day"><button class="${night?"":"on"}" data-a="ezDay" aria-label="יום">${I("sun")}</button><button class="${night?"on":""}" data-a="ezNight" aria-label="ערב">${I("moon")}</button></div>
+   ${sel?`<div class="ez-move"><button data-a="ezTurn" aria-label="לסובב">${I("rotate")}</button><span>${TY[sel.t].name.split(" (")[0]}: גוררים להזזה</span><button data-a="ezDone" aria-label="סיום הזזה">${I("check")}</button></div>`:""}
+   ${s>0&&s<5?`<span class="ez-cost">${src?(Math.abs(add)<1?"בלי שינוי בעלות":(add<0?"פחות ":"תוספת ")+money(Math.abs(add))):"אומדן "+money(t.all)}</span>`:""}</div>
+  <section class="ez-card"><h2><b>${s+1}</b>${EZT[s][1]}${side?`<small>${side}</small>`:""}</h2>${body}</section>
+  <div class="ez-nav">${s?`<button data-a="ezGo" data-v="${s-1}">חזרה</button>`:""}${s===5?`<button data-a="ezList">${ez.open?"לסגור פירוט":"פירוט"}</button><button class="p" data-a="ezSave">לשמור את הגינה</button>`:`<button class="p" data-a="ezGo" data-v="${s+1}">הבא</button>`}</div></div>`;
+}
+function ezStage(p,g,night){
+ if(g3s<2&&g3s>=0)g3load();
+ if(g3s>=0)return `<div id="g3host" class="g3h">${g3s<2?`<div class="g3wait">מכינים את הגינה…</div>`:""}</div>`;
+ const keep={...show};Object.assign(show,{night,labels:true,az:ezAz??32,el:40,studio:false});try{const {v,svg}=scene3d(p,g,renderBox(p,g));return `<svg viewBox="${v.x} ${v.y} ${v.w} ${v.h}">${svg}</svg>`}finally{Object.assign(show,keep)}
+}
+const EZFIX=new Set(["house","wall","door","grass","gate","stairs"]);
+const ezCan=id=>{const i=ezP&&ezP.items.find(k=>k.id===id);return !!i&&!i.sides&&!EZFIX.has(i.t)&&!SURF[i.t]&&TY[i.t].shape!=="f"&&TY[i.t].cat!=="גדרות"};
+let ezLast=-1;
+function ezMount(glide){
+ if(g3s!==2||!ezP)return;const g=geometry(ezP),s=ez.step,night=ez.night!=null?ez.night:s===5;
+ const base=bestAz(ezP,g,ez.src==="rect"?36:27),[da,el,zo]=EZSTEP[s],first=ezAz==null;if(first)ezAz=base;
+ g3put(ezP,{gq:ez.src==="rect"&&ezDragS?.35:1,
+  turned:V=>{ezAz=V.az},
+  tap:id=>{const n=ezCan(id)?id:null;if(n===ezSel)return;ezSel=n;render()},
+  dragId:()=>ezSel,
+  dragTo:(id,x,y)=>{const it=ezP.items.find(i=>i.id===id);if(!it)return null;const b=G3D.bounds();it.x=r2(Math.min(b.x1+1,Math.max(b.x0-1,x)));it.y=r2(Math.min(b.y1+1,Math.max(b.y0-1,y)));return [it.x,it.y]},
+  dragEnd:id=>{const it=ezP.items.find(i=>i.id===id);if(it){ez.mv[id]={...(ez.mv[id]||{}),x:it.x,y:it.y};ezStore();g3sig="";render()}},
+  overlay:proj=>{let h="";const it=ezSel&&ezP.items.find(i=>i.id===ezSel);if(it){const Q=obb(it,.12).map(q=>proj(q[0],.03,q[1]).map(v=>v.toFixed(1)).join(",")).join(" ");h+=`<svg width="100%" height="100%"><polygon points="${Q}" fill="rgba(205,184,134,.18)" stroke="#CDA94F" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 5"/></svg>`}
+   if(s===3&&!it){const w=ezP.items.find(i=>EZK.water.includes(i.t)&&i.t!=="jacuzzi");if(w){const P2=w.t==="poolA"?poolParts(w):null,q=proj(w.x,(P2?P2.H:0)+.55,w.y);h+=`<span class="tagp" style="left:${q[0].toFixed(1)}px;top:${q[1].toFixed(1)}px">\u2066${dec(P2?P2.pw:w.w)}×${dec(P2?P2.ph:w.h)}\u2069 מ׳</span>`}}return h}},
+  first?{az:base-24,el:44,zoom:.92,pan:[0,0],night,labels:true,minSide:2,pad:.88}:{night,labels:true,minSide:2,pad:.88});
+ if(first||ezLast!==s||glide){G3D.glide({az:base+da,el,zoom:zo},first?1100:700);ezAz=base+da;ezLast=s}
+}
+let ezDragS=false,ezRaf=0;
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.ez;if(!k||!ez)return;ez[k]=num(e.target.value);e.target.style.setProperty("--f",(ez[k]-4)/16*100+"%");const o=$("#ez_"+k);if(o)o.textContent=dec(ez[k])+" מ׳";ez.mv={};ezDragS=true;
+ if(!ezRaf)ezRaf=requestAnimationFrame(()=>{ezRaf=0;if(!ezDragS)return;ezP=ezBuild();const sm=$(".ez-card h2 small");if(sm)sm.textContent=dec(ez.w*ez.l)+" מ״ר";ezMount()})});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.ez;if(!k||!ez)return;ezDragS=false;g3sig="";ezStore();ezP=ezBuild();ezMount()});
+Object.assign(A,{
+ easy:v=>{ezEnter(v);tab="easy";scrollTo(0,0)},
+ ezExit:()=>{ezSel=null;ezStore();tab="home";scrollTo(0,0)},
+ ezGo:v=>{ez.step=Math.max(0,Math.min(EZT.length-1,+v));ez.night=null;ezSel=null;ezStore()},
+ ezSrc:v=>{if(ez.src===v)return;ez=Object.assign(EZ0(),{src:v,w:ez.w,l:ez.l});ezSel=null;ezAz=null;ezStore()},
+ ezSet:v=>{const [k,x]=v.split(":");ezSel=null;
+  if(k==="extra"){const s=new Set(ezNow("extra").split(",").filter(Boolean));s.has(x)?s.delete(x):s.add(x);ez.v.extra=[...s].join()}else ez.v[k]=x;
+  /* שינוי סוג או גודל מבטל את ההזזה הישנה של אותו פריט */
+  const pre={floor:/^ezfloor/,fsize:/^ez(floor|shade|sofa|dining)/,shade:/^ezshade/,seat:/^ez(sofa|dining)/,water:/^ezwater/,wsize:/^ezwater/,green:/^ezg/,extra:/^ez(lg)/,light:/^ezl\d/}[k];for(const id in ez.mv)if(pre&&pre.test(id))delete ez.mv[id];ezStore()},
+ ezDay:()=>{ez.night=false},ezNight:()=>{ez.night=true},
+ ezTurn:()=>{const it=ezP&&ezP.items.find(i=>i.id===ezSel);if(it){ez.mv[it.id]={...(ez.mv[it.id]||{}),x:it.x,y:it.y,r:((it.r||0)+45)%360};ezStore()}},
+ ezDone:()=>{ezSel=null},
+ ezReset:()=>{ask("להתחיל מחדש?","הבחירות במסלול הקל יתאפסו. הפרויקטים השמורים שלך לא משתנים.","ezClear","","מתחילים מחדש","להתחיל מחדש")},
+ ezClear:()=>{ez=Object.assign(EZ0(),{src:ez.src});ezSel=null;ezAz=null;ezStore()},
+ ezList:()=>{ez.open=!ez.open},
+ ezSave:()=>{const p=JSON.parse(JSON.stringify(ezBuild())),old=ez.pid&&store.list[ez.pid];
+  /* שמירה חוזרת מעדכנת את אותו פרויקט, אלא אם כבר נערך בעורך המלא */
+  if(old&&old.updated===ez.at){p.id=old.id;p.name=old.name}else{p.id=uid();const base=ez.src==="rect"?"הגינה שלי בקלות":store.list[ez.src].name+" · מסלול קל";let nm=base,k=2;while(Object.values(store.list).some(q=>q.name===nm))nm=base+" "+k++;p.name=nm}
+  delete p.shareKey;p.demo=false;p.ez=1;if(ez.src!=="rect"){p.shop=[];p.manual=[]}p.items.forEach(i=>{if(i.id.startsWith("ez"))i.id=uid()});
+  p.updated=Date.now();store.list[p.id]=p;store.cur=p.id;hist=[];sel=null;ez.pid=p.id;ez.at=p.updated;ezStore();persist();cloud(p);show.mode="3d";show.real=true;show.az=ezAz??32;show.el=30;tab="show";scrollTo(0,0);toast("הגינה נשמרה כפרויקט חדש: "+p.name,3200)},
+ real:()=>{show.real=show.real===false;toast(show.real?"הדמיה מציאותית":"הדמיה מצוירת")}
+});
+["easy","ezExit","ezGo","ezSrc","ezSet","ezDay","ezNight","ezTurn","ezDone","ezReset","ezClear","ezList","ezSave","real"].forEach(k=>NOSAVE.add(k));
+
 /* ---------- רינדור ---------- */
-const VIEWS={home:homeView,proj:projView,area:areaPage,plan:planView,show:showView,lib:libView,cost:costView,shop:shopView};
+const VIEWS={easy:()=>{if(!ez)ezEnter();return ezView()},home:homeView,proj:projView,area:areaPage,plan:planView,show:showView,lib:libView,cost:costView,shop:shopView};
 function render(){
  saveUi();
  if(!VIEWS[tab])tab="home";
@@ -2828,6 +3135,8 @@ function render(){
  $("#ptitle").textContent=P().name;$("#crumb").textContent=TITLES[tab];
  document.title=TITLES[tab]+" · Premium Garden Pro";
  if(tab==="area")drawShape();
+ if(tab==="easy")ezMount();
+ if(tab==="show")showMount();
  if(tab==="plan"){drawPlan();selBox();fitSel()}
  if(ky&&$("#kbody"))$("#kbody").scrollTop=ky;
 }
