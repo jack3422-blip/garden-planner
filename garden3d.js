@@ -507,7 +507,7 @@ function cutaway(force){
  if(!B)return;const sa=Math.sin(V.az*D2R),ca=Math.cos(V.az*D2R),te=Math.tan(V.el*D2R);let ch=false;
  const probes=[];for(let i=0;i<7;i++)for(let j=0;j<7;j++){const x=mix(B.x0,B.x1,(i+.5)/7),y=mix(B.y0,B.y1,(j+.5)/7);if(inPoly(x,y,G.pts)||P.items.some(o=>/^(tiles|paving|deck)/.test(o.t)&&inRect(x,y,o)))probes.push([x,y])}
  items.forEach(rec=>rec.parts.forEach(pt=>{if(!pt.low)return;const it=rec.it,q=pt.q;let cut;
-  if(it.t==="house"){let k=0;probes.forEach(([x,y])=>{for(let d=.3;d<2.85/te;d+=.35)if(inRect(x+sa*d,y+ca*d,it)){k++;break}});cut=k>probes.length*.13}
+  if(it.t==="house"){let k=0;probes.forEach(([x,y])=>{for(let d=.3;d<2.85/te;d+=.35)if(inRect(x+sa*d,y+ca*d,it)){k++;break}});cut=k>probes.length*(pt.cut?.03:.06)}
   else{const nx=-Math.sin(q.r*D2R),ny=Math.cos(q.r*D2R);let s=0;probes.forEach(([x,y])=>s+=Math.sign((x-q.x)*nx+(y-q.y)*ny));let ox=nx,oy=ny;if(s>0){ox=-nx;oy=-ny}/* כלפי חוץ */cut=ox*sa+oy*ca>.12}
   if(cut!==pt.cut||force){pt.cut=cut;pt.full.visible=!cut;pt.low.visible=cut;ch=true}}));
  if(ch)refreshNight();return ch;
@@ -542,15 +542,31 @@ function lighting(mode,i,n){
   const z=.06+.94*u,rr=Math.sqrt(1-z*z);put(skyL,new THREE.Vector3(Math.cos(TAU*v)*rr,z,Math.sin(TAU*v)*rr));skyL.intensity=c.hi*2*.74;hemi.intensity=c.hi*.27}
 }
 function camPos(az,el){return [Math.sin(az*D2R)*Math.cos(el*D2R),Math.sin(el*D2R),Math.cos(az*D2R)*Math.cos(el*D2R)]}
-/* מרחק ומרכז כך שהגינה ממלאת את המסגרת */
+/* מסגרת יציבה: המצלמה מסתובבת סביב מרכז קבוע, כך שסיבוב לא מגדיל, לא מקטין ולא מזיז את הגינה.
+   V.pan הוא היסט במטרים על הקרקע ממרכז הגינה, ולכן גם מקרוב מסתובבים סביב מה שמסתכלים עליו */
+let fit=null;
+function fitBox(){
+ const src=G.pts.length>2?G.pts:B.pts,key=[W,H,V.pad,V.labels,src.length,...src.flat(),...B.houses.flatMap(o=>[o.x,o.y,o.w,o.h])].join();if(fit&&fit.key===key)return fit;
+ const xs=src.map(a=>a[0]),ys=src.map(a=>a[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,k=V.labels?.7:.1,pts=[];
+ src.forEach(a=>{const x=a[0]-cx,y=a[1]-cy,l=Math.hypot(x,y)||1;pts.push([x+x/l*k,-.6,y+y/l*k],[x,1.5,y])});
+ B.houses.forEach(o=>pts.push([clamp(cx,o.x-o.w/2,o.x+o.w/2)-cx,2.3,clamp(cy,o.y-o.h/2,o.y+o.h/2)-cy]));
+ const tv=Math.tan(cam.fov*D2R/2),th=tv*W/H;fit={key,cx,cy,src,r:Math.max(...src.map(a=>Math.hypot(a[0]-cx,a[1]-cy))),all:0};
+ fit.at=(az,el)=>{const d=camPos(az,el),q=Math.hypot(d[0],d[2])||1e-6,r=[d[2]/q,0,-d[0]/q],u=[-d[0]*d[1]/q,q,-d[2]*d[1]/q];let D=0;pts.forEach(p=>{const z=p[0]*d[0]+p[1]*d[1]+p[2]*d[2];D=Math.max(D,Math.abs(p[0]*r[0]+p[2]*r[2])/(th*.96)+z,Math.abs(p[0]*u[0]+p[1]*u[1]+p[2]*u[2])/(tv*(V.pad||.9))+z)});return D};
+ for(const el of [24,40,56])for(let i=0;i<24;i++)fit.all=Math.max(fit.all,fit.at(i*15,el));
+ return fit;
+}
+/* היסט מותר: רק נקודות שבתוך הגינה, וככל שרחוקים יותר, קרוב יותר למרכז */
+function clampPan(){
+ const F=fitBox(),z=V.zoom=clamp(V.zoom,1,4.5);let x=V.pan[0]+F.cx,y=V.pan[1]+F.cy;const P0=F.src;
+ let ins=false,best=1e9,bx=x,by=y;for(let i=0,j=P0.length-1;i<P0.length;j=i++){const a=P0[i],b=P0[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])ins=!ins;
+  const ex=b[0]-a[0],ey=b[1]-a[1],t=clamp(((x-a[0])*ex+(y-a[1])*ey)/((ex*ex+ey*ey)||1),0,1),qx=a[0]+ex*t,qy=a[1]+ey*t,d=Math.hypot(x-qx,y-qy);if(d<best){best=d;bx=qx;by=qy}}
+ if(!ins){x=bx;y=by}x-=F.cx;y-=F.cy;const m=F.r*(1-1/z),l=Math.hypot(x,y),k=l>m?m/l:1;V.pan=[x*k||0,y*k||0];
+}
+function frameDist(){const F=fitBox();/* הגינה קטנה רק מעט בזמן סיבוב, ובלי קפיצות */return clamp(F.at(V.az,V.el),F.all/1.2,F.all)/V.zoom}
 function frameCam(j){
- if(!B||!W)return;const d=camPos(V.az,V.el),f=new THREE.Vector3(-d[0],-d[1],-d[2]),r=new THREE.Vector3().crossVectors(f,new THREE.Vector3(0,1,0)).normalize(),u=new THREE.Vector3().crossVectors(r,f);
- const asp=W/H,tv=Math.tan(cam.fov*D2R/2),th=tv*asp,o=new THREE.Vector3(B.cx,0,B.cy);
- const pts=[];const src=G.pts.length>2?G.pts:B.pts;src.forEach(a=>{const x=a[0]-B.cx,y=a[1]-B.cy,l=Math.hypot(x,y)||1,k=V.labels?.85:0;pts.push([a[0]+x/l*k,0,a[1]+y/l*k])});P.items.forEach(i=>{if(i.sides||!helpers.TY[i.t]||FILLT.has(helpers.TY[i.t].shape))return;if(i.t==="house")return;const c=Math.cos((i.r||0)*D2R),s=Math.sin((i.r||0)*D2R),z=helpers.hgt(i);[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>pts.push([i.x+a*i.w/2*c-b*i.h/2*s,z*.8,i.y+a*i.w/2*s+b*i.h/2*c]))});
- B.houses.forEach(o2=>{/* גג החזית הקרובה לגינה */const nx=clamp(B.cx,o2.x-o2.w/2,o2.x+o2.w/2),ny=clamp(B.cy,o2.y-o2.h/2,o2.y+o2.h/2);pts.push([nx,2.9,ny])});
- let dist=B.rad*7+6,cu=0,cr=0;for(let it=0;it<10;it++){let l=1e9,R2=-1e9,b=1e9,t=-1e9,need=0;pts.forEach(p=>{const v=new THREE.Vector3(p[0]-o.x,p[1],p[2]-o.z),x=v.dot(r),y=v.dot(u),z=dist+v.dot(f);l=Math.min(l,x/z);R2=Math.max(R2,x/z);b=Math.min(b,y/z);t=Math.max(t,y/z)});cr=(l+R2)/2;cu=(b+t)/2;need=Math.max((R2-l)/2/(th*.93),(t-b)/2/(tv*(V.pad||.86)));o.addScaledVector(r,cr*dist).addScaledVector(u,cu*dist);dist=Math.max(dist*need,B.rad+3)}
- dist/=V.zoom;o.addScaledVector(r,-V.pan[0]*dist*th*2).addScaledVector(u,V.pan[1]*dist*tv*2);if(V.shift)o.addScaledVector(u,V.shift*dist*tv*2);
- cam.position.copy(o).addScaledVector(new THREE.Vector3(...d),dist);cam.up.set(0,1,0);cam.lookAt(o);cam.aspect=asp;cam.near=Math.max(.3,dist-30);cam.far=dist+60;
+ if(!B||!W)return;clampPan();const F=fitBox(),d=camPos(V.az,V.el),tv=Math.tan(cam.fov*D2R/2),dist=frameDist(),o=new THREE.Vector3(F.cx+V.pan[0],0,F.cy+V.pan[1]);
+ if(V.shift){const q=Math.hypot(d[0],d[2])||1e-6;o.addScaledVector(new THREE.Vector3(-d[0]*d[1]/q,q,-d[2]*d[1]/q),V.shift*dist*tv*2)}
+ cam.position.copy(o).addScaledVector(new THREE.Vector3(...d),dist);cam.up.set(0,1,0);cam.lookAt(o);cam.aspect=W/H;cam.near=Math.max(.3,dist-30);cam.far=dist+60;
  if(j)cam.setViewOffset(W,H,j[0],j[1],W,H);else cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();
 }
 
@@ -576,7 +592,7 @@ function tick(){
 }
 let anim=null;
 /* מעבר חלק לזווית חדשה */
-function glide(to,ms=650){const from={az:V.az,el:V.el,zoom:V.zoom},t0=now();let da=((to.az??V.az)-V.az)%360;if(da>180)da-=360;if(da<-180)da+=360;anim=()=>{const t=clamp((now()-t0)/ms,0,1),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;V.az=from.az+da*k;V.el=mix(from.el,to.el??from.el,k);V.zoom=mix(from.zoom,to.zoom??from.zoom,k);if(t>=1)anim=null;lastTouch=now();nAcc=0};kick()}
+function glide(to,ms=650){const from={az:V.az,el:V.el,zoom:V.zoom,pan:V.pan.slice()},t0=now();let da=((to.az??V.az)-V.az)%360;if(da>180)da-=360;if(da<-180)da+=360;anim=()=>{const t=clamp((now()-t0)/ms,0,1),k=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;V.az=from.az+da*k;V.el=mix(from.el,to.el??from.el,k);V.zoom=mix(from.zoom,to.zoom??from.zoom,k);if(to.pan)V.pan=from.pan.map((v,i)=>mix(v,to.pan[i],k));if(t>=1)anim=null;lastTouch=now();nAcc=0};kick()}
 
 /* ---------- תגיות מידה ---------- */
 function proj(x,y,z){const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H]}
@@ -604,21 +620,33 @@ function pick(x,y){const v=new THREE.Vector2(x/W*2-1,1-y/H*2),r=ray();r.setFromC
  return id}
 function ground(x,y){const v=new THREE.Vector2(x/W*2-1,1-y/H*2),r=ray();r.setFromCamera(v,cam);const d=r.ray.direction,o=r.ray.origin;if(d.y>-1e-3)return null;const t=-o.y/d.y;return [o.x+d.x*t,o.z+d.z*t]}
 function moveItem(id,x,y,r){const rec=items.get(id);if(!rec)return;const g=rec.parts[0].g;g.position.x=x;g.position.z=y;if(r!=null)g.rotation.y=-r*D2R;if(/^pool[CF]$/.test(rec.it.t)){const k=P.items.filter(i=>i.t==="poolC"||i.t==="poolF").findIndex(i=>i.id===id);if(k>=0&&k<POOLN){const v=U.uPools.value[k];v.x=x;v.y=y;const a=(r??rec.it.r??0)*D2R;U.uPoolR.value[k].set(Math.cos(a),Math.sin(a))}}dirty()}
+const EL0=22,EL1=75;
 function bind(el){
+ /* אצבע אחת לצדדים מסובבת, למעלה ולמטה משנה גובה מבט. שתי אצבעות: מחליטים פעם אחת מה הכוונה, קירוב, סיבוב או הזזה, ולא מערבבים */
  const T=new Map();let st=null;const xy=e=>{const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+ const two=()=>{const [a,b]=[...T.values()];return {d:Math.hypot(a[0]-b[0],a[1]-b[1]),a:Math.atan2(b[1]-a[1],b[0]-a[0])/D2R,c:[(a[0]+b[0])/2,(a[1]+b[1])/2]}};
+ const start2=k=>{st={...two(),k,z:V.zoom,az:V.az,pan:V.pan.slice()}};
  el.addEventListener("pointerdown",e=>{if(e.button>0)return;T.set(e.pointerId,xy(e));try{el.setPointerCapture(e.pointerId)}catch(_){}
   if(T.size===1){const p=xy(e);st={k:"wait",p,az:V.az,el:V.el,t:now(),drag:null};const id=helpers.dragId&&helpers.dragId();if(id){const h=pick(p[0],p[1]),g=ground(...p),rec=items.get(id);if(rec&&g&&(h===id||inRect(g[0],g[1],rec.it,.25))){st.k="drag";st.drag={id,ox:g[0]-rec.parts[0].g.position.x,oy:g[1]-rec.parts[0].g.position.z}}}}
-  else if(T.size===2){const [a,b]=[...T.values()];st={k:"pinch",d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V.zoom,c:[(a[0]+b[0])/2,(a[1]+b[1])/2],pan:V.pan.slice()}}});
+  else if(T.size===2){if(st&&st.k==="drag"&&helpers.dragEnd&&st.on){const id=st.drag.id;st=null;helpers.dragEnd(id)}anim=null;start2("two")}else st=null});
  el.addEventListener("pointermove",e=>{if(!T.has(e.pointerId)||!st)return;T.set(e.pointerId,xy(e));const p=xy(e);
-  if(st.k==="wait"){const dx=p[0]-st.p[0],dy=p[1]-st.p[1];if(Math.hypot(dx,dy)<7)return;
-   st.k="turn";st.p=p;interacting=true;anim=null}
-  if(st.k==="turn"){V.az=st.az-(p[0]-st.p[0])*.38;V.el=clamp(st.el+(p[1]-st.p[1])*.16,16,82);dirty()}
-  else if(st.k==="drag"){interacting=true;const g=ground(...p);if(!g)return;const q=helpers.dragTo(st.drag.id,g[0]-st.drag.ox,g[1]-st.drag.oy);if(q)moveItem(st.drag.id,q[0],q[1])}
-  else if(st.k==="pinch"&&T.size===2){const [a,b]=[...T.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];interacting=true;V.zoom=clamp(st.z*d/Math.max(20,st.d),.8,4.5);V.pan=[st.pan[0]+(c[0]-st.c[0])/W,st.pan[1]+(c[1]-st.c[1])/H];dirty()}});
- const end=e=>{if(!T.delete(e.pointerId))return;if(st&&e.type==="pointerup"){if(st.k==="wait"&&now()-st.t<450&&helpers.tap)helpers.tap(pick(st.p[0],st.p[1]),st.p);if(st.k==="drag"&&helpers.dragEnd)helpers.dragEnd(st.drag.id)}if(st&&st.k==="turn"&&helpers.turned)helpers.turned(V);if(!T.size){st=null;interacting=false;lastTouch=now();kick()}else st=null};
+  if(st.k==="wait"){const dx=Math.abs(p[0]-st.p[0]),dy=Math.abs(p[1]-st.p[1]);if(Math.hypot(dx,dy)<7)return;
+   st.k=dy>dx*1.4?"tilt":"turn";st.p=p;interacting=true;anim=null}
+  if(st.k==="turn"){V.az=st.az-(p[0]-st.p[0])*.42;dirty()}
+  else if(st.k==="tilt"){V.el=clamp(st.el+(p[1]-st.p[1])*.16,EL0,EL1);dirty()}
+  else if(st.k==="drag"){if(!st.on&&Math.hypot(p[0]-(st.sx??(st.sx=p[0])),p[1]-(st.sy??(st.sy=p[1])))<4)return;st.on=true;interacting=true;const g=ground(...p);if(!g)return;const q=helpers.dragTo(st.drag.id,g[0]-st.drag.ox,g[1]-st.drag.oy);if(q)moveItem(st.drag.id,q[0],q[1])}
+  else if(T.size===2){const n=two(),mv=[n.c[0]-st.c[0],n.c[1]-st.c[1]];let tw=n.a-st.a;tw-=360*Math.round(tw/360);
+   if(st.k==="two"){const gap=Math.abs(n.d-st.d),arc=Math.abs(tw)*D2R*Math.max(st.d,60)/2,sl=Math.hypot(...mv);
+    if(Math.max(gap/28,arc/16,sl/20)<1)return;
+    start2(gap/28>=Math.max(arc/16,sl/20)?"zoom":arc/16>=sl/20?"twist":V.zoom>1.05?"pan":Math.abs(mv[0])>=Math.abs(mv[1])?"turn2":"none");interacting=true;return}
+   if(st.k==="zoom"){V.zoom=clamp(st.z*n.d/Math.max(20,st.d),1,4.5);dirty()}
+   else if(st.k==="twist"){V.az=st.az+tw;dirty()}
+   else if(st.k==="turn2"){V.az=st.az-mv[0]*.42;dirty()}
+   else if(st.k==="pan"){const m=frameDist()*Math.tan(cam.fov*D2R/2)*2/H,x=-mv[0]*m,y=-mv[1]*m/Math.sin(V.el*D2R),c=Math.cos(V.az*D2R),s=Math.sin(V.az*D2R);V.pan=[st.pan[0]+x*c+y*s,st.pan[1]-x*s+y*c];dirty()}}});
+ const end=e=>{if(!T.delete(e.pointerId))return;if(st&&e.type==="pointerup"&&st.k==="wait"&&now()-st.t<450&&helpers.tap)helpers.tap(pick(st.p[0],st.p[1]),st.p);if(st&&st.k==="drag"&&st.on&&helpers.dragEnd)helpers.dragEnd(st.drag.id);if(st&&/^(turn|tilt|twist)/.test(st.k)&&helpers.turned)helpers.turned(V);st=null;if(!T.size){interacting=false;lastTouch=now();kick()}};
  ["pointerup","pointercancel","lostpointercapture"].forEach(n=>el.addEventListener(n,end));
- el.addEventListener("wheel",e=>{e.preventDefault();V.zoom=clamp(V.zoom*Math.exp(-e.deltaY*.0012),.8,4.5);dirty()},{passive:false});
- el.addEventListener("dblclick",()=>{V.zoom=1;V.pan=[0,0];dirty()});
+ el.addEventListener("wheel",e=>{e.preventDefault();V.zoom=clamp(V.zoom*Math.exp(-e.deltaY*.0012),1,4.5);dirty()},{passive:false});
+ el.addEventListener("dblclick",()=>glide({zoom:1,pan:[0,0]},400));
 }
 let bound=false,ro=null;
 function mount(el){host=el;if(!labelBox){labelBox=document.createElement("div");labelBox.className="g3l"}el.appendChild(canvas);el.appendChild(labelBox);if(!bound){bound=true;bind(canvas)}if(ro)ro.disconnect();if(typeof ResizeObserver!=="undefined"){ro=new ResizeObserver(resize);ro.observe(el)}resize();return api}
@@ -629,5 +657,5 @@ function renderFull(n){NS=n||NS;drawBase();const k=NS||0;for(let i=0;i<k;i++)sam
 function snapshot(){renderFull();const c=document.createElement("canvas");c.width=canvas.width;c.height=canvas.height;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,0,c.height);const bg=V.night?["#1a262b","#10191d"]:["#EEF0E8","#E2E6DB"];g.addColorStop(0,bg[0]);g.addColorStop(1,bg[1]);x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.drawImage(canvas,0,0);
  x.scale(DPR,DPR);x.strokeStyle=x.fillStyle=V.night?"#c9d6d2":"#2b4a40";x.lineWidth=1.1;x.font="700 12px Heebo,Arial,sans-serif";x.textAlign="center";x.textBaseline="middle";x.direction="rtl";dims().forEach(d=>{x.beginPath();x.moveTo(...d.p);x.lineTo(...d.q);x.stroke();const nl=Math.hypot(...d.n)||1;if(Math.hypot(d.q[0]-d.p[0],d.q[1]-d.p[1])>34)x.fillText(helpers.side?helpers.side(d):q2(d.L),(d.p[0]+d.q[0])/2+d.n[0]/nl*20,(d.p[1]+d.q[1])/2+d.n[1]/nl*13)});
  return c}
-const api=Object.assign(window.G3D,{supported,ready,init,mount,setProject,view,glide,V,resize,renderFull,snapshot,dims,proj,pick,ground,moveItem,dirty,layout,stats:()=>({tri:R.info.render.triangles,calls:R.info.render.calls,n:nAcc,grass:grassM?grassM.count:0,NS,W,H,DPR,webgl2:R.capabilities.isWebGL2,ft:FT}),failed:()=>failed,bounds:()=>B});
+const api=Object.assign(window.G3D,{supported,ready,init,mount,setProject,view,glide,V,whole:()=>glide({zoom:1,pan:[0,0]},450),resize,renderFull,snapshot,dims,proj,pick,ground,moveItem,dirty,layout,stats:()=>({tri:R.info.render.triangles,calls:R.info.render.calls,n:nAcc,grass:grassM?grassM.count:0,NS,W,H,DPR,webgl2:R.capabilities.isWebGL2,ft:FT}),failed:()=>failed,bounds:()=>B});
 })();
