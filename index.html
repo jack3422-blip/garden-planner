@@ -2949,7 +2949,7 @@ function g3load(){
  const done=ok=>{g3s=ok?2:-1;if(ok)G3H.lost=()=>{g3s=-1;render()};if(tab==="show"||tab==="easy")render()};
  const go=()=>{if(!G3D.supported())return done(false);G3D.ready({three:"three.min.js"}).then(()=>done(true),()=>done(false))};
  if(window.G3D)return go();
- const s=document.createElement("script");s.src="garden3d.js";s.onload=go;s.onerror=()=>done(false);document.head.appendChild(s);
+ const s=document.createElement("script");s.src="garden3d.js?v=2";s.onload=go;s.onerror=()=>done(false);document.head.appendChild(s);
 }
 /* זווית פתיחה: הבית מאחור, הגינה קרובה לצופה */
 function bestAz(p,g,off=30){const h=p.items.filter(i=>i.t==="house");if(!h.length||g.pts.length<3)return 32;const b=bbox(g.pts),A=h.reduce((s,i)=>s+i.w*i.h,0),hx=h.reduce((s,i)=>s+i.x*i.w*i.h,0)/A,hy=h.reduce((s,i)=>s+i.y*i.w*i.h,0)/A;return Math.round(Math.atan2(b.x+b.w/2-hx,b.y+b.h/2-hy)/D2R+off)}
